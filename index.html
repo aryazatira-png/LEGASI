@@ -1,0 +1,1906 @@
+
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Waris Nusantara — Platform Penyelesaian Sengketa Waris Indonesia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#0F2A47',
+                            900: '#0A1C2E',
+                        },
+                        gold: {
+                            500: '#C9A24B',
+                            600: '#B08C39',
+                        },
+                        cream: '#FAF7F0',
+                    },
+                    fontFamily: {
+                        serif: ['Lora', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FAF7F0; color: #2D3748; }
+        h1, h2, h3, h4, .font-serif { font-family: 'Lora', serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #FAF7F0; }
+        ::-webkit-scrollbar-thumb { background: #C9A24B; border-radius: 3px; }
+    </style>
+</head>
+<body class="h-full flex flex-col overflow-x-hidden">
+
+    <!-- PDP Consent Modal (Shown on first load) -->
+    <div id="pdpModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gold-500/30 animate-fadeIn">
+            <div class="flex items-center space-x-3 mb-4">
+                <div class="p-3 bg-navy-800 text-gold-500 rounded-xl">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold font-serif text-navy-800">Persetujuan Pelindungan Data Pribadi</h3>
+                    <p class="text-xs text-gray-500">Kepatuhan UU No. 27 Tahun 2022 (UU PDP)</p>
+                </div>
+            </div>
+            <div class="text-sm text-gray-600 space-y-3 mb-6 max-h-60 overflow-y-auto pr-2">
+                <p>Selamat datang di <strong>E-Waris Nusantara</strong>. Sebelum melanjutkan simulasi dan pengolahan data sengketa waris, kami berkomitmen melindungi data pribadi Anda.</p>
+                <div class="bg-cream p-3 rounded-lg border border-gold-500/20 space-y-2">
+                    <p><strong>Data yang Dikumpulkan (Simulasi):</strong> Silsilah keluarga, daftar aset, dan dokumen identitas (KK/Akta).</p>
+                    <p><strong>Tujuan Pemrosesan:</strong> Simulasi perhitungan hukum waris (KHI, BW), verifikasi keabsahan ahli waris, dan mediasi virtual.</p>
+                    <p><strong>Hak Anda:</strong> Hak akses, koreksi, penghapusan, dan pembatasan pemrosesan data sesuai regulasi yang berlaku di Indonesia.</p>
+                </div>
+                <p class="text-xs italic text-gray-500">Semua data disimpan di memori sesi browser Anda dan tidak dikirimkan ke server eksternal demi privasi maksimal.</p>
+            </div>
+            <div class="flex items-center space-x-2 mb-6">
+                <input type="checkbox" id="pdpCheckbox" class="w-4 h-4 text-gold-500 rounded border-gray-300 focus:ring-gold-500 cursor-pointer">
+                <label for="pdpCheckbox" class="text-sm text-gray-700 font-medium cursor-pointer">Saya menyetujui pemrosesan data untuk keperluan simulasi hukum waris.</label>
+            </div>
+            <div class="flex justify-end space-x-3">
+                <button id="pdpBtn" disabled onclick="acceptPDP()" class="px-5 py-2.5 bg-gray-300 text-gray-500 font-medium rounded-xl cursor-not-allowed transition-all">Mulai Gunakan Platform</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- Top Navbar -->
+    <header class="bg-navy-900 text-white shadow-md sticky top-0 z-40 border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('beranda')">
+                <div class="w-10 h-10 rounded-xl bg-gold-500 flex items-center justify-center text-navy-900 font-bold shadow-md">
+                    <i data-lucide="scale" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg font-bold tracking-wide text-white">E-WARIS NUSANTARA</h1>
+                    <p class="text-[10px] text-gold-500 tracking-widest uppercase">Law-Tech Pluralisme Hukum Waris</p>
+                </div>
+            </div>
+            
+            <!-- Desktop Nav Links -->
+            <nav class="hidden lg:flex items-center space-x-1">
+                <button onclick="switchTab('beranda')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition hover:text-gold-500 flex items-center space-x-1.5" data-tab="beranda">
+                    <i data-lucide="home" class="w-4 h-4"></i><span>Beranda</span>
+                </button>
+                <button onclick="switchTab('kalkulator')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition hover:text-gold-500 flex items-center space-x-1.5" data-tab="kalkulator">
+                    <i data-lucide="calculator" class="w-4 h-4"></i><span>Kalkulator AI & Silsilah</span>
+                </button>
+                <button onclick="switchTab('rekapitulasi')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition hover:text-gold-500 flex items-center space-x-1.5" data-tab="rekapitulasi">
+                    <i data-lucide="folder-check" class="w-4 h-4"></i><span>Rekapitulasi Aset & Ahli Waris</span>
+                </button>
+                <button onclick="switchTab('vault')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition hover:text-gold-500 flex items-center space-x-1.5" data-tab="vault">
+                    <i data-lucide="file-lock" class="w-4 h-4"></i><span>Vault Wasiat & Notaris</span>
+                </button>
+                <button onclick="switchTab('mediasi')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium transition hover:text-gold-500 flex items-center space-x-1.5" data-tab="mediasi">
+                    <i data-lucide="users" class="w-4 h-4"></i><span>Hub Mediasi & Advokat</span>
+                </button>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="openComplianceModal()" class="hidden sm:flex items-center space-x-1.5 text-xs bg-navy-800 text-gold-500 border border-gold-500/30 px-3 py-1.5 rounded-lg hover:bg-navy-900 transition">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                    <span>Kepatuhan Hukum</span>
+                </button>
+                <button onclick="startTour()" class="flex items-center space-x-1 bg-gold-500 text-navy-900 px-3 py-1.5 rounded-lg text-xs font-semibold hover:bg-gold-600 transition shadow">
+                    <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                    <span>Panduan Tur</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Bottom Navigation Tab Bar -->
+    <div class="lg:hidden fixed bottom-0 left-0 right-0 bg-navy-900 text-white z-40 border-t border-gold-500/20 px-2 py-2 flex justify-around items-center shadow-lg">
+        <button onclick="switchTab('beranda')" class="mobile-tab-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] text-gray-300 hover:text-gold-500 transition" data-tab="beranda">
+            <i data-lucide="home" class="w-5 h-5 mb-0.5"></i><span>Beranda</span>
+        </button>
+        <button onclick="switchTab('kalkulator')" class="mobile-tab-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] text-gray-300 hover:text-gold-500 transition" data-tab="kalkulator">
+            <i data-lucide="calculator" class="w-5 h-5 mb-0.5"></i><span>Kalkulator AI</span>
+        </button>
+        <button onclick="switchTab('rekapitulasi')" class="mobile-tab-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] text-gray-300 hover:text-gold-500 transition" data-tab="rekapitulasi">
+            <i data-lucide="folder-check" class="w-5 h-5 mb-0.5"></i><span>Rekapitulasi</span>
+        </button>
+        <button onclick="switchTab('vault')" class="mobile-tab-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] text-gray-300 hover:text-gold-500 transition" data-tab="vault">
+            <i data-lucide="file-lock" class="w-5 h-5 mb-0.5"></i><span>Vault & Notaris</span>
+        </button>
+        <button onclick="switchTab('mediasi')" class="mobile-tab-btn flex flex-col items-center py-1 px-2 rounded-lg text-[10px] text-gray-300 hover:text-gold-500 transition" data-tab="mediasi">
+            <i data-lucide="users" class="w-5 h-5 mb-0.5"></i><span>Mediasi</span>
+        </button>
+    </div>
+
+    <!-- Permanent Disclaimer & Facilitator Banner -->
+    <div class="bg-amber-100 border-b border-amber-300 text-amber-950 px-4 py-2.5 text-xs text-center font-medium shadow-inner flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3">
+        <div class="flex items-center space-x-1.5">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-700 shrink-0"></i>
+            <span><strong>Peran Fasilitator & Disclaimer:</strong> E-Waris Nusantara hanya bertindak sebagai <strong>fasilitator</strong>.</span>
+        </div>
+        <span class="hidden sm:inline text-amber-600">|</span>
+        <span>Perhitungan kalkulator merupakan <strong>prediksi estimasi berbasis AI</strong> dan tidak dapat dijadikan patokan mutlak (100%).</span>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 mb-16 lg:mb-6">
+
+        <!-- 1. BERANDA TAB -->
+        <div id="tab-beranda" class="tab-content space-y-8 animate-fadeIn">
+            <!-- Hero Section -->
+            <div class="relative bg-gradient-to-r from-navy-900 to-navy-800 rounded-3xl p-8 sm:p-12 text-white shadow-xl overflow-hidden border border-gold-500/20">
+                <div class="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 bg-no-repeat bg-center pointer-events-none" style="background-image: url('https://placehold.co/400x400/C9A24B/0F2A47?text=LAW');"></div>
+                <div class="max-w-2xl relative z-10 space-y-4">
+                    <span class="inline-flex items-center space-x-1.5 bg-gold-500/20 text-gold-500 border border-gold-500/40 text-xs px-3 py-1 rounded-full font-semibold">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i><span>Inovasi Law-Tech Indonesia 2026</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-serif font-bold leading-tight">Selesaikan Waris dengan Terang, Adil, dan Sah</h2>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                        Platform fasilitator hukum digital cerdas untuk menjembatani Kompleksitas Pluralisme Hukum Waris di Indonesia (Hukum Islam KHI dan Perdata Barat BW) dengan perlindungan privasi data terenkripsi.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="switchTab('kalkulator')" class="px-6 py-3 bg-gold-500 text-navy-900 font-bold rounded-xl shadow-lg hover:bg-gold-600 transition flex items-center space-x-2 cursor-pointer">
+                            <span>Mulai Simulasi AI</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="switchTab('rekapitulasi')" class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-medium rounded-xl border border-white/20 transition flex items-center space-x-2 cursor-pointer">
+                            <span>Rekapitulasi Aset & Ahli Waris</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust & Facilitator Pillars -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-4 rounded-2xl border border-gold-500/30 flex items-start space-x-3 shadow-xs">
+                    <div class="p-2.5 bg-navy-800 text-gold-500 rounded-xl shrink-0"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xs text-navy-900 uppercase">Estimasi Prediksi AI</h4>
+                        <p class="text-[11px] text-gray-600 mt-1">Kalkulator memberikan proyeksi estimasi pembagian waris secara cepat sebagai panduan awal, bukan ketetapan hukum mutlak.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-gold-500/30 flex items-start space-x-3 shadow-xs">
+                    <div class="p-2.5 bg-navy-800 text-gold-500 rounded-xl shrink-0"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xs text-navy-900 uppercase">Pelindungan Data Pengguna</h4>
+                        <p class="text-[11px] text-gray-600 mt-1">Seluruh dokumen sertifikat dan data silsilah dienkripsi penuh sesuai standar UU No. 27 Tahun 2022 (UU PDP).</p>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border border-gold-500/30 flex items-start space-x-3 shadow-xs">
+                    <div class="p-2.5 bg-navy-800 text-gold-500 rounded-xl shrink-0"><i data-lucide="handshake" class="w-5 h-5"></i></div>
+                    <div>
+                        <h4 class="font-bold text-xs text-navy-900 uppercase">Fasilitator Independen</h4>
+                        <p class="text-[11px] text-gray-600 mt-1">Kami menghubungkan keluarga dengan Notaris & Advokat resmi tanpa bertindak sebagai lembaga pemutus sengketa.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Masalah Waris yang Kami Selesaikan -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-2xl font-serif font-bold text-navy-800">5 Masalah Waris yang Kami Fasilitasi</h3>
+                        <p class="text-xs text-gray-500">Analisis problematika hukum waris riil di masyarakat Indonesia beserta modul bantuannya.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Card 1 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 hover:border-gold-500 transition group flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800/10 text-navy-800 flex items-center justify-center mb-4 group-hover:bg-gold-500 group-hover:text-navy-900 transition">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-lg font-serif text-navy-800 mb-2">1. Sengketa Status & Keabsahan Ahli Waris</h4>
+                            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+                                Perselisihan penafsiran hak bagian mutlak (legitieme portie), kedudukan anak angkat/luar kawin, serta keabsahan perkawinan yang wajib dibuktikan sertifikat/akta.
+                            </p>
+                        </div>
+                        <button onclick="switchTab('rekapitulasi')" class="text-xs font-bold text-gold-600 flex items-center space-x-1 hover:underline cursor-pointer">
+                            <span>Buka Rekapitulasi Ahli Waris</span><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 hover:border-gold-500 transition group flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800/10 text-navy-800 flex items-center justify-center mb-4 group-hover:bg-gold-500 group-hover:text-navy-900 transition">
+                                <i data-lucide="file-text" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-lg font-serif text-navy-800 mb-2">2. Wasiat Kabur & Cacat Formil</h4>
+                            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+                                Wasiat tanpa kejelasan, melampaui batas 1/3 harta (KHI Pasal 195), atau memerlukan pendampingan pembuatan akta wasiat pribadi bersama Notaris resmi.
+                            </p>
+                        </div>
+                        <button onclick="switchTab('vault')" class="text-xs font-bold text-gold-600 flex items-center space-x-1 hover:underline cursor-pointer">
+                            <span>Buka Vault Wasiat & Notaris</span><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 hover:border-gold-500 transition group flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800/10 text-navy-800 flex items-center justify-center mb-4 group-hover:bg-gold-500 group-hover:text-navy-900 transition">
+                                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-lg font-serif text-navy-800 mb-2">3. Penguasaan Sepihak & Harta Gono-Gini</h4>
+                            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+                                Pencatatan aset berbasis sertifikat resmi untuk memisahkan harta bersama (UU Perkawinan) dari tirkah murni sebelum estimasi pembagian dilakukan.
+                            </p>
+                        </div>
+                        <button onclick="switchTab('rekapitulasi')" class="text-xs font-bold text-gold-600 flex items-center space-x-1 hover:underline cursor-pointer">
+                            <span>Buka Rekapitulasi Aset</span><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 hover:border-gold-500 transition group flex flex-col justify-between">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800/10 text-navy-800 flex items-center justify-center mb-4 group-hover:bg-gold-500 group-hover:text-navy-900 transition">
+                                <i data-lucide="git-branch" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-lg font-serif text-navy-800 mb-2">4. Perkawinan Berganda & Banyak Keturunan</h4>
+                            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+                                Pemetaan silsilah keluarga lintas cabang perkawinan serta simulasi prediksi AI untuk memperkirakan total pembagian porsi tiap ahli waris.
+                            </p>
+                        </div>
+                        <button onclick="switchTab('kalkulator')" class="text-xs font-bold text-gold-600 flex items-center space-x-1 hover:underline cursor-pointer">
+                            <span>Buka Kalkulator AI</span><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 hover:border-gold-500 transition group flex flex-col justify-between md:col-span-2 lg:col-span-1">
+                        <div>
+                            <div class="w-12 h-12 rounded-xl bg-navy-800/10 text-navy-800 flex items-center justify-center mb-4 group-hover:bg-gold-500 group-hover:text-navy-900 transition">
+                                <i data-lucide="scale" class="w-6 h-6"></i>
+                            </div>
+                            <h4 class="font-bold text-lg font-serif text-navy-800 mb-2">5. Mediasi & Pendampingan Profesional</h4>
+                            <p class="text-xs text-gray-600 leading-relaxed mb-4">
+                                Fasilitasi ruang mediasi kekeluargaan virtual dan akses ke Advokat berlisensi resmi untuk penyelesaian sengketa di luar pengadilan.
+                            </p>
+                        </div>
+                        <button onclick="switchTab('mediasi')" class="text-xs font-bold text-gold-600 flex items-center space-x-1 hover:underline cursor-pointer">
+                            <span>Buka Hub Mediasi</span><i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. KALKULATOR AI & SILSILAH CERDAS TAB -->
+        <div id="tab-kalkulator" class="tab-content hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4">
+                    <div>
+                        <h3 class="text-2xl font-serif font-bold text-navy-800">Kalkulator Prediksi AI & Silsilah Cerdas</h3>
+                        <p class="text-xs text-gray-500">Simulasi estimasi pembagian total harta warisan berdasarkan data silsilah dan aset terverifikasi.</p>
+                    </div>
+                    <!-- Segmented Control for Legal Systems -->
+                    <div class="inline-flex bg-gray-100 p-1 rounded-xl border border-gray-200">
+                        <button onclick="setLegalSystem('islam')" class="system-btn px-4 py-2 rounded-lg text-xs font-bold transition bg-navy-800 text-gold-500 shadow cursor-pointer" data-sys="islam">Hukum Islam (KHI)</button>
+                        <button onclick="setLegalSystem('bw')" class="system-btn px-4 py-2 rounded-lg text-xs font-bold transition text-gray-600 hover:text-navy-800 cursor-pointer" data-sys="bw">Perdata (BW)</button>
+                    </div>
+                </div>
+
+                <!-- Strong AI Disclaimer Box -->
+                <div class="bg-red-50 border-l-4 border-red-600 p-4 rounded-xl flex items-start space-x-3">
+                    <i data-lucide="bot" class="w-5 h-5 text-red-600 shrink-0 mt-0.5"></i>
+                    <div class="text-xs text-red-900 space-y-1">
+                        <p class="font-bold uppercase tracking-wide">Peringatan Penting: Hasil Prediksi Estimasi Berbasis AI</p>
+                        <p>Seluruh angka pecahan, persentase, dan nominal rupiah pada kalkulator ini merupakan <strong>estimasi simulasi yang dihasilkan oleh algoritma kecerdasan buatan (AI)</strong>. Hasil ini <strong>dapat keliru dan TIDAK BISA dijadikan sebagai patokan 100%</strong> maupun alat bukti hukum yang mengikat. Konsultasikan dengan Notaris, Advokat, atau Pengadilan Agama/Negeri untuk penetapan sah.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Interactive Family Tree Panel (Left 6 cols) -->
+                    <div class="lg:col-span-6 bg-cream/50 rounded-2xl p-5 border border-gray-200 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="font-bold text-sm text-navy-800 flex items-center space-x-2">
+                                <i data-lucide="git-branch" class="w-4 h-4 text-gold-600"></i>
+                                <span>Pohon Keluarga Kasus</span>
+                            </h4>
+                            <div class="flex space-x-2">
+                                <button onclick="openAddNodeModal('spouse')" class="px-3 py-1.5 bg-navy-800 text-white rounded-lg text-xs hover:bg-navy-900 transition flex items-center space-x-1 cursor-pointer">
+                                    <i data-lucide="plus" class="w-3 h-3"></i><span>Tambah Pasangan</span>
+                                </button>
+                                <button onclick="openAddNodeModal('child')" class="px-3 py-1.5 bg-gold-500 text-navy-900 font-semibold rounded-lg text-xs hover:bg-gold-600 transition flex items-center space-x-1 cursor-pointer">
+                                    <i data-lucide="plus" class="w-3 h-3"></i><span>Tambah Anak</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tree Visual Container -->
+                        <div id="treeContainer" class="bg-white p-4 rounded-xl border border-gray-200 space-y-4 shadow-inner">
+                            <!-- Pewaris Node -->
+                            <div class="flex justify-center">
+                                <div class="bg-navy-900 text-white p-3 rounded-xl text-center shadow border-2 border-gold-500 w-full max-w-xs">
+                                    <span class="text-[10px] bg-gold-500 text-navy-900 px-2 py-0.5 rounded font-bold uppercase tracking-wider">Pewaris (Peninggal Harta)</span>
+                                    <h5 class="font-bold font-serif text-base mt-1">Alm. H. Ahmad Wijaya</h5>
+                                    <p id="treeTirkahLabel" class="text-[11px] text-gray-300">Tirkah Terverifikasi: Rp 900.000.000</p>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-center"><div class="w-0.5 h-5 bg-gold-500"></div></div>
+
+                            <!-- Spouses & Children Branches (Dynamic Container) -->
+                            <div id="familyBranchesContainer" class="grid grid-cols-1 gap-3">
+                                <!-- Populated via renderFamilyTree() -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results & Total Estimation Panel (Right 6 cols) -->
+                    <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-gray-200 space-y-4 flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b pb-3">
+                                <h4 class="font-bold text-sm text-navy-800 flex items-center space-x-1.5">
+                                    <i data-lucide="pie-chart" class="w-4 h-4 text-gold-600"></i>
+                                    <span>Estimasi Perhitungan AI</span>
+                                </h4>
+                                <span id="activeSystemBadge" class="text-[10px] bg-navy-800 text-gold-500 px-2.5 py-1 rounded font-bold">Kompilasi Hukum Islam</span>
+                            </div>
+
+                            <!-- Total Summary Cards -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-navy-900 text-white p-3.5 rounded-xl border border-gold-500/30">
+                                    <span class="text-[10px] text-gray-300 uppercase">Total Tirkah Siap Bagi</span>
+                                    <p id="calcTotalTirkahDisplay" class="text-sm sm:text-base font-bold text-gold-500 mt-0.5">Rp 900.000.000</p>
+                                </div>
+                                <div class="bg-cream p-3.5 rounded-xl border border-gold-500/40">
+                                    <span class="text-[10px] text-gray-600 uppercase font-semibold">Total Terdistribusi (AI)</span>
+                                    <p id="calcTotalDistributedDisplay" class="text-sm sm:text-base font-bold text-navy-900 mt-0.5">Rp 900.000.000 (100%)</p>
+                                </div>
+                            </div>
+
+                            <!-- Calculation Table -->
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs">
+                                    <thead class="bg-gray-100 text-gray-700">
+                                        <tr>
+                                            <th class="p-2 rounded-l-lg">Ahli Waris</th>
+                                            <th class="p-2">Estimasi Porsi</th>
+                                            <th class="p-2">Estimasi Nilai (Rp)</th>
+                                            <th class="p-2 rounded-r-lg">Rujukan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="calcResultBody" class="divide-y divide-gray-100">
+                                        <!-- Dynamically populated -->
+                                    </tbody>
+                                    <tfoot class="bg-navy-800/5 font-bold text-navy-900 border-t-2 border-navy-800/20">
+                                        <tr>
+                                            <td class="p-2">TOTAL ESTIMASI WARISAN</td>
+                                            <td class="p-2 text-gold-600">100%</td>
+                                            <td class="p-2" id="calcFooterTotal">Rp 900.000.000</td>
+                                            <td class="p-2 text-[10px] text-red-600">*Prediksi AI</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+
+                            <!-- Comparison Toggle -->
+                            <div class="bg-cream p-3 rounded-xl border border-gold-500/30 flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <i data-lucide="git-compare" class="w-4 h-4 text-gold-600"></i>
+                                    <span class="text-xs font-semibold text-navy-800">Bandingkan Prediksi KHI vs BW</span>
+                                </div>
+                                <button onclick="openComparisonModal()" class="px-3 py-1.5 bg-navy-800 text-gold-500 rounded-lg text-xs font-bold hover:bg-navy-900 transition cursor-pointer">Buka Perbandingan</button>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t space-y-2">
+                            <p class="text-[10px] text-gray-500 italic text-center">Catatan: Dokumen ekspor mencantumkan label "SIMULASI PREDIKSI AI — BUKAN KETETAPAN HUKUM".</p>
+                            <button onclick="openExportModal()" class="w-full py-2.5 bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold rounded-xl text-xs transition flex items-center justify-center space-x-2 shadow cursor-pointer">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Unduh Ringkasan Estimasi AI (PDF)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. REKAPITULASI ASET & AHLI WARIS (MERGED MODULE) TAB -->
+        <div id="tab-rekapitulasi" class="tab-content hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4">
+                    <div>
+                        <span class="text-[10px] bg-navy-800 text-gold-500 px-2.5 py-0.5 rounded font-bold uppercase tracking-wider">Modul Terpadu Berbasis Bukti Hukum</span>
+                        <h3 class="text-2xl font-serif font-bold text-navy-800 mt-1">Rekapitulasi Aset Harta & Status Ahli Waris</h3>
+                        <p class="text-xs text-gray-500">Setiap objek aset dan subjek ahli waris <strong>wajib dibuktikan dengan sertifikat/dokumen legal</strong> agar dapat masuk ke dalam rekapitulasi sah.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="openAddAssetModal()" class="px-4 py-2 bg-navy-800 text-gold-500 font-bold rounded-xl text-xs hover:bg-navy-900 transition flex items-center space-x-1.5 cursor-pointer">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i><span>Rekap Aset + Sertifikat</span>
+                        </button>
+                        <button onclick="openAddHeirModal()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs hover:bg-gold-600 transition flex items-center space-x-1.5 cursor-pointer">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i><span>Tambah Ahli Waris + Sertifikat</span>
+                        </button>
+                        <button onclick="openUploadModal()" class="px-4 py-2 bg-white border border-gray-300 text-navy-800 font-bold rounded-xl text-xs hover:bg-gray-50 transition flex items-center space-x-1.5 cursor-pointer">
+                            <i data-lucide="file-check-2" class="w-4 h-4"></i><span>Unggah Susulan Akta</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Data Protection & Certificate Mandate Notice -->
+                <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl flex items-start space-x-3">
+                    <i data-lucide="lock" class="w-5 h-5 text-blue-700 shrink-0 mt-0.5"></i>
+                    <div class="text-xs text-blue-900 space-y-1">
+                        <p class="font-bold">Jaminan Pelindungan Data & Syarat Sertifikat Wajib</p>
+                        <p>Seluruh salinan sertifikat (SHM/SHGB, BPKB, Buku Tabungan, Akta Kelahiran, Akta Nikah, dan Kartu Keluarga) dilindungi dengan enkripsi end-to-end sesuai <strong>UU PDP No. 27/2022</strong>. Item tanpa bukti sertifikat berstatus <em>"Tertunda / Belum Direkap"</em> dan tidak otomatis dihitung dalam tirkah.</p>
+                    </div>
+                </div>
+
+                <!-- Stepper Pemisahan Harta Visual -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-navy-900 text-white p-4 rounded-xl border border-gold-500/40 relative shadow">
+                        <span class="text-[10px] bg-gold-500 text-navy-900 px-2 py-0.5 rounded font-bold">Langkah 1</span>
+                        <h4 class="font-serif font-bold text-base mt-2">Harta Bawaan (Tersertifikasi)</h4>
+                        <p class="text-xs text-gray-300 mt-1">Aset pribadi sebelum perkawinan dengan bukti sertifikat sah.</p>
+                        <p id="step1Val" class="text-sm font-bold text-gold-500 mt-3">Rp 300.000.000</p>
+                    </div>
+                    <div class="bg-navy-800 text-white p-4 rounded-xl border border-gold-500/40 relative shadow">
+                        <span class="text-[10px] bg-gold-500 text-navy-900 px-2 py-0.5 rounded font-bold">Langkah 2</span>
+                        <h4 class="font-serif font-bold text-base mt-2">Harta Bersama (Gono-Gini)</h4>
+                        <p class="text-xs text-gray-300 mt-1">Dipotong 50% hak pasangan hidup (Pasal 35-37 UU Perkawinan).</p>
+                        <p id="step2Val" class="text-sm font-bold text-gold-500 mt-3">Rp 1.200.000.000 (Hak Istri: Rp 600.000.000)</p>
+                    </div>
+                    <div class="bg-gold-500 text-navy-900 p-4 rounded-xl font-semibold relative shadow">
+                        <span class="text-[10px] bg-navy-900 text-gold-500 px-2 py-0.5 rounded font-bold">Langkah 3</span>
+                        <h4 class="font-serif font-bold text-base mt-2">Total Tirkah Siap Estimasi</h4>
+                        <p class="text-xs text-navy-900/80 mt-1">Akumulasi aset bersertifikat yang diteruskan ke Kalkulator AI.</p>
+                        <p id="step3Val" class="text-base font-bold text-navy-900 mt-3">Rp 900.000.000</p>
+                    </div>
+                </div>
+
+                <!-- PART A: REKAPITULASI ASET HARTA -->
+                <div class="space-y-3 pt-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-base font-serif text-navy-900 flex items-center space-x-2">
+                            <i data-lucide="briefcase" class="w-4 h-4 text-gold-600"></i>
+                            <span>A. Rekapitulasi Objek Aset Harta (Wajib Sertifikat)</span>
+                        </h4>
+                        <span id="assetRecapCount" class="text-xs font-semibold text-gray-500">3 Aset Tercatat</span>
+                    </div>
+
+                    <!-- Red Warning Alert Box -->
+                    <div class="bg-red-50 border-l-4 border-red-500 p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start space-x-2.5">
+                            <i data-lucide="shield-alert" class="w-5 h-5 text-red-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <h5 class="font-bold text-xs text-red-800 uppercase">Peringatan Hak Saisine (Pasal 833 KUHPerdata)</h5>
+                                <p class="text-xs text-red-700 mt-0.5">Terdeteksi indikasi pengalihan Ruko Komersial Depok (#2) tanpa persetujuan seluruh ahli waris.</p>
+                            </div>
+                        </div>
+                        <button onclick="requestHeirApproval()" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold transition shrink-0 cursor-pointer">
+                            Minta Persetujuan Kolektif
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-gray-100 text-gray-700">
+                                <tr>
+                                    <th class="p-3 rounded-l-lg">Objek Aset</th>
+                                    <th class="p-3">Bukti Sertifikat</th>
+                                    <th class="p-3">Kategori</th>
+                                    <th class="p-3">Nilai Estimasi</th>
+                                    <th class="p-3">Status Rekap</th>
+                                    <th class="p-3 rounded-r-lg text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="assetTableBody" class="divide-y divide-gray-100">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PART B: REKAPITULASI SUBJEK AHLI WARIS -->
+                <div class="space-y-3 pt-6 border-t">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-base font-serif text-navy-900 flex items-center space-x-2">
+                            <i data-lucide="user-check" class="w-4 h-4 text-gold-600"></i>
+                            <span>B. Rekapitulasi Subjek Ahli Waris (Wajib Akta/Sertifikat Legal)</span>
+                        </h4>
+                        <div class="flex items-center space-x-3">
+                            <span id="heirRecapCount" class="text-xs font-semibold text-gray-500">5 Ahli Waris</span>
+                            <button onclick="openAddHeirModal()" class="px-3 py-1 bg-navy-800 text-gold-500 rounded-lg text-xs font-bold hover:bg-navy-900 transition flex items-center space-x-1 cursor-pointer">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Tambah Ahli Waris</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="heirVerificationList" class="space-y-2.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. VAULT WASIAT DIGITAL & NOTARIS TAB -->
+        <div id="tab-vault" class="tab-content hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4">
+                    <div>
+                        <h3 class="text-2xl font-serif font-bold text-navy-800">Vault Salinan Wasiat & Fasilitator Notaris</h3>
+                        <p class="text-xs text-gray-500">Penyimpanan arsip salinan digital terenkripsi serta layanan pencarian Notaris & pendampingan pembuatan akta wasiat pribadi.</p>
+                    </div>
+                    <button onclick="openWillWizardModal()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs hover:bg-gold-600 transition flex items-center space-x-2 shadow cursor-pointer">
+                        <i data-lucide="file-plus" class="w-4 h-4"></i><span>Simpan Salinan Wasiat</span>
+                    </button>
+                </div>
+
+                <!-- Critical Original vs Copy Notice Banner -->
+                <div class="bg-amber-50 border-l-4 border-amber-600 p-4 rounded-xl flex items-start space-x-3">
+                    <i data-lucide="file-warning" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+                    <div class="text-xs text-amber-950 space-y-1">
+                        <p class="font-bold uppercase tracking-wide">Penegasan Status Dokumen: Hanya Salinan Digital (Asli di Tangan Notaris)</p>
+                        <p>Dokumen yang tersimpan di dalam Vault Wasiat E-Waris Nusantara <strong>hanyalah berupa salinan digital (copy) untuk keperluan arsip dan referensi keluarga</strong>. Sesuai UU Jabatan Notaris (UU No. 2 Tahun 2014), <strong>minuta/dokumen asli akta wasiat tetap disimpan secara fisik dan rahasia pada protokol Notaris</strong> yang berwenang.</p>
+                    </div>
+                </div>
+
+                <!-- Security Card -->
+                <div class="bg-navy-900 text-white p-5 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 border border-gold-500/30">
+                    <div class="flex items-center space-x-4">
+                        <div class="p-3 bg-gold-500 text-navy-900 rounded-xl shrink-0">
+                            <i data-lucide="shield-check" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] bg-gold-500 text-navy-900 px-2 py-0.5 rounded font-bold uppercase">Pelindungan Data UU PDP & PSRE</span>
+                            <h4 class="font-serif font-bold text-lg mt-1">Enkripsi Salinan Aktif & Timestamp SHA-256</h4>
+                            <p class="text-xs text-gray-300">Privasi isi salinan wasiat Anda dilindungi enkripsi berlapis dan hanya dapat diakses oleh pihak yang diberi otorisasi.</p>
+                        </div>
+                    </div>
+                    <div class="text-left md:text-right text-xs space-y-1 bg-navy-800 p-3 rounded-xl border border-gold-500/20 w-full md:w-auto">
+                        <p class="text-gold-500 font-mono">Hash Salinan: a8f9c2...4e10</p>
+                        <p class="text-gray-400">Status Asli: Protokol Notaris</p>
+                    </div>
+                </div>
+
+                <!-- 1/3 Asset Restriction Widget (Pasal 195 KHI) -->
+                <div class="bg-cream p-5 rounded-2xl border border-gold-500/30 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-sm text-navy-800 flex items-center space-x-2">
+                            <i data-lucide="sliders" class="w-4 h-4 text-gold-600"></i>
+                            <span>Simulasi Batas Wasiat 1/3 Harta (Pasal 195 KHI)</span>
+                        </h4>
+                        <span id="wasiatPctText" class="text-xs font-bold text-navy-800 bg-white px-2.5 py-1 rounded border">25% dari Tirkah (Aman)</span>
+                    </div>
+                    <input type="range" id="wasiatSlider" min="0" max="100" value="25" oninput="updateWasiatSlider(this.value)" class="w-full accent-gold-500 cursor-pointer">
+                    <p id="wasiatWarning" class="text-xs text-gray-600">Estimasi wasiat berada di bawah batas maksimal 1/3 total harta peninggalan. Sah tanpa persetujuan mutlak ahli waris.</p>
+                </div>
+
+                <!-- Vault Copy Documents Grid -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-sm text-navy-800">Arsip Salinan Wasiat Tersimpan</h4>
+                    <div id="vaultDocsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- NEW: Notary Facilitator & Personal Will Assistance Directory -->
+                <div class="space-y-4 pt-6 border-t">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-bold text-base font-serif text-navy-900">Fasilitator Pencarian Notaris & Pendampingan Akta Wasiat Pribadi</h4>
+                            <p class="text-xs text-gray-500">Temukan mitra Notaris resmi untuk pembuatan akta wasiat autentik maupun penyimpanan akta wasiat olografis.</p>
+                        </div>
+                        <select id="notaryFilter" onchange="filterNotaries(this.value)" class="text-xs bg-gray-50 border rounded-lg p-2 text-gray-700 cursor-pointer">
+                            <option value="all">Semua Layanan Notaris</option>
+                            <option value="pribadi">Pendampingan Wasiat Pribadi / Olografis</option>
+                            <option value="notariil">Pembuatan Akta Wasiat Umum (Notariil)</option>
+                        </select>
+                    </div>
+
+                    <!-- Facilitator Fee Separation Notice -->
+                    <div class="bg-navy-800/5 border border-navy-800/15 p-3 rounded-xl text-xs text-navy-900 flex items-center space-x-2.5">
+                        <i data-lucide="info" class="w-4 h-4 text-navy-800 shrink-0"></i>
+                        <span><strong>Transparansi Peran Fasilitator:</strong> E-Waris Nusantara hanya bertindak sebagai <strong>fasilitator penghubung</strong>. Honorarium pembuatan akta oleh Notaris dibayarkan langsung kepada kantor Notaris terkait dan <strong>terpisah dari biaya layanan fasilitasi platform</strong>.</span>
+                    </div>
+
+                    <div id="notaryDirectoryList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. HUB MEDIASI & KONSULTASI ADVOKAT TAB -->
+        <div id="tab-mediasi" class="tab-content hidden space-y-6 animate-fadeIn">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-200 space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b pb-4">
+                    <div>
+                        <h3 class="text-2xl font-serif font-bold text-navy-800">Hub Mediasi & Fasilitator Konsultasi Advokat</h3>
+                        <p class="text-xs text-gray-500">Ruang mediasi virtual out-of-court settlement dan direktori advokat berlisensi resmi (UU Advokat No. 18/2003).</p>
+                    </div>
+                    <span class="text-xs bg-green-100 text-green-800 px-3 py-1 rounded-full font-bold flex items-center space-x-1">
+                        <i data-lucide="shield" class="w-3.5 h-3.5"></i><span>Kepatuhan Perma No. 1/2016</span>
+                    </span>
+                </div>
+
+                <!-- Explicit Facilitator & Separate Fee Banner -->
+                <div class="bg-amber-50 border-l-4 border-amber-600 p-4 rounded-xl flex items-start space-x-3">
+                    <i data-lucide="scale" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+                    <div class="text-xs text-amber-950 space-y-1">
+                        <p class="font-bold uppercase tracking-wide">Penegasan Peran Fasilitator & Pemisahan Jasa Pembayaran</p>
+                        <p>E-Waris Nusantara berperan <strong>murni sebagai fasilitator teknologi dan penghubung</strong> antara keluarga dengan Advokat/Mediator independen. <strong>Jasa pembayaran (honorarium) kepada Advokat atau Mediator disepakati dan dibayarkan secara terpisah dari biaya jasa penggunaan platform fasilitator kami</strong>, sesuai kode etik profesi advokat (KEAI).</p>
+                    </div>
+                </div>
+
+                <!-- Virtual Mediation Room Preview -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-7 bg-navy-900 rounded-2xl p-5 text-white flex flex-col justify-between space-y-4 border border-gold-500/30">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+                                <span class="font-bold text-xs uppercase tracking-wider">Ruang Mediasi Virtual #WARIS-882</span>
+                            </div>
+                            <span class="text-xs text-gold-500">Mediator: Dr. H. M. Haris, S.H., M.H.</span>
+                        </div>
+
+                        <!-- Video Placeholder -->
+                        <div class="bg-navy-800 rounded-xl h-64 flex flex-col items-center justify-center border border-gold-500/20 relative overflow-hidden">
+                            <div class="absolute inset-0 opacity-20 bg-cover bg-center" style="background-image: url('https://placehold.co/600x400/0F2A47/C9A24B?text=MEDIASI+VIRTUAL');"></div>
+                            <div class="relative z-10 text-center space-y-2 px-4">
+                                <div class="w-16 h-16 rounded-full bg-gold-500 text-navy-900 flex items-center justify-center mx-auto text-xl font-bold">
+                                    <i data-lucide="video" class="w-8 h-8"></i>
+                                </div>
+                                <p class="text-sm font-bold">Sesi Mediasi Keluarga & Pembagian Tirkah</p>
+                                <p class="text-xs text-gray-300">Peserta aktif: 5 Orang Ahli Waris | 1 Mediator Independen</p>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-center space-x-3">
+                            <button onclick="toggleMediationControl(this, 'Mikrofon')" class="p-3 bg-white/10 hover:bg-white/25 rounded-xl transition cursor-pointer" title="Mikrofon"><i data-lucide="mic" class="w-5 h-5"></i></button>
+                            <button onclick="toggleMediationControl(this, 'Kamera')" class="p-3 bg-white/10 hover:bg-white/25 rounded-xl transition cursor-pointer" title="Kamera"><i data-lucide="video" class="w-5 h-5"></i></button>
+                            <button onclick="leaveMediation()" class="px-5 py-3 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs transition cursor-pointer">Keluar Sesi</button>
+                        </div>
+                    </div>
+
+                    <!-- Auto Draft Agreement Panel -->
+                    <div class="lg:col-span-5 bg-cream p-5 rounded-2xl border border-gold-500/30 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <h4 class="font-bold text-sm text-navy-800 flex items-center space-x-2">
+                                <i data-lucide="file-check" class="w-4 h-4 text-gold-600"></i>
+                                <span>Draf Kesepakatan Otomatis (Akta Perdamaian)</span>
+                            </h4>
+                            <p class="text-xs text-gray-600">Teks kesepakatan tersusun dari hasil estimasi kalkulator AI dan dapat diajukan ke Pengadilan untuk kekuatan eksekutorial.</p>
+                            <div id="draftAgreementBox" class="bg-white p-3 rounded-xl border text-[11px] text-gray-700 space-y-1.5 font-mono max-h-44 overflow-y-auto">
+                                <p><strong>Pasal 1:</strong> Para pihak sepakat atas rekapitulasi tirkah bersertifikat senilai Rp 900.000.000...</p>
+                                <p><strong>Pasal 2:</strong> Para ahli waris menyetujui pembagian berdasarkan kesepakatan musyawarah...</p>
+                                <p><strong>Pasal 3:</strong> Akta perdamaian ini didaftarkan di Pengadilan Negeri/Agama (Perma 1/2016)...</p>
+                            </div>
+                        </div>
+                        <button onclick="downloadDraftAgreement()" class="w-full py-2.5 bg-gold-500 hover:bg-gold-600 text-navy-900 font-bold rounded-xl text-xs transition shadow cursor-pointer">
+                            Unduh Draf Akta Perdamaian
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Advocate Directory -->
+                <div class="space-y-4 pt-4 border-t">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm text-navy-800">Direktori Advokat & Mediator Tersertifikasi Resmi</h4>
+                            <p class="text-[11px] text-gray-500">Biaya konsultasi/jasa hukum advokat bersifat terpisah dari biaya fasilitasi platform.</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <select id="advocateFilter" onchange="filterAdvocates(this.value)" class="text-xs bg-gray-50 border rounded-lg p-2 text-gray-700 cursor-pointer">
+                                <option value="all">Semua Spesialisasi</option>
+                                <option value="islam">Hukum Islam (KHI)</option>
+                                <option value="perdata">Hukum Perdata (BW)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="advocateDirectoryList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 text-gray-400 text-xs py-8 border-t border-gold-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="space-y-3">
+                <div class="flex items-center space-x-2 text-white">
+                    <i data-lucide="scale" class="w-5 h-5 text-gold-500"></i>
+                    <span class="font-serif font-bold text-sm">E-WARIS NUSANTARA</span>
+                </div>
+                <p class="text-gray-400 text-[11px]">Fasilitator law-tech penyelesaian sengketa waris di Indonesia. Melindungi data pengguna sesuai UU PDP dan menyediakan estimasi simulasi AI.</p>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-2">Modul Fasilitasi</h5>
+                <ul class="space-y-1.5">
+                    <li><button onclick="switchTab('kalkulator')" class="hover:text-gold-500 cursor-pointer">Kalkulator AI & Silsilah</button></li>
+                    <li><button onclick="switchTab('rekapitulasi')" class="hover:text-gold-500 cursor-pointer">Rekapitulasi Aset & Ahli Waris</button></li>
+                    <li><button onclick="switchTab('vault')" class="hover:text-gold-500 cursor-pointer">Vault Wasiat & Notaris</button></li>
+                    <li><button onclick="switchTab('mediasi')" class="hover:text-gold-500 cursor-pointer">Hub Mediasi & Advokat</button></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-2">Kepatuhan & Regulasi</h5>
+                <ul class="space-y-1.5">
+                    <li><a href="#" onclick="openComplianceModal(); return false;" class="hover:text-gold-500">Kompilasi Hukum Islam (KHI)</a></li>
+                    <li><a href="#" onclick="openComplianceModal(); return false;" class="hover:text-gold-500">KUHPerdata (BW) & Legitieme Portie</a></li>
+                    <li><a href="#" onclick="openComplianceModal(); return false;" class="hover:text-gold-500">UU Jabatan Notaris & UU Advokat</a></li>
+                    <li><a href="#" onclick="openComplianceModal(); return false;" class="hover:text-gold-500">UU Pelindungan Data Pribadi (UU PDP)</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-2">Pusat Hak Data & Privasi</h5>
+                <ul class="space-y-1.5">
+                    <li><a href="#" onclick="showToast('Pusat Akses Data Pribadi (UU PDP) dibuka. Data Anda terenkripsi.', 'info'); return false;" class="hover:text-gold-500">Akses & Koreksi Data</a></li>
+                    <li><a href="#" onclick="resetSessionData(); return false;" class="hover:text-gold-500">Hapus Data Sesi Sekarang</a></li>
+                    <li><a href="#" onclick="showToast('E-Waris Nusantara bertindak murni sebagai fasilitator.', 'info'); return false;" class="hover:text-gold-500">Syarat Layanan Fasilitator</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-4 border-t border-gray-800 text-center text-[10px] text-gray-500">
+            &copy; 2026 E-Waris Nusantara. Prototipe Interaktif Law-Tech Indonesia. Peran: Fasilitator Teknologi Hukum | Kalkulator: Prediksi AI (Bukan Ketetapan Mutlak).
+        </div>
+    </footer>
+
+    <!-- All Interactive Modals -->
+    <!-- Compliance Modal -->
+    <div id="complianceModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b pb-3">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="book-open" class="w-6 h-6 text-gold-600"></i>
+                    <h3 class="text-xl font-bold font-serif text-navy-900">Peta Kepatuhan Hukum & Peran Fasilitator</h3>
+                </div>
+                <button onclick="closeComplianceModal()" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-3 text-xs text-gray-700">
+                <div class="bg-cream p-3 rounded-xl border border-gold-500/30 space-y-1">
+                    <h5 class="font-bold text-navy-900">1. Kalkulator Prediksi AI & Silsilah</h5>
+                    <p>Merujuk pada Pasal 171-214 KHI serta Pasal 832 & 913-929 KUHPerdata. Hasil berupa estimasi AI dan bukan putusan hukum.</p>
+                </div>
+                <div class="bg-cream p-3 rounded-xl border border-gold-500/30 space-y-1">
+                    <h5 class="font-bold text-navy-900">2. Rekapitulasi Aset & Ahli Waris</h5>
+                    <p>Sesuai Pasal 35-37 UU No. 1/1974 tentang Perkawinan, UU Dukcapil, dan Putusan MK No. 46/PUU-VIII/2010. Mewajibkan sertifikat/akta resmi untuk rekapitulasi.</p>
+                </div>
+                <div class="bg-cream p-3 rounded-xl border border-gold-500/30 space-y-1">
+                    <h5 class="font-bold text-navy-900">3. Vault Salinan Wasiat & Notaris</h5>
+                    <p>Sesuai UU Jabatan Notaris No. 2 Tahun 2014. Vault hanya menyimpan salinan digital; akta asli tetap berada pada protokol Notaris.</p>
+                </div>
+                <div class="bg-cream p-3 rounded-xl border border-gold-500/30 space-y-1">
+                    <h5 class="font-bold text-navy-900">4. Hub Mediasi & Pelindungan Data (UU PDP)</h5>
+                    <p>Platform berperan sebagai fasilitator (Perma No. 1/2016) dengan pemisahan biaya jasa advokat/notaris, serta enkripsi penuh atas data pribadi pengguna.</p>
+                </div>
+            </div>
+            <div class="flex justify-end pt-2">
+                <button onclick="closeComplianceModal()" class="px-4 py-2 bg-navy-800 text-gold-500 rounded-xl text-xs font-bold cursor-pointer">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Family Node Modal -->
+    <div id="addNodeModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="font-serif font-bold text-lg text-navy-900" id="nodeModalTitle">Tambah Anggota Keluarga</h3>
+                <button onclick="closeAddNodeModal()" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Nama Lengkap</label>
+                    <input type="text" id="nodeNameInput" placeholder="Contoh: Siti Rahma" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div id="nodeBranchGroup">
+                    <label class="block font-medium text-gray-700 mb-1">Cabang Perkawinan / Orang Tua</label>
+                    <select id="nodeBranchSelect" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                        <option value="Siti Aminah">Istri ke-1 (Siti Aminah)</option>
+                        <option value="Dewi Lestari">Istri ke-2 (Dewi Lestari)</option>
+                    </select>
+                </div>
+                <div id="nodeStatusGroup">
+                    <label class="block font-medium text-gray-700 mb-1">Status & Kelengkapan Sertifikat/Akta</label>
+                    <select id="nodeStatusSelect" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                        <option value="Kandung">Anak Kandung (Memiliki Akta Kelahiran)</option>
+                        <option value="Luar Kawin">Anak di Luar Kawin (Menunggu Sertifikat DNA/Putusan)</option>
+                        <option value="Angkat">Anak Angkat (Memiliki Penetapan Pengadilan)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="closeAddNodeModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-xl text-xs font-medium cursor-pointer">Batal</button>
+                <button onclick="submitAddNode()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs cursor-pointer">Simpan & Hitung Estimasi AI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Modal -->
+    <div id="comparisonModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="font-serif font-bold text-lg text-navy-900">Perbandingan Prediksi AI: Hukum Islam (KHI) vs Perdata (BW)</h3>
+                <button onclick="closeComparisonModal()" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="bg-red-50 border border-red-200 p-2.5 rounded-xl text-[11px] text-red-800">
+                <strong>Catatan AI:</strong> Perbandingan di bawah merupakan simulasi prediksi algoritmik dan dapat berbeda bergantung pada pembuktian di persidangan.
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div class="bg-cream p-4 rounded-xl border border-gold-500/30 space-y-2">
+                    <h5 class="font-bold text-navy-900 text-sm">Kompilasi Hukum Islam (KHI)</h5>
+                    <ul class="space-y-1.5 list-disc pl-4 text-gray-700">
+                        <li>Istri mendapatkan bagian 1/8 (bila ada anak) atau 1/4 (tanpa anak). Jika poligami dibagi rata.</li>
+                        <li>Anak laki-laki mendapat 2 bagian banding 1 bagian anak perempuan (Faraid).</li>
+                        <li>Anak di luar kawin mendapat hak perdata dengan ibu dan jalur kekerabatan ibu (diperluas dengan Putusan MK 46).</li>
+                    </ul>
+                </div>
+                <div class="bg-cream p-4 rounded-xl border border-gold-500/30 space-y-2">
+                    <h5 class="font-bold text-navy-900 text-sm">Hukum Perdata Barat (BW)</h5>
+                    <ul class="space-y-1.5 list-disc pl-4 text-gray-700">
+                        <li>Suami/Istri hidup terlama kedudukannya sama dengan anak sah (mendapat bagian sama rata).</li>
+                        <li>Mengenal prinsip <em>Legitieme Portie</em> (bagian mutlak) yang tidak boleh dilanggar wasiat.</li>
+                        <li>Anak luar kawin yang diakui sah berhak mewaris sesuai golongan BW (Pasal 852).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex justify-end pt-2">
+                <button onclick="closeComparisonModal()" class="px-4 py-2 bg-navy-800 text-gold-500 rounded-xl text-xs font-bold cursor-pointer">Tutup Perbandingan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Report Modal -->
+    <div id="exportModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="font-serif font-bold text-lg text-navy-900">Unduh Ringkasan Estimasi AI</h3>
+                <button onclick="closeExportModal()" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-3 text-xs text-gray-700">
+                <p>Dokumen ini merupakan hasil simulasi estimasi AI untuk bahan diskusi keluarga dan konsultasi dengan Notaris/Advokat (bukan ketetapan hukum mengikat).</p>
+                <div class="bg-cream p-3 rounded-xl border font-mono text-[11px] space-y-1">
+                    <p><strong>Nomor Simulasi:</strong> SIM-AI/2026/099-EW</p>
+                    <p><strong>Pewaris:</strong> Alm. H. Ahmad Wijaya</p>
+                    <p><strong>Total Tirkah Terverifikasi:</strong> <span id="exportTirkahVal">Rp 900.000.000</span></p>
+                    <p><strong>Sistem Hukum:</strong> <span id="exportSysLabel">Kompilasi Hukum Islam</span></p>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="closeExportModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-xl text-xs font-medium cursor-pointer">Batal</button>
+                <button onclick="confirmExportPdf()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs cursor-pointer">Unduh PDF Estimasi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Asset Modal (Requires Certificate) -->
+    <div id="addAssetModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="font-serif font-bold text-lg text-navy-900">Rekap Aset Harta (Wajib Sertifikat)</h3>
+                <button onclick="closeAddAssetModal()" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Nama & Objek Aset</label>
+                    <input type="text" id="newAssetName" placeholder="Contoh: Tanah Kebun Bandung" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Nomor / Jenis Sertifikat Bukti Kepemilikan <span class="text-red-600">*</span></label>
+                    <input type="text" id="newAssetCert" placeholder="Contoh: SHM No. 0412/Bandung" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Kategori Harta</label>
+                    <select id="newAssetCat" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                        <option value="Harta Bersama">Harta Bersama (Gono-Gini)</option>
+                        <option value="Harta Bawaan">Harta Bawaan / Pribadi</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Estimasi Nilai (Rp)</label>
+                    <input type="number" id="newAssetVal" placeholder="400000000" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div class="flex items-center space-x-2 pt-1">
+                    <input type="checkbox" id="newAssetCertVerified" checked class="w-4 h-4 accent-gold-500 cursor-pointer">
+                    <label for="newAssetCertVerified" class="text-gray-700 font-medium cursor-pointer">Lampiran salinan sertifikat sah telah diunggah</label>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="closeAddAssetModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-xl text-xs font-medium cursor-pointer">Batal</button>
+                <button onclick="submitAddAsset()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs cursor-pointer">Simpan ke Rekapitulasi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Heir Modal (Requires Certificate/Akta) -->
+    <div id="addHeirModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="font-serif font-bold text-lg text-navy-900">Tambah Ahli Waris Baru (Wajib Sertifikat/Akta)</h3>
+                <button onclick="closeAddHeirModal()" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div class="bg-blue-50 border border-blue-200 p-2.5 rounded-xl text-blue-900">
+                    <strong>Ketentuan Rekapitulasi:</strong> Ahli waris baru harus dibuktikan dengan sertifikat/akta legal (Akta Kelahiran, Akta Nikah, atau Penetapan Pengadilan/DNA) agar dapat dihitung dalam estimasi AI.
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Nama Lengkap Ahli Waris <span class="text-red-600">*</span></label>
+                    <input type="text" id="newHeirName" placeholder="Contoh: Farhan Wijaya" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Hubungan & Cabang Perkawinan</label>
+                    <select id="newHeirBranch" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                        <!-- Dynamically populated from spouses -->
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Status Kedudukan Ahli Waris</label>
+                    <select id="newHeirStatus" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                        <option value="Kandung">Anak Kandung</option>
+                        <option value="Angkat">Anak Angkat / Wasiat Wajibah</option>
+                        <option value="Luar Kawin">Anak di Luar Kawin (Putusan MK 46)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Nomor Sertifikat / Akta Bukti Legal <span class="text-red-600">*</span></label>
+                    <input type="text" id="newHeirCert" placeholder="Contoh: Akta Lahir No. 415/2010" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div class="flex items-center space-x-2 pt-1">
+                    <input type="checkbox" id="newHeirCertVerified" checked class="w-4 h-4 accent-gold-500 cursor-pointer">
+                    <label for="newHeirCertVerified" class="text-gray-700 font-medium cursor-pointer">Sertifikat/Akta sah telah dilampirkan untuk verifikasi</label>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="closeAddHeirModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-xl text-xs font-medium cursor-pointer">Batal</button>
+                <button onclick="submitAddHeir()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs cursor-pointer">Simpan Ahli Waris</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Will Wizard Modal (Copy Only Notice) -->
+    <div id="willWizardModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="font-serif font-bold text-lg text-navy-900">Simpan Salinan Wasiat ke Vault</h3>
+                <button onclick="closeWillWizardModal()" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-3 text-xs text-gray-700">
+                <div class="bg-amber-50 border border-amber-200 p-2.5 rounded-xl text-amber-900">
+                    <strong>Pengingat:</strong> Vault ini hanya menyimpan <strong>salinan digital</strong>. Pastikan akta asli wasiat Anda telah dibuat/dititipkan secara resmi pada protokol Notaris.
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Jenis Salinan Wasiat</label>
+                    <select id="willTypeSelect" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                        <option value="Salinan Akta Wasiat Notariil">Salinan Akta Wasiat Umum / Notariil (Pasal 938 BW)</option>
+                        <option value="Salinan Wasiat Olografis">Salinan Wasiat Olografis / Pribadi (Pasal 932 BW)</option>
+                        <option value="Salinan Wasiat KHI">Salinan Wasiat Menurut KHI (Maksimal 1/3 Harta)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Nama Notaris Penyimpan Dokumen Asli</label>
+                    <input type="text" id="willNotaryInput" placeholder="Contoh: Notaris Diana Putri, S.H., M.Kn." class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Ringkasan Isi Salinan Wasiat</label>
+                    <textarea id="willContentInput" rows="3" placeholder="Rincian salinan wasiat..." class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="closeWillWizardModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-xl text-xs font-medium cursor-pointer">Batal</button>
+                <button onclick="submitWillWizard()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs cursor-pointer">Enkripsi & Simpan Salinan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Heir Certificate Modal -->
+    <div id="uploadDocModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="font-serif font-bold text-lg text-navy-900">Verifikasi Ahli Waris (Wajib Sertifikat/Akta)</h3>
+                <button onclick="closeUploadModal()" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Pilih Subjek Ahli Waris</label>
+                    <select id="uploadHeirSelect" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                        <!-- Dynamically populated -->
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Jenis Sertifikat / Akta Bukti</label>
+                    <select id="uploadDocType" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                        <option value="Akta Kelahiran & KK">Sertifikat / Kutipan Akta Kelahiran & KK</option>
+                        <option value="Akta Nikah">Buku / Kutipan Akta Nikah</option>
+                        <option value="Sertifikat DNA / Penetapan Pengadilan">Sertifikat Uji DNA / Penetapan Pengadilan</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Nomor Registrasi Akta / Sertifikat</label>
+                    <input type="text" id="uploadCertNumber" placeholder="Contoh: 3273-LT-12051998-0012" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="closeUploadModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-xl text-xs font-medium cursor-pointer">Batal</button>
+                <button onclick="submitUploadDoc()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs cursor-pointer">Verifikasi & Masukkan Rekap</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DNA Evidence Modal -->
+    <div id="dnaModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="font-serif font-bold text-lg text-navy-900">Fasilitasi Pembuktian DNA (Putusan MK 46)</h3>
+                <button onclick="closeDnaModal()" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-3 text-xs text-gray-700">
+                <p>Sesuai Putusan MK No. 46/PUU-VIII/2010, hubungan perdata anak di luar kawin wajib dibuktikan dengan sertifikat laboratorium forensik DNA atau alat bukti sah lainnya.</p>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Nama Subjek Ahli Waris</label>
+                    <input type="text" value="Dimas" readonly class="w-full bg-gray-100 border rounded-xl p-2.5 text-xs text-gray-600">
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Rumah Sakit / Laboratorium Rujukan</label>
+                    <select class="w-full border rounded-xl p-2.5 text-xs">
+                        <option>Lembaga Forensik RS Cipto Mangunkusumo (RSCM)</option>
+                        <option>Laboratorium DNA Pusdokkes Polri</option>
+                    </select>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="closeDnaModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-xl text-xs font-medium cursor-pointer">Batal</button>
+                <button onclick="submitDnaRequest()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs cursor-pointer">Ajukan Fasilitasi Uji</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Consultation / Notary Facilitator Booking Modal -->
+    <div id="consultModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="font-serif font-bold text-lg text-navy-900" id="consultModalTitle">Pengajuan Fasilitasi</h3>
+                <button onclick="closeConsultModal()" class="text-gray-400 hover:text-gray-600 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div class="bg-amber-50 border border-amber-200 p-2.5 rounded-xl text-amber-950">
+                    <strong>Informasi Biaya Terpisah:</strong> E-Waris Nusantara bertindak sebagai fasilitator penjadwalan. Biaya jasa profesional Advokat/Notaris disepakati terpisah langsung dengan mitra praktisi.
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Nama Pemohon</label>
+                    <input type="text" id="consultName" placeholder="Nama Lengkap" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Nomor WhatsApp / Kontak</label>
+                    <input type="text" id="consultPhone" placeholder="0812xxxxxxxx" class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500">
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Kebutuhan Layanan / Pokok Perkara</label>
+                    <textarea id="consultNotes" rows="3" placeholder="Contoh: Pendampingan pembuatan akta wasiat pribadi / mediasi pembagian waris..." class="w-full border rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-gold-500"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2 pt-2">
+                <button onclick="closeConsultModal()" class="px-4 py-2 bg-gray-200 text-gray-700 rounded-xl text-xs font-medium cursor-pointer">Batal</button>
+                <button onclick="submitConsultation()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs cursor-pointer">Kirim Permintaan Fasilitasi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Application State in Memory (No localStorage)
+        const appState = {
+            pdpAccepted: false,
+            currentSystem: 'islam', // 'islam' or 'bw'
+            tirkahTotal: 900000000,
+            spouses: [
+                { id: 1, name: 'Siti Aminah', label: 'Istri ke-1 (Akta Nikah Terverifikasi)' },
+                { id: 2, name: 'Dewi Lestari', label: 'Istri ke-2 (Akta Nikah Terverifikasi)' }
+            ],
+            children: [
+                { id: 1, name: 'Budi Wijaya', branch: 'Siti Aminah', status: 'Kandung', cert: 'Akta Lahir No. 112/1995', verified: true },
+                { id: 2, name: 'Siti Rahma', branch: 'Siti Aminah', status: 'Kandung', cert: 'Akta Lahir No. 204/1998', verified: true },
+                { id: 3, name: 'Kevin Wijaya', branch: 'Dewi Lestari', status: 'Kandung', cert: 'Akta Lahir No. 089/2003', verified: true },
+                { id: 4, name: 'Rina Wijaya', branch: 'Dewi Lestari', status: 'Kandung', cert: 'Akta Lahir No. 311/2006', verified: true },
+                { id: 5, name: 'Dimas', branch: 'Dewi Lestari', status: 'Luar Kawin', cert: 'Belum Ada Sertifikat DNA', verified: false }
+            ],
+            assets: [
+                { id: 1, name: 'Tanah & Bangunan (Rumah Utama)', cert: 'SHM No. 01928/Jaksel', cat: 'Harta Bersama', val: 1000000000, verified: true, status: 'Direkap (Sertifikat Sah)' },
+                { id: 2, name: 'Ruko Komersial Depok (#2)', cert: 'SHGB No. 00412/Depok', cat: 'Harta Bawaan', val: 300000000, verified: true, status: 'Direkap (Peringatan Pengalihan)' },
+                { id: 3, name: 'Deposito Bank Syariah Nusantara', cert: 'Bilyet No. DEP-88291', cat: 'Harta Bersama', val: 200000000, verified: true, status: 'Direkap (Sertifikat Sah)' }
+            ],
+            vaultWasiats: [
+                { id: 1, type: 'Salinan Akta Wasiat Notariil', title: 'Salinan Akta Wasiat No. 14/2025', notary: 'Notaris Diana Putri, S.H., M.Kn.', desc: 'Salinan digital arsip keluarga. Dokumen asli disimpan pada protokol Notaris.', status: 'Salinan Terenkripsi' },
+                { id: 2, type: 'Salinan Wasiat Olografis', title: 'Salinan Surat Wasiat Pribadi', notary: 'Notaris Hendra Wijaya, S.H., M.Kn.', desc: 'Salinan wasiat tulis tangan pewaris yang akta penitipan aslinya berada di Notaris.', status: 'Salinan Terenkripsi' }
+            ],
+            notaries: [
+                { id: 1, name: 'Diana Putri, S.H., M.Kn.', spec: 'notariil', desc: 'Layanan: Pembuatan Akta Wasiat Umum (Notariil) & Penyimpanan Protokol', loc: 'SK Kemenkumham No. AHU-0192 | Jakarta Selatan' },
+                { id: 2, name: 'Hendra Wijaya, S.H., M.Kn.', spec: 'pribadi', desc: 'Layanan: Pendampingan Pembuatan Akta Wasiat Pribadi / Olografis (Pasal 932 BW)', loc: 'SK Kemenkumham No. AHU-0844 | Bandung' }
+            ],
+            advocates: [
+                { id: 1, name: 'Dr. H. M. Haris, S.H., M.H.', spec: 'islam', desc: 'Spesialisasi: Hukum Kewarisan Islam & Mediasi', lic: 'PERADI/2018/10492 | DKI Jakarta' },
+                { id: 2, name: 'Cornelia Silitonga, S.H., LL.M.', spec: 'perdata', desc: 'Spesialisasi: Hukum Perdata (BW) & Sengketa Aset', lic: 'PERADI/2020/55812 | Bandung / Nasional' }
+            ]
+        };
+
+        // PDP Checkbox handler
+        const pdpCheckbox = document.getElementById('pdpCheckbox');
+        const pdpBtn = document.getElementById('pdpBtn');
+        pdpCheckbox.addEventListener('change', function() {
+            if(this.checked) {
+                pdpBtn.disabled = false;
+                pdpBtn.classList.remove('bg-gray-300', 'text-gray-500', 'cursor-not-allowed');
+                pdpBtn.classList.add('bg-gold-500', 'text-navy-900', 'hover:bg-gold-600', 'font-bold', 'cursor-pointer');
+            } else {
+                pdpBtn.disabled = true;
+                pdpBtn.classList.add('bg-gray-300', 'text-gray-500', 'cursor-not-allowed');
+                pdpBtn.classList.remove('bg-gold-500', 'text-navy-900', 'hover:bg-gold-600', 'font-bold', 'cursor-pointer');
+            }
+        });
+
+        function acceptPDP() {
+            appState.pdpAccepted = true;
+            document.getElementById('pdpModal').classList.add('hidden');
+            showToast('Persetujuan pelindungan data pribadi tercatat sesuai UU PDP.', 'success');
+        }
+
+        function resetSessionData() {
+            showToast('Seluruh data memori sesi berhasil dibersihkan demi privasi Anda.', 'success');
+        }
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabId}`);
+            if(target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.dataset.tab === tabId) {
+                    btn.classList.add('bg-navy-800', 'text-gold-500', 'border', 'border-gold-500/30');
+                } else {
+                    btn.classList.remove('bg-navy-800', 'text-gold-500', 'border', 'border-gold-500/30');
+                }
+            });
+
+            document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+                if(btn.dataset.tab === tabId) {
+                    btn.classList.add('text-gold-500', 'font-bold');
+                    btn.classList.remove('text-gray-300');
+                } else {
+                    btn.classList.remove('text-gold-500', 'font-bold');
+                    btn.classList.add('text-gray-300');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // Toast Notification System
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            let bgClass = 'bg-navy-900 text-white border-gold-500';
+            if(type === 'success') bgClass = 'bg-emerald-800 text-white border-emerald-500';
+            if(type === 'error') bgClass = 'bg-red-800 text-white border-red-500';
+
+            toast.className = `${bgClass} px-4 py-3 rounded-xl shadow-xl text-xs font-medium border flex items-center space-x-2 pointer-events-auto transform translate-y-2 opacity-0 transition-all duration-300 max-w-sm`;
+            toast.innerHTML = `<i data-lucide="info" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        // Render Family Tree
+        function renderFamilyTree() {
+            const container = document.getElementById('familyBranchesContainer');
+            container.innerHTML = '';
+
+            appState.spouses.forEach((spouse, index) => {
+                const spouseChildren = appState.children.filter(c => c.branch === spouse.name);
+                const borderColors = index === 0 ? 'border-amber-200 bg-amber-50/60' : 'border-indigo-200 bg-indigo-50/60';
+                const badgeColor = index === 0 ? 'bg-amber-600' : 'bg-indigo-600';
+                const borderLine = index === 0 ? 'border-amber-400' : 'border-indigo-400';
+
+                let childrenHtml = spouseChildren.map(child => `
+                    <div class="bg-white p-2 rounded-lg border text-xs flex justify-between items-center shadow-xs">
+                        <div>
+                            <strong>Anak:</strong> ${child.name} (${child.status})
+                            <p class="text-[10px] text-gray-400">${child.cert}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[10px] ${child.verified ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'} px-1.5 py-0.5 rounded font-medium">${child.verified ? 'Bersertifikat' : 'Belum Sah'}</span>
+                            <button onclick="removeChild(${child.id})" class="text-red-500 hover:text-red-700 cursor-pointer" title="Hapus"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+
+                const branchDiv = document.createElement('div');
+                branchDiv.className = `${borderColors} p-3.5 rounded-xl border space-y-2.5`;
+                branchDiv.innerHTML = `
+                    <div class="flex justify-between items-center bg-white p-2.5 rounded-lg border">
+                        <div>
+                            <span class="text-[10px] ${badgeColor} text-white px-2 py-0.5 rounded font-bold">Istri ke-${index+1}</span>
+                            <p class="font-bold text-xs text-navy-800 mt-0.5">${spouse.name}</p>
+                        </div>
+                        <button onclick="removeSpouse(${spouse.id})" class="text-red-500 hover:text-red-700 text-xs cursor-pointer" title="Hapus Pasangan"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                    <div class="pl-3 border-l-2 ${borderLine} space-y-2">
+                        ${childrenHtml || '<p class="text-[11px] text-gray-400 italic">Belum ada anak terdaftar</p>'}
+                    </div>
+                `;
+                container.appendChild(branchDiv);
+            });
+            lucide.createIcons();
+            updateSelectOptions();
+        }
+
+        // Render Calculation Results Table with AI Total Estimation
+        function renderCalcTable() {
+            const tbody = document.getElementById('calcResultBody');
+            tbody.innerHTML = '';
+
+            const total = appState.tirkahTotal;
+            const verifiedChildren = appState.children.filter(c => c.verified);
+            const spouseCount = Math.max(appState.spouses.length, 1);
+
+            let results = [];
+            let sumDistributed = 0;
+
+            if(appState.currentSystem === 'islam') {
+                // Faraid estimation: Spouses share 1/8 total, remaining 7/8 distributed to verified children
+                const spouseTotalShare = total * (1/8);
+                const perSpouse = Math.round(spouseTotalShare / spouseCount);
+
+                appState.spouses.forEach((sp, idx) => {
+                    sumDistributed += perSpouse;
+                    results.push({
+                        name: `${sp.name} (Istri ${idx+1})`,
+                        portion: `1/${8 * spouseCount}`,
+                        value: `Rp ${perSpouse.toLocaleString('id-ID')}`,
+                        ref: 'KHI Pasal 180'
+                    });
+                });
+
+                const childrenPool = total - sumDistributed;
+                const childCount = Math.max(verifiedChildren.length, 1);
+                const perChild = Math.round(childrenPool / childCount);
+
+                verifiedChildren.forEach((ch, idx) => {
+                    const val = (idx === verifiedChildren.length - 1) ? (total - sumDistributed) : perChild;
+                    sumDistributed += val;
+                    results.push({
+                        name: `${ch.name} (${ch.status})`,
+                        portion: `~${((val / total) * 100).toFixed(1)}%`,
+                        value: `Rp ${val.toLocaleString('id-ID')}`,
+                        ref: 'KHI Pasal 176'
+                    });
+                });
+            } else {
+                // Civil BW estimation: Equal shares among living spouses and verified children
+                const totalHeirs = spouseCount + verifiedChildren.length;
+                const perHeir = Math.round(total / Math.max(totalHeirs, 1));
+
+                appState.spouses.forEach((sp, idx) => {
+                    sumDistributed += perHeir;
+                    results.push({
+                        name: `${sp.name} (Istri ${idx+1})`,
+                        portion: `1/${totalHeirs}`,
+                        value: `Rp ${perHeir.toLocaleString('id-ID')}`,
+                        ref: 'KUHPerdata Ps. 852a'
+                    });
+                });
+
+                verifiedChildren.forEach((ch, idx) => {
+                    const val = (idx === verifiedChildren.length - 1) ? (total - sumDistributed) : perHeir;
+                    sumDistributed += val;
+                    results.push({
+                        name: `${ch.name} (${ch.status})`,
+                        portion: `1/${totalHeirs}`,
+                        value: `Rp ${val.toLocaleString('id-ID')}`,
+                        ref: 'KUHPerdata Ps. 852'
+                    });
+                });
+            }
+
+            results.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-gray-50';
+                tr.innerHTML = `
+                    <td class="p-2 font-medium text-navy-900">${row.name}</td>
+                    <td class="p-2 font-bold text-gold-600">${row.portion}</td>
+                    <td class="p-2 font-bold text-navy-800">${row.value}</td>
+                    <td class="p-2"><span class="bg-navy-800/10 text-navy-900 px-2 py-0.5 rounded text-[10px] font-semibold">${row.ref}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Update Total Estimation Displays
+            const formattedTotal = `Rp ${total.toLocaleString('id-ID')}`;
+            document.getElementById('treeTirkahLabel').innerText = `Tirkah Terverifikasi: ${formattedTotal}`;
+            document.getElementById('calcTotalTirkahDisplay').innerText = formattedTotal;
+            document.getElementById('calcTotalDistributedDisplay').innerText = `Rp ${sumDistributed.toLocaleString('id-ID')} (100%)`;
+            document.getElementById('calcFooterTotal').innerText = `Rp ${sumDistributed.toLocaleString('id-ID')}`;
+        }
+
+        function setLegalSystem(sys) {
+            appState.currentSystem = sys;
+            document.querySelectorAll('.system-btn').forEach(btn => {
+                if(btn.dataset.sys === sys) {
+                    btn.classList.add('bg-navy-800', 'text-gold-500', 'shadow');
+                    btn.classList.remove('text-gray-600', 'hover:text-navy-800');
+                } else {
+                    btn.classList.remove('bg-navy-800', 'text-gold-500', 'shadow');
+                    btn.classList.add('text-gray-600', 'hover:text-navy-800');
+                }
+            });
+
+            const badge = document.getElementById('activeSystemBadge');
+            badge.innerText = sys === 'islam' ? 'Kompilasi Hukum Islam' : 'KUHPerdata (BW Barat)';
+            renderCalcTable();
+            showToast(`Estimasi AI diperbarui ke sistem ${badge.innerText}.`, 'info');
+        }
+
+        // Render Merged Asset & Heir Recapitulation
+        function renderAssetTable() {
+            const tbody = document.getElementById('assetTableBody');
+            tbody.innerHTML = '';
+
+            let totalBawaan = 0;
+            let totalBersama = 0;
+
+            appState.assets.forEach(asset => {
+                if(asset.verified) {
+                    if(asset.cat === 'Harta Bawaan') totalBawaan += asset.val;
+                    else totalBersama += asset.val;
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-gray-50';
+                tr.innerHTML = `
+                    <td class="p-3 font-medium text-navy-900">${asset.name}</td>
+                    <td class="p-3 font-mono text-[11px] text-gray-600">${asset.cert}</td>
+                    <td class="p-3"><span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-[10px] font-semibold">${asset.cat}</span></td>
+                    <td class="p-3 font-bold text-navy-800">Rp ${asset.val.toLocaleString('id-ID')}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${asset.status.includes('Peringatan') || !asset.verified ? 'bg-red-100 text-red-800' : 'bg-green-100 text-green-800'}">${asset.status}</span></td>
+                    <td class="p-3 text-right">
+                        <button onclick="showAssetDetail('${asset.name}', '${asset.cert}')" class="text-navy-800 hover:text-gold-600 font-semibold cursor-pointer">Lihat Sertifikat</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('assetRecapCount').innerText = `${appState.assets.length} Aset Tercatat`;
+
+            // Update Stepper
+            document.getElementById('step1Val').innerText = `Rp ${totalBawaan.toLocaleString('id-ID')}`;
+            const hakPasangan = totalBersama * 0.5;
+            document.getElementById('step2Val').innerText = `Rp ${totalBersama.toLocaleString('id-ID')} (Hak Istri: Rp ${hakPasangan.toLocaleString('id-ID')})`;
+            const tirkahMurni = totalBawaan + (totalBersama * 0.5);
+            document.getElementById('step3Val').innerText = `Rp ${tirkahMurni.toLocaleString('id-ID')}`;
+            appState.tirkahTotal = tirkahMurni;
+            renderCalcTable();
+        }
+
+        // Render Heir Recapitulation List inside Merged Module
+        function renderHeirVerification() {
+            const list = document.getElementById('heirVerificationList');
+            list.innerHTML = '';
+
+            appState.children.forEach(child => {
+                const initials = child.name.split(' ').map(n => n[0]).join('');
+                const item = document.createElement('div');
+                item.className = 'bg-cream/40 p-4 rounded-xl border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4';
+                item.innerHTML = `
+                    <div class="flex items-center space-x-3 w-full md:w-auto">
+                        <div class="w-10 h-10 rounded-full ${child.verified ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'} flex items-center justify-center font-bold shrink-0">${initials}</div>
+                        <div>
+                            <h5 class="font-bold text-sm text-navy-900">${child.name} <span class="text-xs font-normal text-gray-500">(Anak ${child.status} — Cabang ${child.branch})</span></h5>
+                            <p class="text-xs text-gray-600 font-mono">Bukti Sertifikat/Akta: <strong>${child.cert}</strong></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3 w-full md:w-auto justify-between md:justify-end">
+                        <span class="px-3 py-1 ${child.verified ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'} text-xs font-bold rounded-full flex items-center space-x-1">
+                            <i data-lucide="${child.verified ? 'check-circle' : 'clock'}" class="w-3.5 h-3.5"></i>
+                            <span>${child.verified ? 'Direkap (Sertifikat Sah)' : 'Tertunda (Butuh Sertifikat)'}</span>
+                        </span>
+                        ${child.verified ? 
+                            `<button onclick="showToast('Membuka salinan terenkripsi ${child.cert}...', 'info')" class="px-3 py-1.5 bg-white border hover:bg-gray-100 text-gray-700 text-xs rounded-lg font-medium cursor-pointer">Lihat Akta</button>` :
+                            `<button onclick="openDnaModal()" class="px-3 py-1.5 bg-gold-500 hover:bg-gold-600 text-navy-900 text-xs rounded-lg font-bold cursor-pointer">Ajukan Sertifikat DNA</button>`
+                        }
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+            document.getElementById('heirRecapCount').innerText = `${appState.children.length} Ahli Waris`;
+            lucide.createIcons();
+        }
+
+        // Render Vault Documents (Copy Only)
+        function renderVaultDocs() {
+            const grid = document.getElementById('vaultDocsGrid');
+            grid.innerHTML = '';
+            appState.vaultWasiats.forEach(doc => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-5 rounded-xl border border-gray-200 hover:border-gold-500 transition space-y-3';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold">${doc.type}</span>
+                            <h5 class="font-serif font-bold text-base text-navy-900 mt-1">${doc.title}</h5>
+                        </div>
+                        <i data-lucide="file-lock" class="w-5 h-5 text-gold-600"></i>
+                    </div>
+                    <p class="text-xs text-gray-600">${doc.desc}</p>
+                    <p class="text-[11px] text-navy-800 font-semibold bg-cream px-2.5 py-1.5 rounded-lg border border-gold-500/20">Penyimpan Dokumen Asli: ${doc.notary}</p>
+                    <div class="flex justify-between items-center pt-2 border-t text-xs">
+                        <span class="text-gray-500">${doc.status}</span>
+                        <button onclick="showToast('Mengunduh arsip salinan digital (bukan akta asli)...', 'info')" class="text-gold-600 font-bold hover:underline cursor-pointer">Unduh Salinan Arsip</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Render Notary Directory inside Will Vault
+        function renderNotaries(filter = 'all') {
+            const container = document.getElementById('notaryDirectoryList');
+            if(!container) return;
+            container.innerHTML = '';
+
+            const filtered = appState.notaries.filter(n => filter === 'all' || n.spec === filter);
+            filtered.forEach(notary => {
+                const card = document.createElement('div');
+                card.className = 'bg-cream/50 p-4 rounded-xl border border-gray-200 flex items-start space-x-4';
+                card.innerHTML = `
+                    <div class="w-14 h-14 rounded-xl bg-navy-800 text-gold-500 flex items-center justify-center font-bold shrink-0">
+                        <i data-lucide="stamp" class="w-7 h-7"></i>
+                    </div>
+                    <div class="space-y-1 flex-1">
+                        <div class="flex justify-between items-start gap-2">
+                            <h5 class="font-bold text-sm text-navy-900">${notary.name}</h5>
+                            <span class="text-[10px] bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-bold shrink-0">Notaris Resmi</span>
+                        </div>
+                        <p class="text-xs text-gray-600">${notary.desc}</p>
+                        <p class="text-[11px] text-gray-400">${notary.loc}</p>
+                        <div class="pt-2 flex flex-wrap gap-2">
+                            <button onclick="openConsultModal('Fasilitasi Notaris: ${notary.name}')" class="px-3 py-1.5 bg-navy-800 text-gold-500 rounded-lg text-xs font-semibold hover:bg-navy-900 transition cursor-pointer">Ajukan Pendampingan Wasiat</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function filterNotaries(spec) {
+            renderNotaries(spec);
+        }
+
+        // Render Advocates Directory
+        function renderAdvocates(filter = 'all') {
+            const container = document.getElementById('advocateDirectoryList');
+            container.innerHTML = '';
+
+            const filtered = appState.advocates.filter(adv => filter === 'all' || adv.spec === filter);
+            filtered.forEach(adv => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-4 rounded-xl border border-gray-200 flex items-start space-x-4';
+                card.innerHTML = `
+                    <div class="w-14 h-14 rounded-xl bg-navy-800/10 text-navy-800 flex items-center justify-center font-bold text-lg shrink-0">
+                        <i data-lucide="user" class="w-7 h-7"></i>
+                    </div>
+                    <div class="space-y-1 flex-1">
+                        <div class="flex justify-between items-start gap-2">
+                            <h5 class="font-bold text-sm text-navy-900">${adv.name}</h5>
+                            <span class="text-[10px] bg-green-100 text-green-800 px-2 py-0.5 rounded font-bold shrink-0">Terdaftar PERADI</span>
+                        </div>
+                        <p class="text-xs text-gray-500">${adv.desc}</p>
+                        <p class="text-[11px] text-gray-400">No. Lisensi: ${adv.lic}</p>
+                        <p class="text-[10px] text-amber-800 font-medium">*Honorarium advokat dibayarkan terpisah dari platform</p>
+                        <button onclick="openConsultModal('Fasilitasi Advokat: ${adv.name}')" class="mt-2 px-3 py-1.5 bg-navy-800 text-gold-500 rounded-lg text-xs font-semibold hover:bg-navy-900 transition cursor-pointer">Ajukan Fasilitasi Konsultasi</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Modal State & Controls
+        let currentNodeType = 'child';
+        function openAddNodeModal(type) {
+            currentNodeType = type;
+            document.getElementById('nodeModalTitle').innerText = type === 'spouse' ? 'Tambah Pasangan Baru' : 'Tambah Anak Baru';
+            if(type === 'spouse') {
+                document.getElementById('nodeBranchGroup').style.display = 'none';
+                document.getElementById('nodeStatusGroup').style.display = 'none';
+            } else {
+                document.getElementById('nodeBranchGroup').style.display = 'block';
+                document.getElementById('nodeStatusGroup').style.display = 'block';
+            }
+            document.getElementById('addNodeModal').classList.remove('hidden');
+            document.getElementById('addNodeModal').classList.add('flex');
+        }
+        function closeAddNodeModal() {
+            document.getElementById('addNodeModal').classList.add('hidden');
+            document.getElementById('addNodeModal').classList.remove('flex');
+            document.getElementById('nodeNameInput').value = '';
+        }
+        function submitAddNode() {
+            const name = document.getElementById('nodeNameInput').value.trim();
+            if(!name) {
+                showToast('Mohon masukkan nama dengan benar.', 'error');
+                return;
+            }
+            if(currentNodeType === 'spouse') {
+                appState.spouses.push({ id: Date.now(), name: name, label: `Istri ke-${appState.spouses.length+1}` });
+                showToast(`Pasangan ${name} ditambahkan. Estimasi AI diperbarui.`, 'success');
+            } else {
+                const branch = document.getElementById('nodeBranchSelect').value;
+                const status = document.getElementById('nodeStatusSelect').value;
+                const isVerified = status === 'Kandung';
+                appState.children.push({
+                    id: Date.now(),
+                    name: name,
+                    branch: branch,
+                    status: status,
+                    cert: isVerified ? 'Akta Lahir Terlampir' : 'Menunggu Sertifikat Bukti',
+                    verified: isVerified
+                });
+                showToast(`Anak ${name} ditambahkan. Estimasi AI diperbarui.`, 'success');
+            }
+            closeAddNodeModal();
+            renderFamilyTree();
+            renderHeirVerification();
+            renderCalcTable();
+        }
+
+        function removeSpouse(id) {
+            appState.spouses = appState.spouses.filter(s => s.id !== id);
+            renderFamilyTree();
+            renderCalcTable();
+            showToast('Pasangan dihapus dari silsilah.', 'info');
+        }
+
+        function removeChild(id) {
+            appState.children = appState.children.filter(c => c.id !== id);
+            renderFamilyTree();
+            renderHeirVerification();
+            renderCalcTable();
+            showToast('Anak dihapus dari silsilah.', 'info');
+        }
+
+        function updateSelectOptions() {
+            const sel = document.getElementById('nodeBranchSelect');
+            if(sel) {
+                sel.innerHTML = '';
+                appState.spouses.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s.name;
+                    opt.textContent = s.name;
+                    sel.appendChild(opt);
+                });
+            }
+            const newHeirSel = document.getElementById('newHeirBranch');
+            if(newHeirSel) {
+                newHeirSel.innerHTML = '';
+                appState.spouses.forEach((s, i) => {
+                    const opt = document.createElement('option');
+                    opt.value = s.name;
+                    opt.textContent = `Cabang Istri ke-${i+1} (${s.name})`;
+                    newHeirSel.appendChild(opt);
+                });
+            }
+            const uploadSel = document.getElementById('uploadHeirSelect');
+            if(uploadSel) {
+                uploadSel.innerHTML = '';
+                appState.children.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.name;
+                    opt.textContent = `${c.name} (${c.status})`;
+                    uploadSel.appendChild(opt);
+                });
+            }
+        }
+
+        // Comparison Modal
+        function openComparisonModal() {
+            document.getElementById('comparisonModal').classList.remove('hidden');
+            document.getElementById('comparisonModal').classList.add('flex');
+        }
+        function closeComparisonModal() {
+            document.getElementById('comparisonModal').classList.add('hidden');
+            document.getElementById('comparisonModal').classList.remove('flex');
+        }
+
+        // Export PDF Modal
+        function openExportModal() {
+            document.getElementById('exportSysLabel').innerText = appState.currentSystem === 'islam' ? 'Kompilasi Hukum Islam' : 'KUHPerdata (BW Barat)';
+            document.getElementById('exportTirkahVal').innerText = `Rp ${appState.tirkahTotal.toLocaleString('id-ID')}`;
+            document.getElementById('exportModal').classList.remove('hidden');
+            document.getElementById('exportModal').classList.add('flex');
+        }
+        function closeExportModal() {
+            document.getElementById('exportModal').classList.add('hidden');
+            document.getElementById('exportModal').classList.remove('flex');
+        }
+        function confirmExportPdf() {
+            closeExportModal();
+            showToast('Ringkasan Estimasi AI (PDF) berhasil diunduh.', 'success');
+        }
+
+        // Add Asset Modal (Requires Certificate)
+        function openAddAssetModal() {
+            document.getElementById('addAssetModal').classList.remove('hidden');
+            document.getElementById('addAssetModal').classList.add('flex');
+        }
+        function closeAddAssetModal() {
+            document.getElementById('addAssetModal').classList.add('hidden');
+            document.getElementById('addAssetModal').classList.remove('flex');
+        }
+        function submitAddAsset() {
+            const name = document.getElementById('newAssetName').value.trim();
+            const cert = document.getElementById('newAssetCert').value.trim();
+            const cat = document.getElementById('newAssetCat').value;
+            const val = parseInt(document.getElementById('newAssetVal').value);
+            const hasCert = document.getElementById('newAssetCertVerified').checked;
+
+            if(!name || isNaN(val) || !cert) {
+                showToast('Wajib mengisi nama aset, nomor sertifikat, dan nilai estimasi.', 'error');
+                return;
+            }
+            appState.assets.push({
+                id: Date.now(),
+                name: name,
+                cert: cert,
+                cat: cat,
+                val: val,
+                verified: hasCert,
+                status: hasCert ? 'Direkap (Sertifikat Sah)' : 'Tertunda (Sertifikat Belum Diunggah)'
+            });
+            closeAddAssetModal();
+            renderAssetTable();
+            showToast('Aset berhasil direkapitulasi dengan bukti sertifikat.', 'success');
+        }
+
+        function showAssetDetail(assetName, certNo) {
+            showToast(`Menampilkan salinan terenkripsi ${certNo} untuk aset: ${assetName}`, 'info');
+        }
+
+        function requestHeirApproval() {
+            showToast('Notifikasi persetujuan kolektif ahli waris telah dikirimkan.', 'success');
+        }
+
+        // Add Heir Modal Functions
+        function openAddHeirModal() {
+            updateSelectOptions();
+            document.getElementById('addHeirModal').classList.remove('hidden');
+            document.getElementById('addHeirModal').classList.add('flex');
+        }
+        function closeAddHeirModal() {
+            document.getElementById('addHeirModal').classList.add('hidden');
+            document.getElementById('addHeirModal').classList.remove('flex');
+            document.getElementById('newHeirName').value = '';
+            document.getElementById('newHeirCert').value = '';
+        }
+        function submitAddHeir() {
+            const name = document.getElementById('newHeirName').value.trim();
+            const branch = document.getElementById('newHeirBranch').value;
+            const status = document.getElementById('newHeirStatus').value;
+            const cert = document.getElementById('newHeirCert').value.trim();
+            const hasCert = document.getElementById('newHeirCertVerified').checked;
+
+            if(!name || !cert) {
+                showToast('Wajib mengisi nama ahli waris dan nomor sertifikat/akta legal.', 'error');
+                return;
+            }
+
+            appState.children.push({
+                id: Date.now(),
+                name: name,
+                branch: branch,
+                status: status,
+                cert: cert,
+                verified: hasCert
+            });
+
+            closeAddHeirModal();
+            renderFamilyTree();
+            renderHeirVerification();
+            renderCalcTable();
+            showToast(hasCert ? `Ahli waris ${name} berhasil direkap dan ditambahkan ke simulasi AI.` : `Ahli waris ${name} ditambahkan dengan status tertunda (sertifikat belum terlampir).`, 'success');
+        }
+
+        // Will Wizard Modal
+        function openWillWizardModal() {
+            document.getElementById('willWizardModal').classList.remove('hidden');
+            document.getElementById('willWizardModal').classList.add('flex');
+        }
+        function closeWillWizardModal() {
+            document.getElementById('willWizardModal').classList.add('hidden');
+            document.getElementById('willWizardModal').classList.remove('flex');
+        }
+        function submitWillWizard() {
+            const type = document.getElementById('willTypeSelect').value;
+            const notary = document.getElementById('willNotaryInput').value.trim();
+            const content = document.getElementById('willContentInput').value.trim();
+            if(!content || !notary) {
+                showToast('Mohon lengkapi nama Notaris penyimpan asli dan ringkasan salinan wasiat.', 'error');
+                return;
+            }
+            appState.vaultWasiats.push({
+                id: Date.now(),
+                type: type,
+                title: 'Salinan Wasiat Terenkripsi Baru',
+                notary: notary,
+                desc: content,
+                status: 'Salinan Terenkripsi'
+            });
+            closeWillWizardModal();
+            renderVaultDocs();
+            showToast('Salinan wasiat berhasil disimpan. Dokumen asli tetap pada protokol Notaris.', 'success');
+        }
+
+        function updateWasiatSlider(val) {
+            document.getElementById('wasiatPctText').innerText = `${val}% dari Tirkah`;
+            const warning = document.getElementById('wasiatWarning');
+            if(val > 33) {
+                warning.innerHTML = `<strong class="text-red-600">Peringatan Kritis:</strong> Estimasi wasiat melampaui batas maksimal 1/3 harta (Pasal 195 KHI). Memerlukan persetujuan mutlak seluruh ahli waris.`;
+                warning.className = 'text-xs text-red-700 bg-red-50 p-2 rounded border border-red-200';
+            } else {
+                warning.innerHTML = `Estimasi wasiat berada di bawah batas maksimal 1/3 total harta peninggalan. Sah tanpa persetujuan mutlak ahli waris.`;
+                warning.className = 'text-xs text-gray-600';
+            }
+        }
+
+        // Upload Heir Certificate Modal
+        function openUploadModal() {
+            updateSelectOptions();
+            document.getElementById('uploadDocModal').classList.remove('hidden');
+            document.getElementById('uploadDocModal').classList.add('flex');
+        }
+        function closeUploadModal() {
+            document.getElementById('uploadDocModal').classList.add('hidden');
+            document.getElementById('uploadDocModal').classList.remove('flex');
+        }
+        function submitUploadDoc() {
+            const heir = document.getElementById('uploadHeirSelect').value;
+            const docType = document.getElementById('uploadDocType').value;
+            const certNum = document.getElementById('uploadCertNumber').value.trim();
+            if(!certNum) {
+                showToast('Mohon masukkan nomor registrasi sertifikat/akta.', 'error');
+                return;
+            }
+            const childObj = appState.children.find(c => c.name === heir);
+            if(childObj) {
+                childObj.verified = true;
+                childObj.cert = `${docType} (${certNum})`;
+            }
+            closeUploadModal();
+            renderFamilyTree();
+            renderHeirVerification();
+            renderCalcTable();
+            showToast(`Sertifikat ${docType} untuk ${heir} terverifikasi dan masuk rekapitulasi.`, 'success');
+        }
+
+        // DNA Modal
+        function openDnaModal() {
+            document.getElementById('dnaModal').classList.remove('hidden');
+            document.getElementById('dnaModal').classList.add('flex');
+        }
+        function closeDnaModal() {
+            document.getElementById('dnaModal').classList.add('hidden');
+            document.getElementById('dnaModal').classList.remove('flex');
+        }
+        function submitDnaRequest() {
+            closeDnaModal();
+            showToast('Permintaan fasilitasi uji forensik DNA berhasil dijadwalkan.', 'success');
+        }
+
+        // Compliance Modal
+        function openComplianceModal() {
+            document.getElementById('complianceModal').classList.remove('hidden');
+            document.getElementById('complianceModal').classList.add('flex');
+        }
+        function closeComplianceModal() {
+            document.getElementById('complianceModal').classList.add('hidden');
+            document.getElementById('complianceModal').classList.remove('flex');
+        }
+
+        // Mediation controls
+        function toggleMediationControl(btn, type) {
+            btn.classList.toggle('bg-red-600');
+            btn.classList.toggle('bg-white/10');
+            showToast(`Status ${type} diperbarui.`, 'info');
+        }
+        function leaveMediation() {
+            showToast('Anda telah keluar dari sesi ruang mediasi virtual.', 'info');
+        }
+        function downloadDraftAgreement() {
+            showToast('Draf Akta Perdamaian berhasil diunduh.', 'success');
+        }
+
+        function filterAdvocates(spec) {
+            renderAdvocates(spec);
+        }
+
+        // Consultation / Notary Facilitator Modal
+        function openConsultModal(titleLabel) {
+            document.getElementById('consultModalTitle').innerText = titleLabel;
+            document.getElementById('consultModal').classList.remove('hidden');
+            document.getElementById('consultModal').classList.add('flex');
+        }
+        function closeConsultModal() {
+            document.getElementById('consultModal').classList.add('hidden');
+            document.getElementById('consultModal').classList.remove('flex');
+        }
+        function submitConsultation() {
+            const name = document.getElementById('consultName').value.trim();
+            if(!name) {
+                showToast('Mohon masukkan nama pemohon.', 'error');
+                return;
+            }
+            closeConsultModal();
+            showToast('Permintaan fasilitasi terkirim. Biaya jasa mitra praktisi dibayarkan terpisah sesuai kesepakatan.', 'success');
+        }
+
+        function startTour() {
+            showToast('Panduan: 1. Rekap Aset & Ahli Waris bersertifikat -> 2. Cek Estimasi AI -> 3. Fasilitasi Notaris/Advokat.', 'info');
+            switchTab('rekapitulasi');
+        }
+
+        // Initial Renders on Load
+        window.onload = function() {
+            renderFamilyTree();
+            renderAssetTable();
+            renderVaultDocs();
+            renderNotaries();
+            renderHeirVerification();
+            renderAdvocates();
+            switchTab('beranda');
+        };
+    </script>
+</body>
+</html>
+
+```
