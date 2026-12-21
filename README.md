@@ -8,8 +8,9 @@ Prototipe interaktif fasilitator penyelesaian waris untuk presentasi dan penguji
 
 - Data nama, aset, ahli waris, Notaris, Advokat, dan mediator adalah contoh fiktif.
 - Belum ada backend, akun, basis data, pembayaran, pengiriman permintaan kepada profesional, atau integrasi instansi.
-- Data masukan dan berkas pilihan diproses di memori browser. Jangan masukkan data asli sebelum pengelola, kontak, retensi, dan keamanan produksi ditetapkan.
-- Simulasi memakai aturan terbatas KHI dan KUHPerdata, bukan model AI generatif dan bukan ketetapan hukum.
+- Data masukan dan berkas pilihan diproses di browser. Kasus hanya tersimpan di localStorage perangkat pengguna bila pengguna menekan Simpan Kasus atau menyalakan simpan otomatis, tanpa berkas lampiran dan tanpa kata sandi. Jangan masukkan data asli sebelum pengelola, kontak, retensi, dan keamanan produksi ditetapkan.
+- Mini Lawyer memakai mesin hukum lokal secara bawaan. Pertanyaan hanya dikirim ke model AI eksternal gratis bila pengguna menyalakan izin AI eksternal di halaman Mini Lawyer.
+- Kalkulator memakai aturan terbatas KHI dan KUHPerdata dan bukan ketetapan hukum. Mini Lawyer hybrid dengan mesin hukum lokal sebagai pengaman fakta dan cadangan.
 
 ## Modul yang dapat dicoba
 
@@ -20,11 +21,14 @@ Prototipe interaktif fasilitator penyelesaian waris untuk presentasi dan penguji
 5. Simulasi mediasi lokal dengan kamera dan mikrofon perangkat, catatan poin, serta unduhan draf kesepakatan PDF.
 6. Formulir permintaan konsultasi dan persetujuan kolektif yang tersimpan di sesi browser.
 7. Panduan tur, laporan data sesi PDF dan unduhan dokumen PDF bertemplate LEGASI, dan penghapusan data sesi.
-8. Pusat Kebijakan bergaya korporat pada folder `kebijakan`, berisi Kebijakan Pengguna, Kebijakan Privasi, Syarat Layanan, Kebijakan Platform, Keamanan Data, Transparansi Kalkulator, serta Pengaduan dan Hak Data. Seluruhnya draf prototipe versi 0.1 dan belum berlaku untuk produksi.
+8. Dashboard Kasus dengan checklist dokumen otomatis, timeline aktivitas, pusat notifikasi sesi, simpan dan muat kasus lokal, serta ekspor dan impor JSON kasus.
+9. Estimasi biaya penyelesaian yang dapat diubah, glosarium dan pertanyaan umum yang dapat dicari, serta roadmap pengembangan dan investor.
+10. Enam video edukasi terpisah di homepage dengan voice over narasi natural, tersimpan di folder videos repositori.
+11. Pusat Kebijakan bergaya korporat pada folder `kebijakan`, berisi Kebijakan Pengguna, Kebijakan Privasi, Syarat Layanan, Kebijakan Platform, Keamanan Data, Transparansi Kalkulator, serta Pengaduan dan Hak Data. Seluruhnya draf prototipe versi 0.1 dan belum berlaku untuk produksi.
 
 ## Batas hukum dan teknis
 
-- Hukum adat, saudara pewaris, ahli waris pengganti, penghalang waris, hibah, perjanjian perkawinan terperinci, dan pembagian aset fisik belum dimodelkan.
+- Hukum adat dan status anak di luar perkawinan sengaja belum dihitung. Keduanya adalah pengembangan tahap lanjut yang membutuhkan riset, validasi hukum, dan investasi, dan ditampilkan sebagai roadmap investor di homepage. Saudara pewaris, ahli waris pengganti, penghalang waris, hibah, perjanjian perkawinan terperinci, dan pembagian aset fisik juga belum dimodelkan.
 - Nomor dokumen dan berkas yang dipilih belum membuktikan keaslian. Pemeriksaan dokumen asli dan instansi penerbit tetap diperlukan.
 - Direktori profesional adalah ilustrasi, bukan mitra resmi.
 - Draf kesepakatan luar pengadilan bukan Akta Perdamaian dan tidak mempunyai kekuatan eksekutorial.
