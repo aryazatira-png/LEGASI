@@ -199,6 +199,35 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
       <div class="bg-navy-900 text-white p-6 rounded-2xl border border-gold-500/30"><i data-lucide="map" class="w-7 h-7 text-gold-500 mb-3"></i><h4 class="font-bold text-lg font-serif">Batas yang Ditampilkan Jujur</h4><p class="text-xs text-gray-300 mt-2">Hukum adat, ahli waris pengganti, saudara pewaris, verifikasi Dukcapil atau BPN, tanda tangan elektronik tersertifikasi, pembayaran, dan akun pengguna masih menjadi roadmap.</p></div>
     </div>
   </div>
+
+<div class="space-y-4">
+  <div><h3 class="text-2xl font-serif font-bold text-navy-800">Biaya Langganan Tools</h3><p class="text-xs text-gray-500">Harga berikut hanya untuk tools inventaris aset. Vault Wasiat mempunyai langganan terpisah.</p></div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="bg-white p-6 rounded-3xl border shadow-sm">
+      <div class="flex items-start justify-between gap-3"><h4 class="text-2xl font-bold text-navy-900">Starter</h4><span class="bg-navy-800 text-white text-xs font-bold px-3 py-1.5 rounded-full">Gratis</span></div>
+      <p class="text-sm text-gray-600 mt-3">Untuk inventaris aset dengan total nilai kurang dari Rp50.000.000.</p>
+      <ul class="text-xs text-gray-600 space-y-2 mt-4"><li>Input harta manual gratis</li><li>Inventaris aset dasar</li><li>Simulasi KHI dan BW</li></ul>
+      <button onclick="chooseInventoryPlan('starter')" class="mt-5 w-full py-2.5 border border-navy-800 text-navy-900 rounded-xl text-xs font-bold">Pakai Starter</button>
+    </div>
+    <div class="bg-white p-6 rounded-3xl border-2 border-gold-500 shadow-md relative">
+      <span class="absolute -top-3 left-5 bg-gold-500 text-navy-900 text-[10px] font-extrabold px-3 py-1 rounded-full">PALING SESUAI UNTUK KELUARGA</span>
+      <div class="flex items-start justify-between gap-3"><h4 class="text-2xl font-bold text-navy-900">Plus</h4><span class="bg-navy-800 text-white text-xs font-bold px-3 py-1.5 rounded-full">Rp49.000/bln</span></div>
+      <p class="text-sm text-gray-600 mt-3">Inventaris aset dan data ahli waris terhubung langsung ke kalkulator.</p>
+      <ul class="text-xs text-gray-600 space-y-2 mt-4"><li>Total harta otomatis dari inventaris</li><li>Pemisahan harta bersama per cabang</li><li>Data ahli waris dan berkas akta</li></ul>
+      <button onclick="chooseInventoryPlan('plus')" class="mt-5 w-full py-2.5 bg-gold-500 text-navy-900 rounded-xl text-xs font-bold">Aktifkan Demo Plus</button>
+    </div>
+    <div class="bg-navy-900 text-white p-6 rounded-3xl border border-gold-500/40 shadow-sm">
+      <div class="flex items-start justify-between gap-3"><h4 class="text-2xl font-bold">Pro</h4><span class="bg-gold-500 text-navy-900 text-xs font-bold px-3 py-1.5 rounded-full">Mulai Rp149.000/bln</span></div>
+      <p class="text-sm text-gray-300 mt-3">Kapasitas besar untuk aset banyak dan kebutuhan keluarga yang kompleks.</p>
+      <ul class="text-xs text-gray-300 space-y-2 mt-4"><li>Semua fitur Plus</li><li>Kapasitas inventaris lebih besar</li><li>Kasus multi cabang dan aset kompleks</li></ul>
+      <button onclick="chooseInventoryPlan('pro')" class="mt-5 w-full py-2.5 bg-white text-navy-900 rounded-xl text-xs font-bold">Aktifkan Demo Pro</button>
+    </div>
+  </div>
+  <div class="bg-cream border border-gold-500/40 rounded-3xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div><h4 class="font-serif font-bold text-lg text-navy-900">Vault Wasiat Rp50.000 per 2 bulan</h4><p class="text-xs text-gray-600 mt-1">Langganan Vault terpisah dari inventaris aset dan wajib diperpanjang setiap 2 bulan. Pengguna jasa fasilitator LEGASI untuk pembuatan akta atau penghubungan ke Notaris memperoleh 2 bulan pertama gratis.</p><p class="text-xs font-bold text-red-700 mt-2">Bila tidak diperpanjang, salinan wasiat di server akan dihapus setelah masa aktif berakhir. Unduh arsip terenkripsi sebelum jatuh tempo.</p></div>
+    <button onclick="switchTab('vault')" class="shrink-0 px-5 py-3 bg-navy-800 text-gold-500 rounded-xl text-xs font-bold">Lihat Vault Wasiat</button>
+  </div>
+</div>
 </section>
 
 <section id="tab-kalkulator" class="tab-content space-y-6">
@@ -246,8 +275,8 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
               <span class="block text-gray-600 mt-1">Pengguna memasukkan total harta warisan secara mandiri. Kalkulator tetap dapat digunakan tanpa biaya.</span>
             </button>
             <button id="autoModeBtn" onclick="setEstateMode('auto')" class="text-left border-2 rounded-2xl p-4 bg-white">
-              <span class="font-bold text-navy-900">Berbayar Bulanan, Otomatis</span>
-              <span class="block text-gray-600 mt-1">Total harta dihitung otomatis dari inventaris aset, termasuk pemisahan harta bersama per cabang perkawinan.</span>
+              <span class="font-bold text-navy-900">Inventaris Aset Otomatis</span>
+              <span class="block text-gray-600 mt-1">Starter gratis untuk total aset kurang dari Rp50.000.000. Plus Rp49.000 per bulan. Pro mulai Rp149.000 per bulan untuk kapasitas besar dan kebutuhan kompleks.</span>
               <span id="premiumLockText" class="block font-bold text-gold-600 mt-2">Terkunci untuk pengguna gratis</span>
             </button>
           </div>
@@ -258,8 +287,8 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
             <p class="text-gray-500">Isi total harta peninggalan yang akan dihitung sebelum biaya jenazah, utang, dan wasiat. Bila ada harta bersama, pastikan separuh hak pasangan sudah dipisahkan terlebih dahulu.</p>
           </div>
           <div id="premiumWrap" class="hidden text-xs bg-navy-900 text-white rounded-2xl p-4 space-y-3">
-            <p><strong>Inventaris aset otomatis adalah fitur berlangganan bulanan.</strong> Belum ada pembayaran nyata dan harga langganan belum ditetapkan.</p>
-            <button id="premiumDemoBtn" onclick="activatePremiumDemo()" class="px-4 py-2 bg-gold-500 text-navy-900 rounded-xl font-bold">Aktifkan Demo Premium untuk Presentasi</button>
+            <p><strong>Langganan ini hanya untuk tools inventaris aset.</strong> Starter gratis untuk aset kurang dari Rp50.000.000, Plus Rp49.000 per bulan, Pro mulai Rp149.000 per bulan. Belum ada pembayaran nyata pada demo ini.</p>
+            <button id="premiumDemoBtn" onclick="activatePremiumDemo()" class="px-4 py-2 bg-gold-500 text-navy-900 rounded-xl font-bold">Aktifkan Demo Plus Rp49.000/bln</button>
             <p id="premiumStatus" class="text-gray-300">Demo premium belum aktif. Kalkulator gratis manual tetap berjalan.</p>
           </div>
         </div>
@@ -340,6 +369,26 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
       <div class="flex flex-wrap gap-2"><label class="px-4 py-2 bg-white border border-navy-800/20 text-navy-800 font-bold rounded-xl text-xs cursor-pointer">Impor Vault PDF<input id="vaultImportInput" type="file" accept="application/pdf" class="hidden" onchange="importVaultPdf(this.files[0]);this.value=''"></label><button onclick="fillExampleWill()" class="px-4 py-2 bg-white border border-navy-800/20 text-navy-800 font-bold rounded-xl text-xs w-fit">Isi Contoh Akta Wasiat</button><button onclick="openWillWizardModal()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs w-fit">Simpan Salinan Terenkripsi</button></div>
     </div>
     <div class="bg-amber-50 border-l-4 border-amber-600 p-4 rounded-xl text-xs text-amber-950"><strong>Salinan bukan dokumen asli.</strong> Minuta akta Notaris disimpan dalam protokol Notaris sesuai UU Jabatan Notaris. Vault prototipe hanya menyimpan ringkasan yang Anda ketik dan metadata berkas pilihan di memori browser. Data hilang saat halaman dimuat ulang kecuali arsip vault PDF terenkripsi diunduh dan diimpor kembali.</div>
+    <div class="bg-cream border border-gold-500/50 rounded-2xl p-5 space-y-4">
+  <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+    <div><h4 class="font-serif font-bold text-lg text-navy-900">Langganan Vault Wasiat</h4><p class="text-xs text-gray-600 mt-1">Rp50.000 untuk masa aktif 2 bulan. Perpanjangan dilakukan setiap 2 bulan agar salinan tetap tersimpan di server.</p></div>
+    <span id="vaultPlanBadge" class="text-[10px] bg-amber-100 text-amber-800 px-2.5 py-1 rounded font-bold w-fit">Belum Berlangganan</span>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Biaya</p><p class="font-bold text-sm mt-1">Rp50.000 / 2 bulan</p></div>
+    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Status masa aktif</p><p id="vaultPlanStatus" class="font-bold text-sm mt-1">Belum aktif</p></div>
+    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Jatuh tempo berikutnya</p><p id="vaultPlanExpiry" class="font-bold text-sm mt-1">Belum ada</p></div>
+  </div>
+  <div class="bg-white border rounded-xl p-3 text-xs space-y-1">
+    <p><strong>Gratis 2 bulan pertama</strong> untuk pengguna yang memakai jasa fasilitator LEGASI untuk membuat akta atau dihubungkan ke Notaris.</p>
+    <p class="text-red-700 font-semibold">Jika langganan tidak diperpanjang setiap 2 bulan, salinan wasiat akan dihapus dari server setelah masa aktif berakhir.</p>
+    <p class="text-gray-500">Pengingat dikirim sebelum jatuh tempo. Pengguna tetap dapat mengunduh arsip terenkripsi sebagai cadangan pribadi sebelum masa aktif berakhir.</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <button onclick="activateVaultPlan(false)" class="px-4 py-2.5 bg-navy-800 text-gold-500 rounded-xl text-xs font-bold">Perpanjang Demo Rp50.000</button>
+    <button onclick="activateVaultPlan(true)" class="px-4 py-2.5 bg-gold-500 text-navy-900 rounded-xl text-xs font-bold">Klaim 2 Bulan Gratis via Fasilitator</button>
+  </div>
+</div>
     <div class="bg-navy-900 text-white p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 border border-gold-500/30">
       <div class="flex gap-4"><div class="p-3 bg-gold-500 text-navy-900 rounded-xl h-fit"><i data-lucide="key-round" class="w-8 h-8"></i></div><div><span class="text-[10px] bg-gold-500 text-navy-900 px-2 py-0.5 rounded font-bold uppercase">Web Crypto di browser</span><h4 class="font-serif font-bold text-lg mt-1">AES-GCM dengan Kata Sandi Pengguna</h4><p class="text-xs text-gray-300">Kata sandi tidak disimpan. Jika lupa, isi terenkripsi tidak dapat dipulihkan oleh prototipe.</p></div></div>
       <div class="text-xs bg-navy-800 p-3 rounded-xl border border-gold-500/20"><p>Hash SHA-256 dibuat saat salinan baru disimpan.</p><p class="text-gray-400 mt-1">Belum ada integrasi PSrE.</p></div>
@@ -523,11 +572,11 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
         <section data-settings-panel="langganan" class="settings-panel hidden space-y-3">
           <h4 class="font-bold text-sm text-navy-800">Langganan dan Pembayaran</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="border rounded-2xl p-4 bg-cream"><p class="font-bold">Gratis</p><p class="text-gray-600 mt-1">Kalkulator dengan input total harta manual.</p><p class="font-bold mt-3">Rp0</p></div>
-            <div class="border-2 border-gold-500 rounded-2xl p-4"><p class="font-bold">Premium Bulanan</p><p class="text-gray-600 mt-1">Inventaris aset otomatis dan pemisahan harta bersama per cabang.</p><p class="font-bold mt-3">Harga belum ditetapkan</p></div>
+            <div class="border rounded-2xl p-4 bg-cream"><p class="font-bold">Starter</p><p class="text-gray-600 mt-1">Inventaris aset kurang dari Rp50.000.000 dan input harta manual.</p><p class="font-bold mt-3">Gratis</p></div>
+            <div class="border-2 border-gold-500 rounded-2xl p-4"><p class="font-bold">Plus dan Pro</p><p class="text-gray-600 mt-1">Plus untuk inventaris aset dan data ahli waris. Pro untuk kapasitas besar dan kebutuhan kompleks.</p><p class="font-bold mt-3">Plus Rp49.000/bln, Pro mulai Rp149.000/bln</p><p class="text-gray-600 mt-2">Vault Wasiat terpisah: Rp50.000 per 2 bulan.</p></div>
           </div>
           <p id="subscriptionStatus" class="bg-amber-50 border border-amber-200 rounded-xl p-3"></p>
-          <button onclick="activatePremiumDemo();renderAccount()" class="px-4 py-2.5 bg-gold-500 text-navy-900 rounded-xl font-bold">Aktifkan Demo Premium</button>
+          <button onclick="chooseInventoryPlan('plus');renderAccount()" class="px-4 py-2.5 bg-gold-500 text-navy-900 rounded-xl font-bold">Aktifkan Demo Plus</button>
         </section>
         <section data-settings-panel="keamanan" class="settings-panel hidden space-y-3">
           <h4 class="font-bold text-sm text-navy-800">Keamanan dan Privasi</h4>
@@ -647,7 +696,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
 </div>
 <script>
 const initialState={
-  pdpAccepted:false,currentSystem:'islam',fatherAlive:false,motherAlive:false,funeral:0,debts:0,wasiatPct:0,wasiatConsent:false,estateMode:'manual',manualEstate:900000000,premiumDemo:false,account:null,accountPrefs:{twoFactor:false,personalizedAds:true,notifyEmail:true,notifyWhatsapp:false,notifyPromo:true},
+  pdpAccepted:false,currentSystem:'islam',fatherAlive:false,motherAlive:false,funeral:0,debts:0,wasiatPct:0,wasiatConsent:false,estateMode:'manual',manualEstate:900000000,premiumDemo:false,inventoryPlan:'starter',vaultPlan:{active:false,freeFacilitator:false,expiry:null},account:null,accountPrefs:{twoFactor:false,personalizedAds:true,notifyEmail:true,notifyWhatsapp:false,notifyPromo:true},
   spouses:[
     {id:1,name:'Siti Aminah',order:1,cert:'Akta Nikah contoh 001/1993',evidence:'sample',specimenKind:'marriage',fileName:'contoh-akta-nikah-siti-aminah.pdf',fileUrl:'',fileType:'application/pdf'},
     {id:2,name:'Dewi Lestari',order:2,cert:'Akta Nikah contoh 002/2001',evidence:'sample',specimenKind:'marriage',fileName:'contoh-akta-nikah-dewi-lestari.pdf',fileUrl:'',fileType:'application/pdf'}
@@ -931,29 +980,53 @@ function updateEstateSetting(key,value){
   renderCalcTable();
 }
 function updateWasiatSlider(value){appState.wasiatPct=Math.max(0,Math.min(100,Number(value)||0));renderCalcTable()}
+
+function inventoryAssetTotal(){return appState.assets.reduce((sum,a)=>sum+(Number(a.value)||0),0)}
+function inventoryAutoAllowed(){return appState.inventoryPlan!=='starter'||inventoryAssetTotal()<50000000}
+function inventoryPlanLabel(){return appState.inventoryPlan==='plus'?'Plus Rp49.000/bln':appState.inventoryPlan==='pro'?'Pro mulai Rp149.000/bln':'Starter Gratis'}
+function chooseInventoryPlan(plan){
+  appState.inventoryPlan=plan;appState.premiumDemo=plan!=='starter';
+  if(plan!=='starter')appState.estateMode='auto';
+  renderEstateMode();renderCalcTable();if($('accountBtn'))renderAccount();
+  showToast(plan==='starter'?'Paket Starter aktif. Gratis untuk inventaris aset kurang dari Rp50.000.000.':'Demo '+inventoryPlanLabel()+' aktif untuk tools inventaris aset. Belum ada pembayaran nyata.','success');
+}
+function formatPlanDate(date){return date?new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(date):'Belum ada'}
+function renderVaultPlan(){
+  const v=appState.vaultPlan;if(!$('vaultPlanBadge'))return;
+  $('vaultPlanBadge').textContent=v.active?(v.freeFacilitator?'Gratis Fasilitator Aktif':'Vault Aktif'):'Belum Berlangganan';
+  $('vaultPlanBadge').className='text-[10px] px-2.5 py-1 rounded font-bold w-fit '+(v.active?'bg-green-100 text-green-800':'bg-amber-100 text-amber-800');
+  $('vaultPlanStatus').textContent=v.active?(v.freeFacilitator?'2 bulan pertama gratis via fasilitator':'Aktif, perpanjang tiap 2 bulan'):'Belum aktif';
+  $('vaultPlanExpiry').textContent=formatPlanDate(v.expiry);
+}
+function activateVaultPlan(freeFacilitator){
+  const expiry=new Date();expiry.setMonth(expiry.getMonth()+2);
+  appState.vaultPlan={active:true,freeFacilitator:!!freeFacilitator,expiry};
+  renderVaultPlan();if($('accountBtn'))renderAccount();
+  showToast(freeFacilitator?'Gratis 2 bulan pertama Vault aktif karena memakai jasa fasilitator atau penghubungan ke Notaris.':'Demo perpanjangan Vault Rp50.000 aktif selama 2 bulan. Belum ada pembayaran nyata.','success');
+}
 function renderEstateMode(){
   const manual=appState.estateMode==='manual';
   $('manualModeBtn').className='text-left border-2 rounded-2xl p-4 '+(manual?'border-gold-500 bg-cream':'border-gray-200 bg-white');
   $('autoModeBtn').className='text-left border-2 rounded-2xl p-4 '+(!manual?'border-gold-500 bg-cream':'border-gray-200 bg-white');
   $('manualEstateWrap').classList.toggle('hidden',!manual);
-  $('premiumWrap').classList.toggle('hidden',manual&&!appState.premiumDemo);
-  $('planBadge').textContent=appState.premiumDemo?'Demo Premium Aktif':'Paket Gratis';
+  $('premiumWrap').classList.toggle('hidden',manual&&inventoryAutoAllowed());
+  $('planBadge').textContent=inventoryPlanLabel();
   $('planBadge').className='text-[10px] px-2.5 py-1 rounded font-bold '+(appState.premiumDemo?'bg-navy-800 text-gold-500':'bg-green-100 text-green-800');
-  $('premiumLockText').textContent=appState.premiumDemo?'Demo premium aktif, inventaris otomatis terbuka':'Terkunci untuk pengguna gratis';
-  $('premiumStatus').textContent=appState.premiumDemo?'Demo premium aktif untuk presentasi. Total harta sekarang dihitung otomatis dari inventaris aset. Belum ada pembayaran nyata.':'Demo premium belum aktif. Kalkulator gratis manual tetap berjalan.';
-  $('premiumDemoBtn').textContent=appState.premiumDemo?'Demo Premium Sudah Aktif':'Aktifkan Demo Premium untuk Presentasi';
+  $('premiumLockText').textContent=inventoryAutoAllowed()?'Inventaris otomatis terbuka untuk paket '+inventoryPlanLabel():'Total aset mencapai Rp50.000.000 atau lebih, pilih Plus atau Pro';
+  $('premiumStatus').textContent=inventoryAutoAllowed()?'Paket '+inventoryPlanLabel()+' aktif. Total harta dihitung otomatis dari inventaris aset.':'Starter hanya gratis untuk total aset kurang dari Rp50.000.000. Pilih Plus Rp49.000 per bulan atau Pro mulai Rp149.000 per bulan.';
+  $('premiumDemoBtn').textContent=appState.premiumDemo?'Demo Premium Sudah Aktif':'Aktifkan Demo Plus Rp49.000/bln';
 }
 function setEstateMode(mode){
-  if(mode==='auto'&&!appState.premiumDemo){
+  if(mode==='auto'&&!inventoryAutoAllowed()){
     appState.estateMode='manual';renderEstateMode();$('premiumWrap').classList.remove('hidden');renderCalcTable();
-    showToast('Input otomatis dari inventaris aset adalah fitur berbayar bulanan. Paket gratis memakai input harta manual.','error');
+    showToast('Starter gratis hanya untuk total aset kurang dari Rp50.000.000. Pilih Plus Rp49.000 per bulan atau Pro mulai Rp149.000 per bulan.','error');
     return;
   }
   appState.estateMode=mode;renderEstateMode();renderCalcTable();
-  showToast(mode==='manual'?'Mode gratis aktif. Masukkan total harta warisan secara manual.':'Mode premium aktif. Total harta dihitung otomatis dari inventaris aset.','success');
+  showToast(mode==='manual'?'Mode manual aktif. Masukkan total harta warisan secara mandiri.':'Inventaris otomatis aktif dengan paket '+inventoryPlanLabel()+'.','success');
 }
 function updateManualEstate(value){appState.manualEstate=parseMoney(value);appState.estateMode='manual';renderEstateMode();renderCalcTable()}
-function activatePremiumDemo(){appState.premiumDemo=true;appState.estateMode='auto';renderEstateMode();renderCalcTable();showToast('Demo premium aktif. Inventaris aset otomatis terbuka untuk presentasi, tanpa pembayaran nyata.','success')}
+function activatePremiumDemo(){chooseInventoryPlan('plus')}
 function renderAssetTable(){
   const tbody=$('assetTableBody');tbody.innerHTML='';
   appState.assets.forEach(asset=>{
@@ -1337,7 +1410,7 @@ function sessionDocument(){
       {heading:'Pengaturan Simulasi',table:{headers:['Pengaturan','Nilai'],widths:[0.55,0.45],rows:[
         ['Ayah pewaris masih hidup',appState.fatherAlive?'Ya':'Tidak'],
         ['Ibu pewaris masih hidup',appState.motherAlive?'Ya':'Tidak'],
-        ['Paket kalkulator',appState.premiumDemo?'Demo premium, inventaris otomatis':'Gratis, input harta manual'],['Total harta manual',appState.estateMode==='manual'?money(appState.manualEstate):'Tidak dipakai'],['Biaya jenazah',money(appState.funeral)],
+        ['Paket kalkulator','Inventaris '+inventoryPlanLabel()+(appState.estateMode==='auto'?', otomatis':', input manual')],['Total harta manual',appState.estateMode==='manual'?money(appState.manualEstate):'Tidak dipakai'],['Biaya jenazah',money(appState.funeral)],
         ['Utang',money(appState.debts)],
         ['Persentase wasiat diminta',Number(appState.wasiatPct).toLocaleString('id-ID')+'%'],
         ['Persetujuan seluruh ahli waris dicatat',appState.wasiatConsent?'Ya':'Tidak']
@@ -1851,7 +1924,7 @@ function renderAccount(){
   $('accountBtnLabel').textContent=a?a.name.split(' ')[0]:'Masuk';
   $('accountMenuName').textContent=a?a.name:'Tamu';
   $('accountMenuMeta').textContent=a?a.email:'Belum masuk. Kalkulator manual tetap gratis.';
-  $('accountPlanBadge').textContent=appState.premiumDemo?'Demo Premium Aktif':'Paket Gratis';
+  $('accountPlanBadge').textContent='Inventaris '+inventoryPlanLabel()+(appState.vaultPlan.active?' | Vault Aktif':'');
   $('accountLoginItem').classList.toggle('hidden',!!a);
   $('accountRegisterItem').classList.toggle('hidden',!!a);
   $('accountLogoutItem').classList.toggle('hidden',!a);
@@ -1859,8 +1932,8 @@ function renderAccount(){
   $('profileName').value=a?a.name:'';$('profileEmail').value=a?a.email:'';
   $('profilePhone').value=a?(a.phone||''):'';$('profileCity').value=a?(a.city||''):'';
   $('accountStatusText').textContent=a?'Masuk sebagai akun sesi':'Tamu';
-  $('accountPackageText').textContent=appState.premiumDemo?'Demo Premium Bulanan':'Gratis';
-  $('subscriptionStatus').textContent=appState.premiumDemo?'Demo premium aktif. Inventaris aset otomatis terbuka untuk presentasi.':'Paket gratis aktif. Kalkulator memakai input harta manual.';
+  $('accountPackageText').textContent='Inventaris '+inventoryPlanLabel()+', Vault '+(appState.vaultPlan.active?'aktif sampai '+formatPlanDate(appState.vaultPlan.expiry):'belum berlangganan');
+  $('subscriptionStatus').textContent='Inventaris aset: '+inventoryPlanLabel()+'. Vault Wasiat: '+(appState.vaultPlan.active?'aktif sampai '+formatPlanDate(appState.vaultPlan.expiry)+', perpanjang Rp50.000 tiap 2 bulan.':'belum aktif, Rp50.000 per 2 bulan.');
   $('twoFactorToggle').checked=!!appState.accountPrefs.twoFactor;
   $('personalizedAdsToggle').checked=!!appState.accountPrefs.personalizedAds;
   $('notifyEmailToggle').checked=!!appState.accountPrefs.notifyEmail;
@@ -1908,9 +1981,9 @@ function saveAccountPreferences(){
   showToast('Pengaturan akun disimpan untuk sesi ini.','success');
 }
 function changeDemoPassword(){const v=$('newAccountPassword').value;if(v.length<8)return showToast('Kata sandi baru minimal 8 karakter.','error');$('newAccountPassword').value='';showToast('Kata sandi akun sesi berhasil diubah dan tidak disimpan.','success')}
-function deleteDemoAccount(){appState.account=null;appState.premiumDemo=false;appState.estateMode='manual';closeModal('accountSettingsModal');renderAccount();renderAll();showToast('Akun contoh dihapus dari sesi browser ini.','success')}
+function deleteDemoAccount(){appState.account=null;appState.premiumDemo=false;appState.inventoryPlan='starter';appState.vaultPlan={active:false,freeFacilitator:false,expiry:null};appState.estateMode='manual';closeModal('accountSettingsModal');renderAccount();renderAll();showToast('Akun contoh dihapus dari sesi browser ini.','success')}
 
-window.addEventListener('DOMContentLoaded',()=>{startHeroRotation();startAds();renderAccount();document.querySelectorAll('.money-input').forEach(input=>{formatMoneyInput(input);input.addEventListener('blur',()=>{input.value=formatMoneyValue(input.value)})});renderAll();switchTab('beranda');refreshIcons()});
+window.addEventListener('DOMContentLoaded',()=>{startHeroRotation();startAds();renderAccount();renderVaultPlan();document.querySelectorAll('.money-input').forEach(input=>{formatMoneyInput(input);input.addEventListener('blur',()=>{input.value=formatMoneyValue(input.value)})});renderAll();switchTab('beranda');refreshIcons()});
 </script>
 </body>
 </html>
