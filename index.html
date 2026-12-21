@@ -742,7 +742,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   </div>
 </div>
 
-<button id="chatbotFab" onclick="toggleChatbot(true)" class="hidden fixed right-4 bottom-24 xl:bottom-6 z-[70] w-14 h-14 bg-navy-900 text-gold-500 rounded-full shadow-2xl border border-gold-500/50 grid place-items-center" aria-label="Buka Mini Lawyer LEGASI">
+<button id="chatbotFab" type="button" onclick="toggleChatbot(true)" style="display:none;position:fixed;right:16px;bottom:96px;z-index:95;width:56px;height:56px;pointer-events:auto;cursor:pointer" class="bg-navy-900 text-gold-500 rounded-full shadow-2xl border border-gold-500/50 place-items-center" aria-label="Buka Mini Lawyer LEGASI">
   <span class="relative grid place-items-center"><i data-lucide="scale" class="w-7 h-7"></i><span id="chatbotDot" class="absolute -right-2 -top-2 w-2.5 h-2.5 rounded-full bg-green-400 border border-navy-900"></span></span>
 </button>
 <section id="tab-chatbot" class="tab-content max-w-7xl mx-auto px-4 py-8 space-y-6"><div id="chatbotPanel" class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border overflow-hidden">
@@ -2464,20 +2464,14 @@ function updateChatbotMode(){
 }
 function seekEduVideo(seconds){const v=$('legasiEduVideo');if(!v)return;v.currentTime=seconds;v.play()}
 function toggleChatbot(force){
-  const panel=$('chatbotPanel');const show=typeof force==='boolean'?force:panel.classList.contains('hidden');
-  panel.classList.toggle('hidden',!show);
-  if(show){
-    updateChatbotMode();renderChatbotSuggestions();refreshIcons();
-    if(!$('chatbotMessages').children.length){
-      const c=chatbotContext();
-      addChatbotMessage('assistant','Halo'+(c.loggedIn?', '+c.user.split(' ')[0]:'')+'. Saya Mini Lawyer LEGASI, konsultasi pertama Anda.\n\nCeritakan masalah warisnya. Saya akan memberi dasar hukum awal, memilah masalah, lalu mengarahkan Anda ke tools atau konsultasi manusia bila kasusnya kompleks.',
-      [['Hitung Bagian Waris','kalkulator'],['Petakan Aset','rekapitulasi'],['Konsultasi Manusia','mediasi']],
-      'Jawaban dibatasi pada KHI, KUHPerdata, UU Perkawinan, UU PDP, dan ketentuan platform LEGASI.');
-    }
-    setTimeout(()=>$('chatbotInput').focus(),100);
+  if(!appState.pdpAccepted)return;
+  switchTab('chatbot');updateChatbotMode();renderChatbotSuggestions();refreshIcons();
+  if(!$('chatbotMessages').children.length){
+    const c=chatbotContext();
+    addChatbotMessage('assistant','Halo'+(c.loggedIn?', '+c.user.split(' ')[0]:'')+'. Saya Mini Lawyer LEGASI.\n\nCeritakan masalahnya dengan bahasa Anda sendiri. Saya akan menjawab dan memilah dasar hukumnya terlebih dahulu. Saran tools atau konsultasi manusia hanya saya berikan setelah jawaban awal, bila memang diperlukan.',[],'Jawaban dibatasi pada KHI, KUHPerdata, UU Perkawinan, UU PDP, dan ketentuan platform LEGASI.');
   }
+  setTimeout(()=>$('chatbotInput').focus(),100);
 }
-
 
 let pendingDeleteAction=null;
 function confirmDelete(label,action){
@@ -2496,6 +2490,7 @@ const _removeVaultDoc=removeVaultDoc;removeVaultDoc=id=>confirmDelete('Arsip sal
 const _deleteDemoAccount=deleteDemoAccount;deleteDemoAccount=()=>confirmDelete('Akun contoh',()=>_deleteDemoAccount());
 const _resetSessionData=resetSessionData;resetSessionData=()=>confirmDelete('Seluruh data sesi',()=>_resetSessionData());
 
+document.addEventListener('DOMContentLoaded',()=>{const fab=$('chatbotFab');if(fab)fab.addEventListener('click',()=>toggleChatbot(true))});
 window.addEventListener('DOMContentLoaded',()=>{startHeroRotation();startAds();renderAccount();renderVaultPlan();renderInventoryReview();document.querySelectorAll('.money-input').forEach(input=>{formatMoneyInput(input);input.addEventListener('blur',()=>{input.value=formatMoneyValue(input.value)})});renderAll();switchTab('beranda');refreshIcons()});
 </script>
 </body>
