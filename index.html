@@ -120,6 +120,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
             <button id="accountRegisterItem" onclick="openAuthModal('register')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="user-plus" class="w-4 h-4 text-gold-600"></i>Daftar Akun</button>
             <button onclick="openAccountSettings('profil')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="circle-user-round" class="w-4 h-4 text-gold-600"></i>Profil Saya</button>
             <button onclick="openAccountSettings('pengelolaan')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="settings-2" class="w-4 h-4 text-gold-600"></i>Pengelolaan Akun</button>
+            <button onclick="openAccountSettings('pengelolaan')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="repeat-2" class="w-4 h-4 text-gold-600"></i>Pemindahan Akun ke Ahli Waris</button>
             <button onclick="openAccountSettings('langganan')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="crown" class="w-4 h-4 text-gold-600"></i>Langganan dan Pembayaran</button>
             <button onclick="openAccountSettings('keamanan')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="shield-check" class="w-4 h-4 text-gold-600"></i>Keamanan dan Privasi</button>
             <button onclick="openAccountSettings('notifikasi')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="bell" class="w-4 h-4 text-gold-600"></i>Pengaturan Notifikasi</button>
@@ -576,6 +577,50 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
           <div class="bg-cream border rounded-xl p-3 space-y-1"><p><strong>Status akun:</strong> <span id="accountStatusText"></span></p><p><strong>Paket:</strong> <span id="accountPackageText"></span></p><p><strong>Sesi:</strong> browser ini</p></div>
           <button onclick="exportSessionPdf()" class="px-4 py-2.5 bg-white border rounded-xl font-bold">Unduh Data Akun dan Sesi PDF</button>
           <button onclick="logoutAccount()" class="px-4 py-2.5 bg-white border rounded-xl font-bold">Keluar dari Semua Sesi Contoh</button>
+          <div class="border-2 border-gold-500/60 bg-cream rounded-2xl p-4 space-y-4">
+  <div>
+    <h5 class="font-bold text-sm text-navy-900 flex items-center gap-2"><i data-lucide="repeat-2" class="w-4 h-4 text-gold-600"></i>Pemindahan Akun kepada Ahli Waris atau Wali</h5>
+    <p class="text-gray-600 mt-1">Untuk memindahkan akun dari pemilik yang telah meninggal kepada ahli warisnya. Pemberitahuan dan tautan penerimaan dikirim melalui email ahli waris atau wali.</p>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <label>Nama ahli waris penerima<input id="transferHeirName" class="mt-1 w-full border rounded-xl p-3 bg-white" placeholder="Nama ahli waris"></label>
+    <label>Hubungan dengan pemilik akun
+      <select id="transferRelation" class="mt-1 w-full border rounded-xl p-3 bg-white">
+        <option>Anak</option><option>Pasangan</option><option>Saudara kandung</option><option>Orang tua</option><option>Ahli waris lain</option>
+      </select>
+    </label>
+    <label>Email ahli waris<input id="transferHeirEmail" type="email" class="mt-1 w-full border rounded-xl p-3 bg-white" placeholder="ahliwaris@email.com"></label>
+    <label>Alasan pemindahan
+      <select id="transferReason" class="mt-1 w-full border rounded-xl p-3 bg-white">
+        <option>Pemilik akun telah meninggal</option><option>Pemilik akun tidak cakap hukum</option><option>Penunjukan penerima akun sejak awal</option>
+      </select>
+    </label>
+  </div>
+  <label class="flex items-start gap-2 bg-white border rounded-xl p-3">
+    <input id="transferNeedsGuardian" type="checkbox" onchange="toggleGuardianFields()" class="mt-0.5 accent-yellow-600">
+    <span><strong>Ahli waris masih anak-anak atau tidak cakap hukum</strong><br><span class="text-gray-500">Akun dipindahkan kepada wali untuk dikelola bagi kepentingan ahli waris.</span></span>
+  </label>
+  <div id="guardianFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <label>Nama wali<input id="transferGuardianName" class="mt-1 w-full border rounded-xl p-3 bg-white" placeholder="Nama wali"></label>
+    <label>Hubungan wali
+      <select id="transferGuardianRelation" class="mt-1 w-full border rounded-xl p-3 bg-white">
+        <option>Paman</option><option>Bibi</option><option>Saudara kandung ahli waris</option><option>Kakek atau nenek</option><option>Wali berdasarkan penetapan pengadilan</option><option>Wali lain</option>
+      </select>
+    </label>
+    <label class="sm:col-span-2">Email wali<input id="transferGuardianEmail" type="email" class="mt-1 w-full border rounded-xl p-3 bg-white" placeholder="wali@email.com"></label>
+  </div>
+  <div class="bg-white border rounded-xl p-3 space-y-2">
+    <p class="font-bold">Dokumen pendukung verifikasi</p>
+    <label class="flex items-center gap-2"><input id="transferDocDeath" type="checkbox" class="accent-yellow-600">Akta atau surat keterangan kematian pemilik akun</label>
+    <label class="flex items-center gap-2"><input id="transferDocHeir" type="checkbox" class="accent-yellow-600">Kartu Keluarga, akta kelahiran, atau Surat Keterangan Ahli Waris</label>
+    <label class="flex items-center gap-2"><input id="transferDocGuardian" type="checkbox" class="accent-yellow-600">Penetapan wali atau dokumen perwalian, bila penerima masih anak-anak atau tidak cakap hukum</label>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <button onclick="submitAccountTransfer()" class="px-4 py-2.5 bg-navy-800 text-gold-500 rounded-xl font-bold">Ajukan dan Kirim Email Pemberitahuan</button>
+    <button id="transferAcceptBtn" onclick="acceptAccountTransfer()" class="hidden px-4 py-2.5 bg-gold-500 text-navy-900 rounded-xl font-bold">Simulasikan Penerima Menerima Email</button>
+  </div>
+  <div id="transferStatusBox" class="hidden bg-white border rounded-xl p-3 space-y-2"></div>
+</div>
           <div class="border border-red-200 bg-red-50 rounded-xl p-3 space-y-2"><p class="font-bold text-red-700">Zona berbahaya</p><p class="text-gray-600">Menghapus akun contoh hanya membersihkan sesi browser ini.</p><button onclick="deleteDemoAccount()" class="px-4 py-2 bg-red-600 text-white rounded-xl font-bold">Hapus Akun Contoh</button></div>
         </section>
         <section data-settings-panel="langganan" class="settings-panel hidden space-y-3">
@@ -768,7 +813,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
 </div>
 <script>
 const initialState={
-  pdpAccepted:false,currentSystem:'islam',fatherAlive:false,motherAlive:false,funeral:0,debts:0,wasiatPct:0,wasiatConsent:false,estateMode:'manual',manualEstate:900000000,premiumDemo:false,inventoryPlan:'starter',vaultPlan:{active:false,freeFacilitator:false,expiry:null},account:null,accountPrefs:{twoFactor:false,personalizedAds:true,notifyEmail:true,notifyWhatsapp:false,notifyPromo:true},
+  pdpAccepted:false,currentSystem:'islam',fatherAlive:false,motherAlive:false,funeral:0,debts:0,wasiatPct:0,wasiatConsent:false,estateMode:'manual',manualEstate:900000000,premiumDemo:false,inventoryPlan:'starter',vaultPlan:{active:false,freeFacilitator:false,expiry:null},accountTransfer:null,account:null,accountPrefs:{twoFactor:false,personalizedAds:true,notifyEmail:true,notifyWhatsapp:false,notifyPromo:true},
   spouses:[
     {id:1,name:'Siti Aminah',order:1,cert:'Akta Nikah contoh 001/1993',evidence:'sample',specimenKind:'marriage',fileName:'contoh-akta-nikah-siti-aminah.pdf',fileUrl:'',fileType:'application/pdf'},
     {id:2,name:'Dewi Lestari',order:2,cert:'Akta Nikah contoh 002/2001',evidence:'sample',specimenKind:'marriage',fileName:'contoh-akta-nikah-dewi-lestari.pdf',fileUrl:'',fileType:'application/pdf'}
@@ -2122,6 +2167,42 @@ function saveAccountPreferences(){
   showToast('Pengaturan akun disimpan untuk sesi ini.','success');
 }
 function changeDemoPassword(){const v=$('newAccountPassword').value;if(v.length<8)return showToast('Kata sandi baru minimal 8 karakter.','error');$('newAccountPassword').value='';showToast('Kata sandi akun sesi berhasil diubah dan tidak disimpan.','success')}
+
+function toggleGuardianFields(){$('guardianFields').classList.toggle('hidden',!$('transferNeedsGuardian').checked)}
+function submitAccountTransfer(){
+  const heirName=$('transferHeirName').value.trim(),heirEmail=$('transferHeirEmail').value.trim();
+  const needsGuardian=$('transferNeedsGuardian').checked;
+  const guardianName=$('transferGuardianName').value.trim(),guardianEmail=$('transferGuardianEmail').value.trim();
+  if(!heirName)return showToast('Isi nama ahli waris penerima.','error');
+  if(!needsGuardian&&!/^\S+@\S+\.\S+$/.test(heirEmail))return showToast('Isi email ahli waris yang valid untuk pemberitahuan.','error');
+  if(needsGuardian&&!guardianName)return showToast('Isi nama wali karena ahli waris masih anak-anak atau tidak cakap hukum.','error');
+  if(needsGuardian&&!/^\S+@\S+\.\S+$/.test(guardianEmail))return showToast('Isi email wali yang valid untuk pemberitahuan.','error');
+  if(!$('transferDocDeath').checked||!$('transferDocHeir').checked)return showToast('Centang dokumen kematian dan dokumen hubungan ahli waris untuk verifikasi.','error');
+  if(needsGuardian&&!$('transferDocGuardian').checked)return showToast('Centang dokumen perwalian untuk pemindahan kepada wali.','error');
+  const recipientName=needsGuardian?guardianName:heirName;
+  const recipientEmail=needsGuardian?guardianEmail:heirEmail;
+  const recipientRole=needsGuardian?'Wali ('+$('transferGuardianRelation').value+') untuk ahli waris '+heirName:'Ahli waris ('+$('transferRelation').value+')';
+  appState.accountTransfer={heirName,heirEmail,needsGuardian,guardianName,guardianEmail,recipientName,recipientEmail,recipientRole,reason:$('transferReason').value,status:'menunggu_penerimaan',code:'TRF-'+Date.now().toString(36).toUpperCase()};
+  $('transferStatusBox').classList.remove('hidden');
+  $('transferStatusBox').innerHTML='<p><strong>Status:</strong> <span class="text-amber-700 font-bold">Menunggu verifikasi dan penerimaan</span></p>'
+    +'<p><strong>Kode pemindahan:</strong> '+esc(appState.accountTransfer.code)+'</p>'
+    +'<p><strong>Email pemberitahuan dikirim ke:</strong> '+esc(recipientEmail)+'</p>'
+    +'<div class="bg-cream border rounded-xl p-3"><p class="font-bold">Subjek email: Pemberitahuan Pemindahan Akun LEGASI</p><p class="text-gray-600 mt-1">Yth. '+esc(recipientName)+', Anda ditunjuk sebagai '+esc(recipientRole)+' untuk menerima pemindahan akun LEGASI karena '+esc(appState.accountTransfer.reason.toLowerCase())+'. Silakan verifikasi identitas dan terima pemindahan melalui tautan aman pada email ini.</p></div>'
+    +'<p class="text-gray-500">Email ini simulasi presentasi dan belum benar-benar dikirim ke server email.</p>';
+  $('transferAcceptBtn').classList.remove('hidden');
+  showToast('Pemberitahuan pemindahan akun dikirim melalui email ke '+recipientEmail+'.','success');
+}
+function acceptAccountTransfer(){
+  const t=appState.accountTransfer;if(!t||t.status!=='menunggu_penerimaan')return;
+  t.status='selesai';
+  appState.account={name:t.recipientName,email:t.recipientEmail,phone:'',city:''};
+  $('transferAcceptBtn').classList.add('hidden');
+  $('transferStatusBox').innerHTML='<p><strong>Status:</strong> <span class="text-green-700 font-bold">Pemindahan akun selesai</span></p>'
+    +'<p>Akun sekarang dikelola oleh <strong>'+esc(t.recipientName)+'</strong> sebagai '+esc(t.recipientRole)+'.</p>'
+    +'<p><strong>Email akun baru:</strong> '+esc(t.recipientEmail)+'</p>'
+    +'<p class="text-gray-500">Inventaris aset, data ahli waris, langganan, dan Vault tetap terhubung pada akun yang dipindahkan, dengan riwayat pemilik sebelumnya tersimpan untuk audit.</p>';
+  renderAccount();showToast('Akun berhasil dipindahkan kepada '+t.recipientName+'.','success');
+}
 function deleteDemoAccount(){appState.account=null;appState.premiumDemo=false;appState.inventoryPlan='starter';appState.vaultPlan={active:false,freeFacilitator:false,expiry:null};appState.estateMode='manual';closeModal('accountSettingsModal');renderAccount();renderAll();showToast('Akun contoh dihapus dari sesi browser ini.','success')}
 
 window.addEventListener('DOMContentLoaded',()=>{startHeroRotation();startAds();renderAccount();renderVaultPlan();document.querySelectorAll('.money-input').forEach(input=>{formatMoneyInput(input);input.addEventListener('blur',()=>{input.value=formatMoneyValue(input.value)})});renderAll();switchTab('beranda');refreshIcons()});
