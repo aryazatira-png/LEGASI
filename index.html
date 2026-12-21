@@ -234,34 +234,6 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   </div>
 </div>
 
-<div class="space-y-4">
-  <div><h3 class="text-2xl font-serif font-bold text-navy-800">Biaya Langganan Tools</h3><p class="text-xs text-gray-500">Harga berikut hanya untuk tools inventaris aset. Inventaris wajib ditinjau setiap 2 bulan agar nilainya mutakhir. Vault Wasiat mempunyai langganan terpisah.</p></div>
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-    <div class="bg-white p-6 rounded-3xl border shadow-sm">
-      <div class="flex items-start justify-between gap-3"><h4 class="text-2xl font-bold text-navy-900">Starter</h4><span class="bg-navy-800 text-white text-xs font-bold px-3 py-1.5 rounded-full">Gratis</span></div>
-      <p class="text-sm text-gray-600 mt-3">Untuk inventaris aset dengan total nilai kurang dari Rp50.000.000.</p>
-      <ul class="text-xs text-gray-600 space-y-2 mt-4"><li>Input harta manual gratis</li><li>Inventaris aset dasar</li><li>Simulasi KHI dan BW</li></ul>
-      <button onclick="chooseInventoryPlan('starter')" class="mt-5 w-full py-2.5 border border-navy-800 text-navy-900 rounded-xl text-xs font-bold">Pakai Starter</button>
-    </div>
-    <div class="bg-white p-6 rounded-3xl border-2 border-gold-500 shadow-md relative">
-      <span class="absolute -top-3 left-5 bg-gold-500 text-navy-900 text-[10px] font-extrabold px-3 py-1 rounded-full">PALING SESUAI UNTUK KELUARGA</span>
-      <div class="flex items-start justify-between gap-3"><h4 class="text-2xl font-bold text-navy-900">Plus</h4><span class="bg-navy-800 text-white text-xs font-bold px-3 py-1.5 rounded-full">Rp49.000/bln</span></div>
-      <p class="text-sm text-gray-600 mt-3">Inventaris aset dan data ahli waris terhubung langsung ke kalkulator.</p>
-      <ul class="text-xs text-gray-600 space-y-2 mt-4"><li>Total harta otomatis dari inventaris</li><li>Pemisahan harta bersama per cabang</li><li>Data ahli waris dan berkas akta</li></ul>
-      <button onclick="openCheckout('plus')" class="mt-5 w-full py-2.5 bg-gold-500 text-navy-900 rounded-xl text-xs font-bold">Berlangganan Plus</button>
-    </div>
-    <div class="bg-navy-900 text-white p-6 rounded-3xl border border-gold-500/40 shadow-sm">
-      <div class="flex items-start justify-between gap-3"><h4 class="text-2xl font-bold">Pro</h4><span class="bg-gold-500 text-navy-900 text-xs font-bold px-3 py-1.5 rounded-full">Mulai Rp149.000/bln</span></div>
-      <p class="text-sm text-gray-300 mt-3">Kapasitas besar untuk aset banyak dan kebutuhan keluarga yang kompleks.</p>
-      <ul class="text-xs text-gray-300 space-y-2 mt-4"><li>Semua fitur Plus</li><li>Kapasitas inventaris lebih besar</li><li>Kasus multi cabang dan aset kompleks</li></ul>
-      <button onclick="openCheckout('pro')" class="mt-5 w-full py-2.5 bg-white text-navy-900 rounded-xl text-xs font-bold">Berlangganan Pro</button>
-    </div>
-  </div>
-  <div class="bg-cream border border-gold-500/40 rounded-3xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-    <div><h4 class="font-serif font-bold text-lg text-navy-900">Vault Wasiat Rp50.000 per 2 bulan</h4><p class="text-xs text-gray-600 mt-1">Langganan Vault terpisah dari inventaris aset dan wajib diperpanjang setiap 2 bulan. Pengguna jasa fasilitator LEGASI untuk pembuatan akta atau penghubungan ke Notaris memperoleh 2 bulan pertama gratis.</p><p class="text-xs font-bold text-red-700 mt-2">Bila tidak diperpanjang, salinan wasiat di server akan dihapus setelah masa aktif berakhir. Unduh arsip terenkripsi sebelum jatuh tempo.</p></div>
-    <button onclick="switchTab('vault')" class="shrink-0 px-5 py-3 bg-navy-800 text-gold-500 rounded-xl text-xs font-bold">Lihat Vault Wasiat</button>
-  </div>
-</div>
 </section>
 
 <section id="tab-kalkulator" class="tab-content space-y-6">
@@ -777,7 +749,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
 <button id="chatbotFab" onclick="toggleChatbot(true)" class="hidden fixed right-4 bottom-24 xl:bottom-6 z-[70] w-14 h-14 bg-navy-900 text-gold-500 rounded-full shadow-2xl border border-gold-500/50 grid place-items-center" aria-label="Buka Mini Lawyer LEGASI">
   <span class="relative grid place-items-center"><i data-lucide="scale" class="w-7 h-7"></i><span id="chatbotDot" class="absolute -right-2 -top-2 w-2.5 h-2.5 rounded-full bg-green-400 border border-navy-900"></span></span>
 </button>
-<section id="tab-chatbot" class="tab-content space-y-6"><div id="chatbotPanel" class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border overflow-hidden">
+<section id="tab-chatbot" class="tab-content max-w-7xl mx-auto px-4 py-8 space-y-6"><div id="chatbotPanel" class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border overflow-hidden">
   <header class="bg-navy-900 text-white p-4 flex items-start justify-between gap-3">
     <div class="flex gap-3">
       <span class="w-11 h-11 rounded-2xl bg-gold-500 text-navy-900 grid place-items-center shrink-0"><i data-lucide="scale" class="w-6 h-6"></i></span>
@@ -980,7 +952,7 @@ $('pdpCheckbox').addEventListener('change',e=>{
   const btn=$('pdpBtn');btn.disabled=!e.target.checked;
   btn.className=e.target.checked?'px-5 py-2.5 bg-gold-500 text-navy-900 font-bold rounded-xl cursor-pointer':'px-5 py-2.5 bg-gray-300 text-gray-500 font-bold rounded-xl cursor-not-allowed';
 });
-function acceptPDP(){appState.pdpAccepted=true;$('pdpModal').classList.add('hidden');$('chatbotFab').classList.remove('hidden');showToast('Persetujuan penggunaan dicatat pada sesi ini.','success')}
+function acceptPDP(){appState.pdpAccepted=true;$('pdpModal').classList.add('hidden');$('pdpModal').style.display='none';$('chatbotFab').classList.remove('hidden');$('chatbotFab').style.display='grid';showToast('Persetujuan penggunaan dicatat pada sesi ini.','success')}
 function fileData(input){
   const file=input.files&&input.files[0];
   if(!file)return{evidence:'declared',fileName:'',fileUrl:'',fileType:''};
@@ -2157,7 +2129,7 @@ function resetSessionData(){
   $('mediationChat').innerHTML='<p class="text-gray-400">Belum ada catatan.</p>';
   document.querySelectorAll('input[type="file"]').forEach(i=>i.value='');
   $('pdpCheckbox').checked=false;$('pdpCheckbox').dispatchEvent(new Event('change'));
-  $('pdpModal').classList.remove('hidden');if($('chatbotFab'))$('chatbotFab').classList.add('hidden');
+  $('pdpModal').classList.remove('hidden');$('pdpModal').style.display='flex';if($('chatbotFab')){$('chatbotFab').classList.add('hidden');$('chatbotFab').style.display='none'}
   renderAll();switchTab('beranda');
   showToast('Data sesi dihapus dan tampilan kembali ke data contoh awal.','success');
 }
