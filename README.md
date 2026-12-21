@@ -16,7 +16,7 @@ Prototipe interaktif fasilitator penyelesaian waris untuk presentasi dan penguji
 1. Rekapitulasi aset per kategori dan cabang perkawinan, ahli waris berdasarkan jenis kelamin dan status, lampiran berkas sesi, serta pratinjau berkas.
 2. Kalkulator KHI untuk pasangan, anak kandung, ayah, ibu, biaya jenazah, utang, wasiat, dan wasiat wajibah anak angkat dalam skenario terbatas.
 3. Kalkulator BW untuk pasangan hidup terlama, anak kandung, anak luar kawin yang diakui, batas perkawinan berikutnya, dan legitieme portie dalam skenario terbatas.
-4. Vault ringkasan salinan wasiat terenkripsi lokal AES-GCM dengan kata sandi pengguna, hash SHA-256, unduhan arsip vault PDF terenkripsi, impor kembali, dan dekripsi.
+4. Vault ringkasan salinan wasiat terenkripsi lokal AES-GCM dengan kata sandi pengguna, hash SHA-256, unduhan arsip vault PDF terenkripsi, impor kembali, dan dekripsi. Vault juga memuat dummy Akta Wasiat Notariil dan Wasiat Olografis yang dapat dilihat, diunduh sebagai PDF, atau diisi otomatis ke formulir enkripsi.
 5. Simulasi mediasi lokal dengan kamera dan mikrofon perangkat, catatan poin, serta unduhan draf kesepakatan PDF.
 6. Formulir permintaan konsultasi, informasi DNA, dan persetujuan kolektif yang tersimpan di sesi browser.
 7. Panduan tur, laporan data sesi PDF dan unduhan dokumen PDF bertemplate LEGASI, dan penghapusan data sesi.

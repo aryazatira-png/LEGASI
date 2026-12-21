@@ -18,6 +18,32 @@ body{font-family:Inter,sans-serif;background:#FAF7F0;color:#2D3748}h1,h2,h3,h4,.
 input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(201,162,75,.25);border-color:#C9A24B!important}
 .modal{display:none}.modal.open{display:flex}.tab-content{display:none}.tab-content.active{display:block}
 @media(max-width:640px){#toastContainer{left:1rem;right:1rem;top:5.5rem}}
+.specimen-wrap{width:100%;max-height:72vh;overflow:auto;padding:10px;background:#e8e2d4;border-radius:14px}
+.specimen{position:relative;width:min(760px,100%);margin:0 auto;background:#fffdf7;color:#1f2937;border:1px solid #cbbf9f;box-shadow:0 18px 45px rgba(10,28,46,.18);padding:34px 42px 30px;font-family:Georgia,'Times New Roman',serif;overflow:hidden}
+.specimen:before{content:'DUMMY - FIKTIF';position:absolute;inset:46% auto auto 50%;transform:translate(-50%,-50%) rotate(-28deg);font-family:Inter,sans-serif;font-size:64px;font-weight:900;letter-spacing:.08em;color:rgba(178,34,52,.13);white-space:nowrap;pointer-events:none;z-index:2}
+.specimen>*{position:relative;z-index:3}
+.specimen-banner{margin:-34px -42px 24px;background:#b22234;color:#fff;text-align:center;font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:.12em;padding:9px 12px}
+.specimen-head{text-align:center;border-bottom:3px double #334155;padding-bottom:14px;margin-bottom:18px}
+.specimen-head .inst{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.specimen-head h4{font-size:28px;letter-spacing:.12em;margin:10px 0 2px;color:#0a1c2e}
+.specimen-head .sub{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#475569}
+.specimen-no{text-align:center;font-size:13px;margin:8px 0 16px}
+.specimen table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0}
+.specimen th,.specimen td{border:1px solid #cbd5e1;padding:7px 9px;vertical-align:top;text-align:left}
+.specimen th{background:#0f2a47;color:#fff;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.specimen .field td:first-child{width:34%;background:#faf7f0;font-weight:700}
+.specimen h5{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#0f2a47;border-bottom:1px solid #c9a24b;padding-bottom:5px;margin:20px 0 10px}
+.specimen p{font-size:13.5px;line-height:1.75;text-align:justify;margin:8px 0}
+.specimen .center{text-align:center}.specimen .small{font-size:11px;color:#64748b}.specimen .mono{font-family:ui-monospace,monospace}
+.specimen-sign{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:28px;font-size:12.5px;text-align:center}
+.specimen-sign .box{border:1px dashed #94a3b8;min-height:74px;display:grid;place-items:center;color:#64748b;font-family:Inter,sans-serif;font-size:11px;margin:10px 0}
+.specimen-stamp{border:2px solid rgba(178,34,52,.65);color:#b22234;border-radius:8px;padding:8px;font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.08em;transform:rotate(-4deg)}
+.specimen-foot{border-top:1px solid #cbd5e1;margin-top:24px;padding-top:10px;font-family:Inter,sans-serif;font-size:10.5px;color:#64748b;text-align:center}
+.specimen-sketch{border:1px solid #cbd5e1;background:linear-gradient(#f8fafc,#fff);padding:10px;margin:12px 0}
+.specimen-qr{width:74px;height:74px;border:2px solid #0f2a47;display:grid;place-items:center;font-family:Inter,sans-serif;font-size:9px;font-weight:800;text-align:center;background:repeating-conic-gradient(#0f2a47 0 25%,#fff 0 50%) 0 0/18px 18px;color:#b22234}
+.specimen-qr span{background:#fff;padding:2px 4px}
+@media(max-width:640px){.specimen{padding:24px 18px}.specimen-banner{margin:-24px -18px 18px}.specimen-head h4{font-size:21px}.specimen-sign{grid-template-columns:1fr}.specimen:before{font-size:38px}}
+
 </style>
 </head>
 <body class="h-full flex flex-col overflow-x-hidden">
@@ -225,7 +251,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border space-y-6">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b pb-4">
       <div><h3 class="text-2xl font-serif font-bold text-navy-800">Vault Salinan Wasiat dan Notaris</h3><p class="text-xs text-gray-500">Arsip ringkasan salinan terenkripsi lokal dengan kata sandi pengguna. Bukan penyimpanan akta asli dan bukan tanda tangan elektronik tersertifikasi.</p></div>
-      <div class="flex flex-wrap gap-2"><label class="px-4 py-2 bg-white border border-navy-800/20 text-navy-800 font-bold rounded-xl text-xs cursor-pointer">Impor Vault PDF<input id="vaultImportInput" type="file" accept="application/pdf" class="hidden" onchange="importVaultPdf(this.files[0]);this.value=''"></label><button onclick="openWillWizardModal()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs w-fit">Simpan Salinan Terenkripsi</button></div>
+      <div class="flex flex-wrap gap-2"><label class="px-4 py-2 bg-white border border-navy-800/20 text-navy-800 font-bold rounded-xl text-xs cursor-pointer">Impor Vault PDF<input id="vaultImportInput" type="file" accept="application/pdf" class="hidden" onchange="importVaultPdf(this.files[0]);this.value=''"></label><button onclick="fillDummyWill()" class="px-4 py-2 bg-white border border-navy-800/20 text-navy-800 font-bold rounded-xl text-xs w-fit">Isi Dummy Akta Wasiat</button><button onclick="openWillWizardModal()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs w-fit">Simpan Salinan Terenkripsi</button></div>
     </div>
     <div class="bg-amber-50 border-l-4 border-amber-600 p-4 rounded-xl text-xs text-amber-950"><strong>Salinan bukan dokumen asli.</strong> Minuta akta Notaris disimpan dalam protokol Notaris sesuai UU Jabatan Notaris. Vault prototipe hanya menyimpan ringkasan yang Anda ketik dan metadata berkas pilihan di memori browser. Data hilang saat halaman dimuat ulang kecuali arsip vault PDF terenkripsi diunduh dan diimpor kembali.</div>
     <div class="bg-navy-900 text-white p-5 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 border border-gold-500/30">
@@ -324,7 +350,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   <div class="bg-white rounded-2xl max-w-4xl w-full p-5 shadow-2xl max-h-[92vh] overflow-y-auto">
     <div class="flex justify-between border-b pb-3"><div><h3 id="previewTitle" class="font-serif font-bold text-lg"></h3><p id="previewMeta" class="text-xs text-gray-500"></p></div><button onclick="closePreview()"><i data-lucide="x" class="w-5 h-5"></i></button></div>
     <div id="previewBody" class="py-4 min-h-64 flex items-center justify-center bg-gray-50 rounded-xl mt-4 overflow-hidden"></div>
-    <p class="text-[11px] text-gray-500 mt-3">Pratinjau berkas pilihan pengguna di browser. Ini bukan pemeriksaan keaslian dokumen.</p>
+    <div class="flex flex-wrap items-center justify-between gap-3 mt-3"><p class="text-[11px] text-gray-500">Pratinjau berkas di browser. Dokumen dummy menyerupai susunan dokumen Indonesia, tetapi bukan dokumen resmi dan bukan pemeriksaan keaslian.</p><div id="previewActions"></div></div>
   </div>
 </div>
 
@@ -413,7 +439,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
     <div class="flex justify-between border-b pb-3"><h3 class="font-serif font-bold text-lg">Simpan Ringkasan Salinan Wasiat</h3><button onclick="closeModal('willWizardModal')"><i data-lucide="x" class="w-5 h-5"></i></button></div>
     <div class="space-y-3 text-xs">
-      <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl">Isi ringkasan dienkripsi lokal. Berkas pilihan hanya dicatat nama dan ukurannya, tidak dienkripsi oleh formulir ini. Jangan unggah dokumen asli pada prototipe.</div>
+      <div class="flex flex-wrap gap-2"><button onclick="fillDummyWill()" class="px-3 py-2 bg-navy-800 text-gold-500 rounded-lg font-bold">Isi Dummy Akta Wasiat Notariil</button><button onclick="previewVaultDoc(1)" class="px-3 py-2 bg-white border rounded-lg font-bold">Lihat Bentuk Dummy</button></div><div class="bg-amber-50 border border-amber-200 p-3 rounded-xl">Isi ringkasan dienkripsi lokal. Berkas pilihan hanya dicatat nama dan ukurannya, tidak dienkripsi oleh formulir ini. Jangan unggah dokumen asli pada prototipe.</div>
       <label class="block">Jenis salinan<select id="willTypeSelect" class="mt-1 w-full border rounded-xl p-2.5"><option>Salinan Akta Wasiat Notariil</option><option>Salinan Wasiat Olografis</option><option>Salinan Wasiat Menurut KHI</option></select></label>
       <label class="block">Notaris penyimpan dokumen asli<input id="willNotaryInput" class="mt-1 w-full border rounded-xl p-2.5"></label>
       <label class="block">Ringkasan isi<textarea id="willContentInput" rows="4" class="mt-1 w-full border rounded-xl p-2.5"></textarea></label>
@@ -477,24 +503,24 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
 const initialState={
   pdpAccepted:false,currentSystem:'islam',fatherAlive:false,motherAlive:false,funeral:0,debts:0,wasiatPct:0,wasiatConsent:false,
   spouses:[
-    {id:1,name:'Siti Aminah',order:1,cert:'Akta Nikah contoh 001/1993',evidence:'sample',fileName:'berkas-contoh-akta-nikah-1.pdf',fileUrl:'',fileType:'application/pdf'},
-    {id:2,name:'Dewi Lestari',order:2,cert:'Akta Nikah contoh 002/2001',evidence:'sample',fileName:'berkas-contoh-akta-nikah-2.pdf',fileUrl:'',fileType:'application/pdf'}
+    {id:1,name:'Siti Aminah',order:1,cert:'Akta Nikah contoh 001/1993',evidence:'sample',specimenKind:'marriage',fileName:'dummy-akta-nikah-siti-aminah.pdf',fileUrl:'',fileType:'application/pdf'},
+    {id:2,name:'Dewi Lestari',order:2,cert:'Akta Nikah contoh 002/2001',evidence:'sample',specimenKind:'marriage',fileName:'dummy-akta-nikah-dewi-lestari.pdf',fileUrl:'',fileType:'application/pdf'}
   ],
   children:[
-    {id:1,name:'Budi Wijaya',branch:'Siti Aminah',sex:'L',status:'Kandung',recognized:false,cert:'Akta Lahir contoh 112/1995',evidence:'sample',fileName:'akta-contoh-budi.pdf',fileUrl:'',fileType:'application/pdf'},
-    {id:2,name:'Siti Rahma',branch:'Siti Aminah',sex:'P',status:'Kandung',recognized:false,cert:'Akta Lahir contoh 204/1998',evidence:'sample',fileName:'akta-contoh-rahma.pdf',fileUrl:'',fileType:'application/pdf'},
-    {id:3,name:'Kevin Wijaya',branch:'Dewi Lestari',sex:'L',status:'Kandung',recognized:false,cert:'Akta Lahir contoh 089/2003',evidence:'sample',fileName:'akta-contoh-kevin.pdf',fileUrl:'',fileType:'application/pdf'},
-    {id:4,name:'Rina Wijaya',branch:'Dewi Lestari',sex:'P',status:'Kandung',recognized:false,cert:'Akta Lahir contoh 311/2006',evidence:'sample',fileName:'akta-contoh-rina.pdf',fileUrl:'',fileType:'application/pdf'},
+    {id:1,name:'Budi Wijaya',branch:'Siti Aminah',sex:'L',status:'Kandung',recognized:false,cert:'Akta Lahir contoh 112/1995',evidence:'sample',specimenKind:'birth',fileName:'dummy-akta-kelahiran-budi-wijaya.pdf',fileUrl:'',fileType:'application/pdf'},
+    {id:2,name:'Siti Rahma',branch:'Siti Aminah',sex:'P',status:'Kandung',recognized:false,cert:'Akta Lahir contoh 204/1998',evidence:'sample',specimenKind:'birth',fileName:'dummy-akta-kelahiran-siti-rahma.pdf',fileUrl:'',fileType:'application/pdf'},
+    {id:3,name:'Kevin Wijaya',branch:'Dewi Lestari',sex:'L',status:'Kandung',recognized:false,cert:'Akta Lahir contoh 089/2003',evidence:'sample',specimenKind:'birth',fileName:'dummy-akta-kelahiran-kevin-wijaya.pdf',fileUrl:'',fileType:'application/pdf'},
+    {id:4,name:'Rina Wijaya',branch:'Dewi Lestari',sex:'P',status:'Kandung',recognized:false,cert:'Akta Lahir contoh 311/2006',evidence:'sample',specimenKind:'birth',fileName:'dummy-akta-kelahiran-rina-wijaya.pdf',fileUrl:'',fileType:'application/pdf'},
     {id:5,name:'Dimas',branch:'Dewi Lestari',sex:'L',status:'Luar Kawin',recognized:false,cert:'Belum ada penetapan atau hasil DNA',evidence:'none',fileName:'',fileUrl:'',fileType:''}
   ],
   assets:[
-    {id:1,name:'Tanah dan Bangunan Rumah Utama',cert:'SHM contoh 01928/Jaksel',cat:'Harta Bersama',branch:'Siti Aminah',val:1000000000,evidence:'sample',fileName:'shm-contoh-rumah.pdf',fileUrl:'',fileType:'application/pdf',flag:''},
-    {id:2,name:'Ruko Komersial Depok',cert:'SHGB contoh 00412/Depok',cat:'Harta Bawaan',branch:'',val:300000000,evidence:'sample',fileName:'shgb-contoh-ruko.pdf',fileUrl:'',fileType:'application/pdf',flag:'Perlu dibahas bersama'},
-    {id:3,name:'Deposito Bank Contoh',cert:'Bilyet contoh DEP-88291',cat:'Harta Bersama',branch:'Dewi Lestari',val:200000000,evidence:'sample',fileName:'bilyet-contoh.pdf',fileUrl:'',fileType:'application/pdf',flag:''}
+    {id:1,name:'Tanah dan Bangunan Rumah Utama',cert:'SHM contoh 01928/Jaksel',cat:'Harta Bersama',branch:'Siti Aminah',val:1000000000,evidence:'sample',specimenKind:'land',fileName:'dummy-shm-rumah-utama.pdf',fileUrl:'',fileType:'application/pdf',flag:''},
+    {id:2,name:'Ruko Komersial Depok',cert:'SHGB contoh 00412/Depok',cat:'Harta Bawaan',branch:'',val:300000000,evidence:'sample',specimenKind:'land',fileName:'dummy-shgb-ruko-depok.pdf',fileUrl:'',fileType:'application/pdf',flag:'Perlu dibahas bersama'},
+    {id:3,name:'Deposito Bank Contoh',cert:'Bilyet contoh DEP-88291',cat:'Harta Bersama',branch:'Dewi Lestari',val:200000000,evidence:'sample',specimenKind:'deposit',fileName:'dummy-bilyet-deposito.pdf',fileUrl:'',fileType:'application/pdf',flag:''}
   ],
   vaultWasiats:[
-    {id:1,type:'Salinan Akta Wasiat Notariil',title:'Contoh Salinan Akta Wasiat 14/2025',notary:'Notaris contoh Diana Putri',desc:'Data contoh fiktif. Dokumen asli pada skenario ini berada dalam protokol Notaris.',encrypted:false,hash:'belum dibuat untuk data contoh',fileName:'',createdAt:'Data contoh'},
-    {id:2,type:'Salinan Wasiat Olografis',title:'Contoh Salinan Wasiat Pribadi',notary:'Notaris contoh Hendra Wijaya',desc:'Data contoh fiktif untuk menunjukkan perbedaan salinan dan dokumen asli.',encrypted:false,hash:'belum dibuat untuk data contoh',fileName:'',createdAt:'Data contoh'}
+    {id:1,type:'Salinan Akta Wasiat Notariil',title:'Contoh Salinan Akta Wasiat 14/2025',notary:'Notaris contoh Diana Putri',desc:'Data contoh fiktif. Dokumen asli pada skenario ini berada dalam protokol Notaris.',encrypted:false,specimenKind:'will',hash:'belum dibuat untuk data contoh',fileName:'dummy-akta-wasiat-notariil.pdf',createdAt:'Data contoh'},
+    {id:2,type:'Salinan Wasiat Olografis',title:'Contoh Salinan Wasiat Pribadi',notary:'Notaris contoh Hendra Wijaya',desc:'Data contoh fiktif untuk menunjukkan perbedaan salinan dan dokumen asli.',encrypted:false,specimenKind:'will',hash:'belum dibuat untuk data contoh',fileName:'dummy-wasiat-olografis.pdf',createdAt:'Data contoh'}
   ],
   notaries:[
     {id:1,name:'Diana Putri, S.H., M.Kn. (contoh)',spec:'notariil',desc:'Ilustrasi layanan akta wasiat umum dan protokol Notaris.',loc:'Nomor fiktif AHU-CONTOH-0192, Jakarta Selatan'},
@@ -552,7 +578,7 @@ function renderFamilyTree(){
     const kids=appState.children.filter(c=>c.branch===spouse.name);
     const div=document.createElement('div');
     div.className=(index%2?'border-indigo-200 bg-indigo-50/60':'border-amber-200 bg-amber-50/60')+' p-3.5 rounded-xl border space-y-2.5';
-    div.innerHTML='<div class="flex justify-between gap-2 bg-white p-2.5 rounded-lg border"><div><span class="text-[10px] bg-navy-800 text-gold-500 px-2 py-0.5 rounded font-bold">Perkawinan ke-'+esc(spouse.order||index+1)+'</span><p class="font-bold text-xs mt-1">'+esc(spouse.name)+'</p><p class="text-[10px] text-gray-500">'+esc(spouse.cert)+' | '+evidenceLabel(spouse)+'</p></div><button onclick="removeSpouse('+spouse.id+')" class="text-red-500 h-fit" title="Hapus pasangan"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>'+
+    div.innerHTML='<div class="flex justify-between gap-2 bg-white p-2.5 rounded-lg border"><div><span class="text-[10px] bg-navy-800 text-gold-500 px-2 py-0.5 rounded font-bold">Perkawinan ke-'+esc(spouse.order||index+1)+'</span><p class="font-bold text-xs mt-1">'+esc(spouse.name)+'</p><p class="text-[10px] text-gray-500">'+esc(spouse.cert)+' | '+evidenceLabel(spouse)+'</p></div><span class="flex gap-2 h-fit"><button onclick="previewSpouse('+spouse.id+')" class="text-[11px] font-bold text-navy-800 border rounded-lg px-2 py-1">Lihat Akta</button><button onclick="removeSpouse('+spouse.id+')" class="text-red-500" title="Hapus pasangan"><i data-lucide="trash-2" class="w-4 h-4"></i></button></span></div>'+
       '<div class="pl-3 border-l-2 border-gold-500 space-y-2">'+(kids.length?kids.map(child=>'<div class="bg-white p-2 rounded-lg border text-xs flex justify-between gap-2"><div><strong>'+esc(child.name)+'</strong> ('+(child.sex==='L'?'laki-laki':'perempuan')+', '+esc(child.status)+')<p class="text-[10px] text-gray-500">'+esc(child.cert)+' | '+evidenceLabel(child)+'</p></div><button onclick="removeChild('+child.id+')" class="text-red-500 h-fit"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>').join(''):'<p class="text-[11px] text-gray-400 italic">Belum ada anak pada cabang ini.</p>')+'</div>';
     box.appendChild(div);
   });
@@ -837,13 +863,186 @@ function submitUploadDoc(){
   if($('uploadRecognized').checked)child.recognized=true;
   closeModal('uploadDocModal');renderAll();showToast('Berkas terlampir pada sesi. Keaslian dokumen belum diverifikasi instansi.','success');
 }
-function previewRecord(title,record){
+const birthDetails={
+  'Budi Wijaya':{nik:'3171********0001',place:'Jakarta',date:'12 Maret 1995',time:'08.15 WIB',order:'Anak pertama',hospital:'RS Contoh Sehat Jakarta'},
+  'Siti Rahma':{nik:'3171********0002',place:'Jakarta',date:'4 Juli 1998',time:'10.40 WIB',order:'Anak kedua',hospital:'RS Contoh Sehat Jakarta'},
+  'Kevin Wijaya':{nik:'3171********0003',place:'Jakarta',date:'19 Januari 2003',time:'06.25 WIB',order:'Anak pertama dari cabang Dewi Lestari',hospital:'RS Contoh Bunda Jakarta'},
+  'Rina Wijaya':{nik:'3171********0004',place:'Jakarta',date:'27 September 2006',time:'21.10 WIB',order:'Anak kedua dari cabang Dewi Lestari',hospital:'RS Contoh Bunda Jakarta'}
+};
+function specimenShell(inner){
+  return '<div class="specimen-wrap"><article class="specimen"><div class="specimen-banner">CONTOH FIKTIF UNTUK PROTOTIPE LEGASI - BUKAN DOKUMEN RESMI</div>'+inner+'<div class="specimen-foot">Spesimen dummy untuk uji antarmuka. Tanpa lambang negara, tanda tangan, stempel resmi, atau fitur keamanan dokumen asli. Jangan digunakan untuk transaksi, pembuktian, atau pengajuan apa pun.</div></article></div>';
+}
+function fieldRows(rows){return '<table class="field">'+rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>'}
+function signBlock(left,right){
+  return '<div class="specimen-sign"><div>'+esc(left)+'<div class="box">[tanpa tanda tangan]</div><strong>(............................)</strong></div><div>'+esc(right)+'<div class="box">[tanpa tanda tangan]</div><strong>(............................)</strong></div></div><div class="specimen-stamp" style="width:190px;margin:18px auto 0;text-align:center">BUKAN STEMPEL RESMI</div>';
+}
+function landSpecimen(asset){
+  const isHgb=/HGB|Guna Bangunan/i.test(asset.cert+asset.name);
+  const right=isHgb?'HAK GUNA BANGUNAN':'HAK MILIK';
+  const no=isHgb?'00412':'01928';
+  const city=isHgb?'Kota Depok, Jawa Barat':'Kota Administrasi Jakarta Selatan, DKI Jakarta';
+  const area=isHgb?'180 m2':'350 m2';
+  const expiry=isHgb?'20 Desember 2048':'Tidak berjangka';
+  return specimenShell(
+    '<div class="specimen-head"><div class="inst">Kementerian Agraria dan Tata Ruang / Badan Pertanahan Nasional</div><div class="small">Kantor Pertanahan Contoh '+esc(city)+'</div><h4>SERTIPIKAT</h4><div class="sub">(Tanda Bukti Hak)</div></div>'+
+    '<div class="specimen-no"><strong>'+right+' Nomor '+no+'</strong><br>Provinsi '+(isHgb?'Jawa Barat':'DKI Jakarta')+' | '+(isHgb?'Kota Depok':'Kota Administrasi Jakarta Selatan')+' | Kecamatan Contoh | Kelurahan Contoh</div>'+
+    '<h5>Salinan Buku Tanah</h5>'+fieldRows([
+      ['a. Jenis hak dan nomor hak',right+' Nomor '+no],
+      ['b. Nomor Identifikasi Bidang Tanah','DUMMY-NIB-'+no+'-2026'],
+      ['Letak tanah',asset.name+', '+city],
+      ['c. Asal hak',isHgb?'Pemberian hak':'Konversi dan pencatatan contoh'],
+      ['d. Dasar pendaftaran','Dokumen dasar contoh DUMMY-'+no],
+      ['e. Surat ukur','Surat Ukur Contoh Nomor SU-'+no+'/2026'],
+      ['f. Luas bidang',area],
+      ['g. Pemegang hak','Ahmad Wijaya, NIK 3171********0099'],
+      ['h. Tanggal pembukuan','14 Februari 2026 (contoh)'],
+      ['i. Tanggal berakhir hak',expiry],
+      ['Kategori pada LEGASI',asset.cat+(asset.branch?', cabang '+asset.branch:'')],
+      ['Nilai taksiran demo',money(asset.val)]
+    ])+
+    '<h5>Kutipan Peta Pendaftaran / Surat Ukur</h5><div class="specimen-sketch"><svg viewBox="0 0 640 240" width="100%" role="img" aria-label="Sketsa bidang tanah contoh"><rect x="20" y="185" width="600" height="34" fill="#cbd5e1"/><text x="320" y="207" text-anchor="middle" font-size="13" fill="#334155">JALAN CONTOH</text><polygon points="150,55 500,35 555,170 205,180" fill="#fef3c7" stroke="#0f2a47" stroke-width="3"/><circle cx="150" cy="55" r="6" fill="#c9a24b"/><circle cx="500" cy="35" r="6" fill="#c9a24b"/><circle cx="555" cy="170" r="6" fill="#c9a24b"/><circle cx="205" cy="180" r="6" fill="#c9a24b"/><text x="352" y="105" text-anchor="middle" font-size="17" font-weight="700" fill="#0f2a47">BIDANG CONTOH '+area+'</text><text x="352" y="128" text-anchor="middle" font-size="12" fill="#64748b">Sketsa ilustrasi, bukan peta pendaftaran</text></svg></div>'+
+    '<h5>Halaman Perubahan</h5><table><tr><th>Tanggal</th><th>Perubahan / Pembebanan</th><th>Keterangan</th></tr><tr><td>-</td><td>Belum ada pencatatan contoh</td><td>Peralihan karena waris belum dicatat</td></tr></table>'+
+    signBlock('Pemegang hak contoh','Kepala Kantor Pertanahan Contoh')
+  );
+}
+function depositSpecimen(asset){
+  return specimenShell(
+    '<div class="specimen-head"><div class="inst">Bank Contoh Nusantara</div><div class="small">Kantor Cabang Contoh Jakarta Selatan</div><h4>BILYET DEPOSITO</h4><div class="sub">Deposito Berjangka</div></div>'+
+    '<div class="specimen-no">Nomor Bilyet: <strong class="mono">DUMMY-DEP-88291</strong></div>'+fieldRows([
+      ['Nama deposan','Ahmad Wijaya dan Dewi Lestari'],
+      ['Nomor rekening','**** **** 88291'],
+      ['Nominal',money(asset.val)],
+      ['Terbilang','Dua ratus juta rupiah'],
+      ['Jangka waktu','12 bulan'],
+      ['Tanggal penempatan','2 Januari 2026 (contoh)'],
+      ['Tanggal jatuh tempo','2 Januari 2027 (contoh)'],
+      ['Suku bunga contoh','4,00% per tahun'],
+      ['Instruksi jatuh tempo','Perpanjangan pokok dan bunga, contoh'],
+      ['Kategori pada LEGASI',asset.cat+', cabang '+asset.branch]
+    ])+'<p>Bilyet ini adalah spesimen fiktif. Pencairan deposito pewaris tetap memerlukan dokumen ahli waris, identitas, dan prosedur bank yang berlaku.</p>'+signBlock('Deposan contoh','Pejabat Bank Contoh')
+  );
+}
+function birthSpecimen(child){
+  const d=birthDetails[child.name]||{nik:'3171********0099',place:'Jakarta',date:'1 Januari 2000',time:'00.00 WIB',order:'-',hospital:'Rumah Sakit Contoh'};
+  return specimenShell(
+    '<div class="specimen-head"><div class="inst">Pemerintah Provinsi DKI Jakarta</div><div class="inst">Dinas Kependudukan dan Pencatatan Sipil</div><h4>AKTA KELAHIRAN</h4><div class="sub">Kutipan Akta Kelahiran</div></div>'+
+    '<div class="specimen-no">Nomor Akta: <strong class="mono">DUMMY-AL-'+esc(child.id)+'00'+esc(child.id)+'/2026</strong></div>'+
+    '<p>Berdasarkan register akta kelahiran contoh, diterangkan bahwa:</p>'+fieldRows([
+      ['Nama lengkap anak',child.name.toUpperCase()],
+      ['NIK anak',d.nik],
+      ['Jenis kelamin',child.sex==='L'?'Laki-laki':'Perempuan'],
+      ['Tempat dilahirkan',d.hospital],
+      ['Tempat kelahiran',d.place],
+      ['Hari dan tanggal lahir',d.date],
+      ['Waktu kelahiran',d.time],
+      ['Anak ke',d.order],
+      ['Nama ayah','Ahmad Wijaya'],
+      ['NIK ayah','3171********0099'],
+      ['Nama ibu',child.branch],
+      ['NIK ibu',child.branch==='Siti Aminah'?'3171********0011':'3171********0022'],
+      ['Status pada LEGASI',child.status],
+      ['Nomor dokumen sesi',child.cert]
+    ])+'<div style="display:flex;justify-content:space-between;align-items:end;gap:24px"><div class="specimen-qr"><span>QR DUMMY</span></div><div class="center">Jakarta, '+esc(d.date)+'<br>Kepala Dinas Contoh<br><div class="specimen-stamp" style="margin:16px 0">BUKAN STEMPEL RESMI</div><strong>(............................)</strong><br><span class="small">[tanpa tanda tangan]</span></div></div>'
+  );
+}
+function marriageSpecimen(spouse){
+  const date=spouse.order===1?'18 April 1993':'9 September 2001';
+  return specimenShell(
+    '<div class="specimen-head"><div class="inst">Kementerian Agama Republik Indonesia</div><div class="small">Kantor Urusan Agama Kecamatan Contoh</div><h4>AKTA NIKAH</h4><div class="sub">Kutipan Akta Nikah</div></div>'+
+    '<div class="specimen-no">Nomor Akta: <strong class="mono">DUMMY-AN-00'+esc(spouse.order)+'/'+esc(date.slice(-4))+'</strong></div>'+fieldRows([
+      ['Nama suami','Ahmad Wijaya'],
+      ['NIK suami','3171********0099'],
+      ['Nama istri',spouse.name],
+      ['NIK istri',spouse.order===1?'3171********0011':'3171********0022'],
+      ['Perkawinan ke',String(spouse.order)],
+      ['Tanggal akad',date+' (contoh)'],
+      ['Tempat akad','KUA Kecamatan Contoh, Jakarta'],
+      ['Wali nikah','Wali contoh'],
+      ['Saksi I','Saksi contoh pertama'],
+      ['Saksi II','Saksi contoh kedua'],
+      ['Mahar','Seperangkat alat salat dan uang contoh'],
+      ['Nomor dokumen sesi',spouse.cert]
+    ])+signBlock('Suami dan istri contoh','Kepala KUA Contoh')
+  );
+}
+function willSpecimen(doc){
+  if(/Olografis|Pribadi/i.test(doc.type+doc.title)){
+    return specimenShell(
+      '<div class="specimen-head"><div class="inst">Surat Wasiat Pribadi</div><h4>WASIAT OLOGRAFIS</h4><div class="sub">Contoh salinan untuk prototipe</div></div>'+
+      '<p style="font-family:\'Segoe Script\',cursive;font-size:17px;line-height:2">Jakarta, 14 Desember 2025. Saya, Ahmad Wijaya, dalam keadaan sadar menyatakan kehendak terakhir saya. Setelah biaya pengurusan jenazah dan utang diselesaikan, sepuluh persen dari harta peninggalan saya wasiatkan untuk Yayasan Pendidikan Contoh. Sisa harta dibagi kepada ahli waris menurut hukum yang berlaku. Saya menunjuk Budi Wijaya sebagai pelaksana wasiat untuk membantu musyawarah keluarga.</p>'+
+      '<p>Contoh ini menunjukkan bentuk surat wasiat pribadi. Keabsahan wasiat olografis, penitipan kepada Notaris, saksi, dan batas wasiat tetap harus diperiksa menurut rezim hukum yang berlaku.</p>'+signBlock('Pewasiat contoh','Saksi contoh')
+    );
+  }
+  return specimenShell(
+    '<div class="specimen-head"><div class="inst">Salinan Akta Notaris</div><h4>AKTA WASIAT</h4><div class="sub">Wasiat Umum di Hadapan Notaris</div></div>'+
+    '<div class="specimen-no">Nomor: <strong>14</strong> | Tanggal: <strong>14 Desember 2025</strong></div>'+
+    '<p>Pada hari ini, Minggu, tanggal empat belas Desember dua ribu dua puluh lima, pukul 10.00 WIB, berhadapan dengan saya, <strong>Diana Putri, Sarjana Hukum, Magister Kenotariatan</strong>, Notaris contoh di Kota Administrasi Jakarta Selatan, dengan dihadiri saksi-saksi yang namanya disebut pada akhir akta ini.</p>'+
+    '<p><strong>Tuan Ahmad Wijaya</strong>, lahir di Jakarta pada tanggal 3 Mei 1965, Warga Negara Indonesia, NIK 3171********0099, bertempat tinggal di Jakarta Selatan. Penghadap telah dikenal oleh saya, Notaris contoh, berdasarkan identitas contoh yang diperlihatkan.</p>'+
+    '<p>Penghadap menerangkan hendak membuat wasiat dan menyampaikan kehendak terakhirnya sebagai berikut:</p>'+
+    '<h5>Pasal 1. Penyelesaian Awal</h5><p>Biaya pengurusan jenazah, utang yang terbukti, dan kewajiban lain yang sah diselesaikan terlebih dahulu dari harta peninggalan.</p>'+
+    '<h5>Pasal 2. Wasiat untuk Yayasan</h5><p>Sepuluh persen dari harta peninggalan setelah penyelesaian awal diwasiatkan kepada Yayasan Pendidikan Contoh untuk kegiatan pendidikan.</p>'+
+    '<h5>Pasal 3. Sisa Harta</h5><p>Sisa harta peninggalan dibagi kepada ahli waris menurut hukum yang berlaku, dengan memperhatikan hak pasangan atas harta bersama dan batas wasiat yang sah.</p>'+
+    '<h5>Pasal 4. Pelaksana Wasiat</h5><p>Budi Wijaya ditunjuk sebagai pelaksana wasiat untuk membantu inventarisasi, musyawarah, dan pengurusan dokumen bersama seluruh ahli waris.</p>'+
+    '<p>Akta contoh ini dibacakan kepada penghadap dan saksi. Minuta akta pada skenario sebenarnya disimpan dalam protokol Notaris. Dokumen yang tampil di LEGASI adalah salinan dummy, bukan minuta dan bukan salinan resmi.</p>'+
+    '<table><tr><th>Peran</th><th>Nama Contoh</th><th>Tanda Tangan</th></tr><tr><td>Penghadap</td><td>Ahmad Wijaya</td><td>[tanpa tanda tangan]</td></tr><tr><td>Saksi I</td><td>Saksi Contoh Pertama</td><td>[tanpa tanda tangan]</td></tr><tr><td>Saksi II</td><td>Saksi Contoh Kedua</td><td>[tanpa tanda tangan]</td></tr><tr><td>Notaris</td><td>Diana Putri, S.H., M.Kn. (contoh)</td><td>[tanpa tanda tangan]</td></tr></table>'+
+    '<div class="specimen-stamp" style="width:220px;margin:18px auto 0;text-align:center">BUKAN STEMPEL NOTARIS</div>'
+  );
+}
+function specimenHtml(record,kind){
+  if(kind==='land')return landSpecimen(record);
+  if(kind==='deposit')return depositSpecimen(record);
+  if(kind==='birth')return birthSpecimen(record);
+  if(kind==='marriage')return marriageSpecimen(record);
+  if(kind==='will')return willSpecimen(record);
+  return specimenShell('<div class="specimen-head"><h4>DOKUMEN CONTOH</h4></div>'+fieldRows([['Nama',record.name||record.title||'-'],['Nomor dokumen',record.cert||'-'],['Berkas',record.fileName||'-']]));
+}
+function specimenKind(record,fallback){
+  if(record.specimenKind)return record.specimenKind;
+  const text=((record.cert||'')+' '+(record.name||'')+' '+(record.fileName||'')).toLowerCase();
+  if(/shm|shgb|hgb|sertifikat|tanah|ruko/.test(text))return 'land';
+  if(/deposito|bilyet/.test(text))return 'deposit';
+  if(/akta lahir|kelahiran/.test(text))return 'birth';
+  if(/akta nikah|perkawinan/.test(text))return 'marriage';
+  return fallback||'generic';
+}
+let currentSpecimen=null;
+function previewSpecimen(title,record,kind){
+  currentSpecimen={title,record,kind:kind||specimenKind(record)};
+  $('previewTitle').textContent=title;
+  $('previewMeta').textContent=(record.cert||record.title||'')+' | '+(record.fileName||'dokumen dummy LEGASI');
+  $('previewBody').innerHTML=specimenHtml(record,currentSpecimen.kind);
+  if($('previewActions'))$('previewActions').innerHTML='<button onclick="downloadCurrentSpecimen()" class="px-4 py-2 bg-gold-500 text-navy-900 rounded-xl text-xs font-bold">Unduh Dummy PDF</button>';
+  openModal('previewModal');
+}
+function previewVaultDoc(id){
+  const doc=appState.vaultWasiats.find(d=>d.id===id);if(!doc)return;
+  if(doc.encrypted)return showToast('Arsip terenkripsi harus dibuka dengan kata sandi terlebih dahulu.','error');
+  previewSpecimen(doc.title,doc,'will');
+}
+function specimenDocument(record,kind){
+  const titles={land:'Spesimen Sertifikat Hak atas Tanah',deposit:'Spesimen Bilyet Deposito',birth:'Spesimen Akta Kelahiran',marriage:'Spesimen Akta Nikah',will:'Spesimen Akta Wasiat',generic:'Spesimen Dokumen'};
+  let rows=[];
+  if(kind==='land')rows=[['Jenis hak',/HGB/i.test(record.cert)?'Hak Guna Bangunan':'Hak Milik'],['Nomor hak',record.cert],['Pemegang hak','Ahmad Wijaya'],['Letak',record.name],['Nilai taksiran demo',money(record.val)],['Kategori LEGASI',record.cat]];
+  else if(kind==='birth'){const d=birthDetails[record.name]||{};rows=[['Nama anak',record.name],['Jenis kelamin',record.sex==='L'?'Laki-laki':'Perempuan'],['Tempat dan tanggal lahir',(d.place||'Jakarta')+', '+(d.date||'-')],['Ayah','Ahmad Wijaya'],['Ibu',record.branch],['Nomor dokumen',record.cert]]}
+  else if(kind==='marriage')rows=[['Suami','Ahmad Wijaya'],['Istri',record.name],['Perkawinan ke',String(record.order)],['Nomor dokumen',record.cert]];
+  else if(kind==='deposit')rows=[['Bank','Bank Contoh Nusantara'],['Nomor bilyet','DUMMY-DEP-88291'],['Nominal',money(record.val)],['Kategori LEGASI',record.cat]];
+  else if(kind==='will')rows=[['Jenis wasiat',record.type],['Judul',record.title],['Penyimpan dokumen asli',record.notary],['Isi pokok','Sepuluh persen untuk Yayasan Pendidikan Contoh setelah biaya jenazah dan utang, sisa dibagi menurut hukum yang berlaku.'],['Pelaksana wasiat','Budi Wijaya']];
+  else rows=[['Nama',record.name||record.title||'-'],['Nomor dokumen',record.cert||'-']];
+  return{title:titles[kind]||titles.generic,subtitle:'Dokumen dummy fiktif dengan susunan menyerupai dokumen Indonesia untuk pengujian prototipe.',meta:documentMeta([['Status dokumen','Spesimen dummy, bukan dokumen resmi']]),sections:[{heading:'Isi Spesimen',table:{headers:['Unsur Dokumen','Keterangan'],widths:[0.36,0.64],rows},callouts:[{title:'Bukan dokumen resmi',body:'Spesimen ini tidak mempunyai lambang negara, tanda tangan, stempel resmi, atau fitur keamanan. Jangan digunakan untuk transaksi, pembuktian, atau pengajuan apa pun.',warning:true}]}]};
+}
+async function downloadCurrentSpecimen(){
+  if(!currentSpecimen)return;
+  await downloadPdf('LEGASI-Dummy-'+currentSpecimen.kind+'.pdf',specimenDocument(currentSpecimen.record,currentSpecimen.kind));
+  showToast('Dokumen dummy berhasil diunduh sebagai PDF.','success');
+}
+function previewRecord(title,record,kind){
+  if(record.evidence==='sample')return previewSpecimen(title,record,kind||specimenKind(record));
+  currentSpecimen=null;
   $('previewTitle').textContent=title;
   $('previewMeta').textContent=(record.cert||record.title||'')+' | '+(record.fileName||'Tidak ada berkas');
+  if($('previewActions'))$('previewActions').innerHTML='';
   const body=$('previewBody');
-  if(record.evidence==='sample'){
-    body.innerHTML='<div class="text-center p-8"><i data-lucide="file-text" class="w-12 h-12 mx-auto text-gold-600"></i><p class="font-bold mt-3">Berkas contoh fiktif</p><p class="text-xs text-gray-500 mt-1">'+esc(record.fileName)+' hanya label demo, bukan dokumen nyata.</p></div>';
-  }else if(record.fileUrl&&record.fileType.startsWith('image/')){
+  if(record.fileUrl&&record.fileType.startsWith('image/')){
     body.innerHTML='<img src="'+record.fileUrl+'" alt="Pratinjau berkas" class="max-h-[65vh] w-auto object-contain">';
   }else if(record.fileUrl){
     body.innerHTML='<iframe src="'+record.fileUrl+'" title="Pratinjau berkas" class="w-full h-[65vh] bg-white"></iframe>';
@@ -852,8 +1051,9 @@ function previewRecord(title,record){
   }
   openModal('previewModal');
 }
-function previewAsset(id){const a=appState.assets.find(x=>x.id===id);if(a)previewRecord(a.name,a)}
-function previewChild(id){const c=appState.children.find(x=>x.id===id);if(c)previewRecord(c.name,c)}
+function previewAsset(id){const a=appState.assets.find(x=>x.id===id);if(a)previewRecord(a.name,a,specimenKind(a,'land'))}
+function previewChild(id){const c=appState.children.find(x=>x.id===id);if(c)previewRecord(c.name,c,'birth')}
+function previewSpouse(id){const s=appState.spouses.find(x=>x.id===id);if(s)previewRecord('Akta Nikah '+s.name,s,'marriage')}
 function closePreview(){closeModal('previewModal');$('previewBody').innerHTML=''}
 function openComparisonModal(){
   const khi=calculate('islam'),bw=calculate('bw');
@@ -1186,9 +1386,16 @@ function renderVaultDocs(){
   const grid=$('vaultDocsGrid');grid.innerHTML='';
   appState.vaultWasiats.forEach(doc=>{
     const card=document.createElement('div');card.className='bg-white p-5 rounded-xl border hover:border-gold-500 space-y-3';
-    card.innerHTML='<div class="flex justify-between gap-3"><div><span class="text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold">'+esc(doc.type)+'</span><h5 class="font-serif font-bold mt-1">'+esc(doc.title)+'</h5></div><i data-lucide="file-lock" class="w-5 h-5 text-gold-600"></i></div><p class="text-xs text-gray-600">'+esc(doc.desc)+'</p><p class="text-[11px] bg-cream px-2.5 py-1.5 rounded-lg border">Penyimpan dokumen asli: '+esc(doc.notary)+'</p><p class="text-[10px] font-mono break-all text-gray-500">SHA-256: '+esc(doc.hash)+'</p><div class="flex flex-wrap justify-between gap-2 pt-2 border-t text-xs"><span>'+(doc.encrypted?'Terenkripsi lokal':'Data contoh, tidak terenkripsi')+'</span><span class="flex gap-3">'+(doc.encrypted?'<button onclick="openUnlockWill('+doc.id+')" class="font-bold text-navy-800">Buka</button>':'')+'<button onclick="downloadVaultDoc('+doc.id+')" class="font-bold text-gold-600">Unduh PDF</button><button onclick="removeVaultDoc('+doc.id+')" class="font-bold text-red-600">Hapus</button></span></div>';
+    card.innerHTML='<div class="flex justify-between gap-3"><div><span class="text-[10px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded font-bold">'+esc(doc.type)+'</span><h5 class="font-serif font-bold mt-1">'+esc(doc.title)+'</h5></div><i data-lucide="file-lock" class="w-5 h-5 text-gold-600"></i></div><p class="text-xs text-gray-600">'+esc(doc.desc)+'</p><p class="text-[11px] bg-cream px-2.5 py-1.5 rounded-lg border">Penyimpan dokumen asli: '+esc(doc.notary)+'</p><p class="text-[10px] font-mono break-all text-gray-500">SHA-256: '+esc(doc.hash)+'</p><div class="flex flex-wrap justify-between gap-2 pt-2 border-t text-xs"><span>'+(doc.encrypted?'Terenkripsi lokal':'Data contoh, tidak terenkripsi')+'</span><span class="flex gap-3">'+(doc.encrypted?'<button onclick="openUnlockWill('+doc.id+')" class="font-bold text-navy-800">Buka</button>':'<button onclick="previewVaultDoc('+doc.id+')" class="font-bold text-navy-800">Lihat Dummy</button>')+'<button onclick="downloadVaultDoc('+doc.id+')" class="font-bold text-gold-600">Unduh PDF</button><button onclick="removeVaultDoc('+doc.id+')" class="font-bold text-red-600">Hapus</button></span></div>';
     grid.appendChild(card);
   });refreshIcons();
+}
+function fillDummyWill(){
+  $('willTypeSelect').value='Salinan Akta Wasiat Notariil';
+  $('willNotaryInput').value='Diana Putri, S.H., M.Kn. (Notaris contoh), Jakarta Selatan';
+  $('willContentInput').value='AKTA WASIAT Nomor 14, tanggal 14 Desember 2025. Di hadapan Diana Putri, S.H., M.Kn., Notaris contoh di Jakarta Selatan, Ahmad Wijaya menyatakan kehendak terakhirnya. Pasal 1: biaya pengurusan jenazah dan utang yang terbukti diselesaikan terlebih dahulu. Pasal 2: sepuluh persen harta peninggalan diwasiatkan kepada Yayasan Pendidikan Contoh. Pasal 3: sisa harta dibagi kepada ahli waris menurut hukum yang berlaku dengan memperhatikan hak pasangan atas harta bersama. Pasal 4: Budi Wijaya ditunjuk sebagai pelaksana wasiat. Akta contoh dibacakan di hadapan dua saksi. Minuta pada skenario sebenarnya disimpan dalam protokol Notaris. Dokumen dummy ini bukan akta resmi.';
+  openModal('willWizardModal');
+  showToast('Formulir vault terisi dummy akta wasiat. Tambahkan kata sandi untuk mengenkripsinya.','success');
 }
 function openWillWizardModal(){openModal('willWizardModal')}
 async function submitWillWizard(){
@@ -1220,7 +1427,7 @@ async function submitUnlockWill(){
 async function downloadUnlockedWill(){if(unlockedText){await downloadPdf('LEGASI-Isi-Salinan-Wasiat-Terbuka.pdf',unlockedWillDocument());showToast('Isi salinan wasiat berhasil diunduh sebagai PDF.','success')}}
 async function downloadVaultDoc(id){
   const doc=appState.vaultWasiats.find(d=>d.id===id);if(!doc)return;
-  await downloadPdf(doc.encrypted?'LEGASI-Arsip-Salinan-Wasiat-Terenkripsi.pdf':'LEGASI-Contoh-Salinan-Wasiat.pdf',vaultDocument(doc));
+  await downloadPdf(doc.encrypted?'LEGASI-Arsip-Salinan-Wasiat-Terenkripsi.pdf':'LEGASI-Dummy-Akta-Wasiat.pdf',doc.encrypted?vaultDocument(doc):specimenDocument(doc,'will'));
   showToast('Arsip salinan berhasil diunduh sebagai PDF.','success');
 }
 function removeVaultDoc(id){appState.vaultWasiats=appState.vaultWasiats.filter(d=>d.id!==id);renderVaultDocs();showToast('Arsip salinan dihapus dari sesi.')}
