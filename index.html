@@ -214,13 +214,13 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
       <div class="flex items-start justify-between gap-3"><h4 class="text-2xl font-bold text-navy-900">Plus</h4><span class="bg-navy-800 text-white text-xs font-bold px-3 py-1.5 rounded-full">Rp49.000/bln</span></div>
       <p class="text-sm text-gray-600 mt-3">Inventaris aset dan data ahli waris terhubung langsung ke kalkulator.</p>
       <ul class="text-xs text-gray-600 space-y-2 mt-4"><li>Total harta otomatis dari inventaris</li><li>Pemisahan harta bersama per cabang</li><li>Data ahli waris dan berkas akta</li></ul>
-      <button onclick="chooseInventoryPlan('plus')" class="mt-5 w-full py-2.5 bg-gold-500 text-navy-900 rounded-xl text-xs font-bold">Aktifkan Demo Plus</button>
+      <button onclick="openCheckout('plus')" class="mt-5 w-full py-2.5 bg-gold-500 text-navy-900 rounded-xl text-xs font-bold">Berlangganan Plus</button>
     </div>
     <div class="bg-navy-900 text-white p-6 rounded-3xl border border-gold-500/40 shadow-sm">
       <div class="flex items-start justify-between gap-3"><h4 class="text-2xl font-bold">Pro</h4><span class="bg-gold-500 text-navy-900 text-xs font-bold px-3 py-1.5 rounded-full">Mulai Rp149.000/bln</span></div>
       <p class="text-sm text-gray-300 mt-3">Kapasitas besar untuk aset banyak dan kebutuhan keluarga yang kompleks.</p>
       <ul class="text-xs text-gray-300 space-y-2 mt-4"><li>Semua fitur Plus</li><li>Kapasitas inventaris lebih besar</li><li>Kasus multi cabang dan aset kompleks</li></ul>
-      <button onclick="chooseInventoryPlan('pro')" class="mt-5 w-full py-2.5 bg-white text-navy-900 rounded-xl text-xs font-bold">Aktifkan Demo Pro</button>
+      <button onclick="openCheckout('pro')" class="mt-5 w-full py-2.5 bg-white text-navy-900 rounded-xl text-xs font-bold">Berlangganan Pro</button>
     </div>
   </div>
   <div class="bg-cream border border-gold-500/40 rounded-3xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -288,7 +288,12 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
           </div>
           <div id="premiumWrap" class="hidden text-xs bg-navy-900 text-white rounded-2xl p-4 space-y-3">
             <p><strong>Langganan ini hanya untuk tools inventaris aset.</strong> Starter gratis untuk aset kurang dari Rp50.000.000, Plus Rp49.000 per bulan, Pro mulai Rp149.000 per bulan. Belum ada pembayaran nyata pada demo ini.</p>
-            <button id="premiumDemoBtn" onclick="activatePremiumDemo()" class="px-4 py-2 bg-gold-500 text-navy-900 rounded-xl font-bold">Aktifkan Demo Plus Rp49.000/bln</button>
+            <button id="premiumDemoBtn" onclick="openCheckout('plus')" class="px-4 py-2 bg-gold-500 text-navy-900 rounded-xl font-bold">Aktifkan Demo Plus Rp49.000/bln</button>
+            <div class="flex flex-wrap gap-2">
+  <button onclick="chooseInventoryPlan('starter')" class="px-3 py-2 bg-white border rounded-xl font-bold">Starter Gratis</button>
+  <button onclick="openCheckout('plus')" class="px-3 py-2 bg-gold-500 text-navy-900 rounded-xl font-bold">Plus Rp49.000/bln</button>
+  <button onclick="openCheckout('pro')" class="px-3 py-2 bg-navy-800 text-gold-500 rounded-xl font-bold">Pro mulai Rp149.000/bln</button>
+</div>
             <p id="premiumStatus" class="text-gray-300">Demo premium belum aktif. Kalkulator gratis manual tetap berjalan.</p>
           </div>
         </div>
@@ -332,7 +337,11 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
 <section id="tab-rekapitulasi" class="tab-content space-y-6">
   <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border space-y-6">
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b pb-4">
-      <div><span class="text-[10px] bg-navy-800 text-gold-500 px-2.5 py-0.5 rounded font-bold uppercase">Rekap sesi, bukan verifikasi instansi</span><h3 class="text-2xl font-serif font-bold text-navy-800 mt-1">Rekapitulasi Aset dan Ahli Waris</h3><p class="text-xs text-gray-500">Data contoh dianggap mempunyai berkas untuk demo. Data baru hanya masuk hitungan bila berkas dipilih dan dapat dibuka kembali di sesi ini.</p></div>
+      <div><span class="text-[10px] bg-navy-800 text-gold-500 px-2.5 py-0.5 rounded font-bold uppercase">Rekap sesi, bukan verifikasi instansi</span><h3 class="text-2xl font-serif font-bold text-navy-800 mt-1">Rekapitulasi Aset dan Ahli Waris</h3><p class="text-xs text-gray-500">Data contoh dianggap mempunyai berkas untuk demo. Data baru hanya masuk hitungan bila berkas dipilih dan dapat dibuka kembali di sesi ini.</p><div class="mt-3 text-xs"><p class="font-bold text-navy-900 mb-2">Langganan Tools Inventaris Aset</p><div class="flex flex-wrap gap-2">
+  <button onclick="chooseInventoryPlan('starter')" class="px-3 py-2 bg-white border rounded-xl font-bold">Starter Gratis</button>
+  <button onclick="openCheckout('plus')" class="px-3 py-2 bg-gold-500 text-navy-900 rounded-xl font-bold">Plus Rp49.000/bln</button>
+  <button onclick="openCheckout('pro')" class="px-3 py-2 bg-navy-800 text-gold-500 rounded-xl font-bold">Pro mulai Rp149.000/bln</button>
+</div></div></div>
       <div class="flex flex-wrap gap-2">
         <button onclick="openAddAssetModal()" class="px-4 py-2 bg-navy-800 text-gold-500 font-bold rounded-xl text-xs">Tambah Aset</button>
         <button onclick="openAddHeirModal()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs">Tambah Ahli Waris</button>
@@ -385,7 +394,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
     <p class="text-gray-500">Pengingat dikirim sebelum jatuh tempo. Pengguna tetap dapat mengunduh arsip terenkripsi sebagai cadangan pribadi sebelum masa aktif berakhir.</p>
   </div>
   <div class="flex flex-wrap gap-2">
-    <button onclick="activateVaultPlan(false)" class="px-4 py-2.5 bg-navy-800 text-gold-500 rounded-xl text-xs font-bold">Perpanjang Demo Rp50.000</button>
+    <button onclick="openCheckout('vault')" class="px-4 py-2.5 bg-navy-800 text-gold-500 rounded-xl text-xs font-bold">Perpanjang Vault Rp50.000</button>
     <button onclick="activateVaultPlan(true)" class="px-4 py-2.5 bg-gold-500 text-navy-900 rounded-xl text-xs font-bold">Klaim 2 Bulan Gratis via Fasilitator</button>
   </div>
 </div>
@@ -571,12 +580,17 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
         </section>
         <section data-settings-panel="langganan" class="settings-panel hidden space-y-3">
           <h4 class="font-bold text-sm text-navy-800">Langganan dan Pembayaran</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="border rounded-2xl p-4 bg-cream"><p class="font-bold">Starter</p><p class="text-gray-600 mt-1">Inventaris aset kurang dari Rp50.000.000 dan input harta manual.</p><p class="font-bold mt-3">Gratis</p></div>
-            <div class="border-2 border-gold-500 rounded-2xl p-4"><p class="font-bold">Plus dan Pro</p><p class="text-gray-600 mt-1">Plus untuk inventaris aset dan data ahli waris. Pro untuk kapasitas besar dan kebutuhan kompleks.</p><p class="font-bold mt-3">Plus Rp49.000/bln, Pro mulai Rp149.000/bln</p><p class="text-gray-600 mt-2">Vault Wasiat terpisah: Rp50.000 per 2 bulan.</p></div>
-          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+  <div class="border rounded-2xl p-4 bg-cream"><p class="font-bold">Starter</p><p class="text-gray-600 mt-1">Inventaris aset kurang dari Rp50.000.000.</p><p class="font-bold mt-3">Gratis</p><button onclick="chooseInventoryPlan('starter');renderAccount()" class="mt-3 w-full py-2 border border-navy-800 rounded-xl font-bold">Pakai Starter</button></div>
+  <div class="border-2 border-gold-500 rounded-2xl p-4"><p class="font-bold">Plus</p><p class="text-gray-600 mt-1">Inventaris aset dan data ahli waris.</p><p class="font-bold mt-3">Rp49.000/bln</p><button onclick="openCheckout('plus')" class="mt-3 w-full py-2 bg-gold-500 text-navy-900 rounded-xl font-bold">Berlangganan Plus</button></div>
+  <div class="border rounded-2xl p-4 bg-navy-900 text-white"><p class="font-bold">Pro</p><p class="text-gray-300 mt-1">Kapasitas besar dan kebutuhan kompleks.</p><p class="font-bold mt-3">Mulai Rp149.000/bln</p><button onclick="openCheckout('pro')" class="mt-3 w-full py-2 bg-white text-navy-900 rounded-xl font-bold">Berlangganan Pro</button></div>
+</div>
+<div class="border border-gold-500/50 bg-cream rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+  <div><p class="font-bold">Vault Wasiat</p><p class="text-gray-600 mt-1">Langganan terpisah, wajib diperpanjang setiap 2 bulan. Tidak diperpanjang berarti salinan di server dihapus setelah masa aktif berakhir.</p><p class="font-bold mt-2">Rp50.000 per 2 bulan</p></div>
+  <button onclick="openCheckout('vault')" class="shrink-0 px-4 py-2.5 bg-navy-800 text-gold-500 rounded-xl font-bold">Perpanjang Vault</button>
+</div>
           <p id="subscriptionStatus" class="bg-amber-50 border border-amber-200 rounded-xl p-3"></p>
-          <button onclick="chooseInventoryPlan('plus');renderAccount()" class="px-4 py-2.5 bg-gold-500 text-navy-900 rounded-xl font-bold">Aktifkan Demo Plus</button>
+          <button onclick="chooseInventoryPlan('plus');renderAccount()" class="px-4 py-2.5 bg-gold-500 text-navy-900 rounded-xl font-bold">Berlangganan Plus</button>
         </section>
         <section data-settings-panel="keamanan" class="settings-panel hidden space-y-3">
           <h4 class="font-bold text-sm text-navy-800">Keamanan dan Privasi</h4>
@@ -593,6 +607,64 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
           <label class="flex items-start gap-2 bg-cream border rounded-xl p-3"><input id="notifyPromoToggle" type="checkbox" onchange="saveAccountPreferences()" class="mt-0.5 accent-yellow-600"><span><strong>Promo dan mitra</strong><br><span class="text-gray-500">Penawaran asuransi, pendidikan, dan layanan keluarga.</span></span></label>
         </section>
       </div>
+    </div>
+  </div>
+</div>
+
+<div id="checkoutModal" class="modal fixed inset-0 z-[85] bg-black/70 items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl max-h-[94vh] overflow-y-auto">
+    <div class="bg-navy-900 text-white p-5 flex items-start justify-between gap-4">
+      <div><p class="text-[10px] tracking-[0.2em] uppercase text-gold-500 font-bold">LEGASI Billing</p><h3 id="checkoutTitle" class="font-serif font-bold text-xl mt-1">Pembayaran Langganan</h3><p class="text-[11px] text-gray-300 mt-1">Simulasi pembayaran korporasi. Tidak ada uang nyata yang diproses.</p></div>
+      <button onclick="closeCheckout()" class="w-9 h-9 grid place-items-center rounded-full bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div id="checkoutStepPay" class="p-5 grid grid-cols-1 md:grid-cols-[1fr_240px] gap-5 text-xs">
+      <div class="space-y-4">
+        <div>
+          <p class="font-bold text-sm text-navy-900 mb-2">Metode Pembayaran</p>
+          <div class="space-y-2">
+            <label class="flex items-center gap-3 border rounded-2xl p-3 cursor-pointer hover:border-gold-500"><input type="radio" name="payMethod" value="QRIS" checked class="accent-yellow-600"><span class="flex-1"><strong>QRIS</strong><span class="block text-gray-500">Semua e-wallet dan mobile banking</span></span><span class="font-bold text-green-700">Instan</span></label>
+            <label class="flex items-center gap-3 border rounded-2xl p-3 cursor-pointer hover:border-gold-500"><input type="radio" name="payMethod" value="Virtual Account Bank" class="accent-yellow-600"><span class="flex-1"><strong>Virtual Account Bank</strong><span class="block text-gray-500">BCA, BRI, BNI, Mandiri, dan bank lain</span></span></label>
+            <label class="flex items-center gap-3 border rounded-2xl p-3 cursor-pointer hover:border-gold-500"><input type="radio" name="payMethod" value="E-Wallet" class="accent-yellow-600"><span class="flex-1"><strong>E-Wallet</strong><span class="block text-gray-500">OVO, DANA, GoPay, dan ShopeePay</span></span></label>
+            <label class="flex items-center gap-3 border rounded-2xl p-3 cursor-pointer hover:border-gold-500"><input type="radio" name="payMethod" value="Kartu Debit atau Kredit" class="accent-yellow-600"><span class="flex-1"><strong>Kartu Debit atau Kredit</strong><span class="block text-gray-500">Visa, Mastercard, dan JCB</span></span></label>
+          </div>
+        </div>
+        <label class="block">Nama pada tagihan<input id="checkoutName" class="mt-1 w-full border rounded-xl p-3" placeholder="Nama lengkap"></label>
+        <label class="block">Email tagihan<input id="checkoutEmail" type="email" class="mt-1 w-full border rounded-xl p-3" placeholder="nama@email.com"></label>
+        <label class="flex items-start gap-2"><input id="checkoutAgree" type="checkbox" class="mt-0.5 accent-yellow-600"><span>Saya menyetujui harga, masa aktif, perpanjangan, dan ketentuan penghapusan Vault bila tidak diperpanjang.</span></label>
+      </div>
+      <aside class="bg-cream border border-gold-500/40 rounded-2xl p-4 h-fit space-y-3">
+        <p class="font-bold text-sm text-navy-900">Ringkasan Pesanan</p>
+        <div class="space-y-2"><div class="flex justify-between gap-3"><span id="checkoutItemName">Plus</span><strong id="checkoutItemPrice">Rp49.000</strong></div><div class="flex justify-between gap-3 text-gray-500"><span>Masa aktif</span><span id="checkoutPeriod">1 bulan</span></div><div class="flex justify-between gap-3 text-gray-500"><span>Biaya layanan</span><span>Rp0</span></div></div>
+        <div class="border-t pt-3 flex justify-between"><span>Total bayar</span><strong id="checkoutTotal" class="text-base text-navy-900">Rp49.000</strong></div>
+        <button id="checkoutPayBtn" onclick="submitCheckout()" class="w-full py-3 bg-gold-500 text-navy-900 rounded-xl font-bold">Buat Tagihan Pembayaran</button>
+        <p class="text-[10px] text-gray-500 flex gap-1"><i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i>Pembayaran simulasi. Jangan masukkan data kartu asli.</p>
+      </aside>
+    </div>
+    <div id="checkoutStepConfirm" class="hidden p-5 text-xs space-y-4">
+      <div class="text-center space-y-2"><span class="inline-grid w-14 h-14 rounded-full bg-amber-100 text-amber-700 place-items-center"><i data-lucide="clock-3" class="w-7 h-7"></i></span><h4 class="font-serif font-bold text-xl text-navy-900">Konfirmasi Pembayaran</h4><p class="text-gray-500">Selesaikan pembayaran simulasi, lalu tekan tombol konfirmasi di bawah.</p></div>
+      <div class="bg-cream border rounded-2xl p-4 grid grid-cols-2 gap-3">
+        <div><p class="text-gray-500">Nomor transaksi</p><p id="confirmTxId" class="font-bold mt-1"></p></div>
+        <div><p class="text-gray-500">Status</p><p class="font-bold text-amber-700 mt-1">Menunggu Konfirmasi</p></div>
+        <div><p class="text-gray-500">Paket</p><p id="confirmItem" class="font-bold mt-1"></p></div>
+        <div><p class="text-gray-500">Metode</p><p id="confirmMethod" class="font-bold mt-1"></p></div>
+        <div><p class="text-gray-500">Total</p><p id="confirmTotal" class="font-bold mt-1"></p></div>
+        <div><p class="text-gray-500">Batas pembayaran</p><p id="confirmDeadline" class="font-bold mt-1"></p></div>
+      </div>
+      <div id="confirmInstruction" class="border rounded-2xl p-4 text-gray-600"></div>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <button id="confirmPaidBtn" onclick="confirmCheckoutPayment()" class="flex-1 py-3 bg-navy-800 text-gold-500 rounded-xl font-bold">Saya Sudah Bayar, Konfirmasi</button>
+        <button onclick="cancelCheckout()" class="px-5 py-3 border rounded-xl font-bold">Batalkan Transaksi</button>
+      </div>
+    </div>
+    <div id="checkoutStepSuccess" class="hidden p-5 text-xs space-y-4">
+      <div class="text-center space-y-2"><span class="inline-grid w-14 h-14 rounded-full bg-green-100 text-green-700 place-items-center"><i data-lucide="badge-check" class="w-7 h-7"></i></span><h4 class="font-serif font-bold text-xl text-navy-900">Pembayaran Terkonfirmasi</h4><p id="successText" class="text-gray-500"></p></div>
+      <div class="bg-cream border rounded-2xl p-4 grid grid-cols-2 gap-3">
+        <div><p class="text-gray-500">Nomor transaksi</p><p id="successTxId" class="font-bold mt-1"></p></div>
+        <div><p class="text-gray-500">Status</p><p class="font-bold text-green-700 mt-1">Lunas</p></div>
+        <div><p class="text-gray-500">Paket aktif</p><p id="successItem" class="font-bold mt-1"></p></div>
+        <div><p class="text-gray-500">Total dibayar</p><p id="successTotal" class="font-bold mt-1"></p></div>
+      </div>
+      <button onclick="closeCheckout()" class="w-full py-3 bg-gold-500 text-navy-900 rounded-xl font-bold">Selesai dan Gunakan Paket</button>
     </div>
   </div>
 </div>
@@ -984,11 +1056,80 @@ function updateWasiatSlider(value){appState.wasiatPct=Math.max(0,Math.min(100,Nu
 function inventoryAssetTotal(){return appState.assets.reduce((sum,a)=>sum+(Number(a.value)||0),0)}
 function inventoryAutoAllowed(){return appState.inventoryPlan!=='starter'||inventoryAssetTotal()<50000000}
 function inventoryPlanLabel(){return appState.inventoryPlan==='plus'?'Plus Rp49.000/bln':appState.inventoryPlan==='pro'?'Pro mulai Rp149.000/bln':'Starter Gratis'}
+
+const checkoutCatalog={
+ plus:{name:'Plus, Inventaris Aset dan Data Ahli Waris',short:'Plus',price:49000,period:'1 bulan'},
+ pro:{name:'Pro, Inventaris Aset Kapasitas Besar',short:'Pro',price:149000,period:'1 bulan'},
+ vault:{name:'Vault Wasiat',short:'Vault Wasiat',price:50000,period:'2 bulan'}
+};
+let pendingCheckout=null;
+function openCheckout(plan){
+  const item=checkoutCatalog[plan];if(!item)return;
+  pendingCheckout={plan,...item,txId:'',method:'',status:'draft'};
+  $('checkoutTitle').textContent='Pembayaran '+item.short;
+  $('checkoutItemName').textContent=item.name;
+  $('checkoutItemPrice').textContent=money(item.price);
+  $('checkoutPeriod').textContent=item.period;
+  $('checkoutTotal').textContent=money(item.price);
+  $('checkoutName').value=appState.account?appState.account.name:'';
+  $('checkoutEmail').value=appState.account?appState.account.email:'';
+  $('checkoutAgree').checked=false;
+  $('checkoutStepPay').classList.remove('hidden');
+  $('checkoutStepConfirm').classList.add('hidden');
+  $('checkoutStepSuccess').classList.add('hidden');
+  $('checkoutPayBtn').disabled=false;$('checkoutPayBtn').textContent='Buat Tagihan Pembayaran';
+  closeModal('accountSettingsModal');openModal('checkoutModal');refreshIcons();
+}
+function closeCheckout(){closeModal('checkoutModal')}
+function submitCheckout(){
+  if(!pendingCheckout)return;
+  const name=$('checkoutName').value.trim(),email=$('checkoutEmail').value.trim();
+  if(!name)return showToast('Isi nama pada tagihan.','error');
+  if(!/^\S+@\S+\.\S+$/.test(email))return showToast('Isi email tagihan yang valid.','error');
+  if(!$('checkoutAgree').checked)return showToast('Setujui harga, masa aktif, dan ketentuan langganan terlebih dahulu.','error');
+  const method=document.querySelector('input[name="payMethod"]:checked').value;
+  pendingCheckout.method=method;pendingCheckout.customerName=name;pendingCheckout.email=email;
+  pendingCheckout.txId='LEGASI-'+Date.now().toString(36).toUpperCase()+'-'+Math.floor(1000+Math.random()*9000);
+  pendingCheckout.status='menunggu_konfirmasi';
+  $('checkoutPayBtn').disabled=true;$('checkoutPayBtn').textContent='Membuat tagihan...';
+  setTimeout(()=>{
+    $('checkoutStepPay').classList.add('hidden');$('checkoutStepConfirm').classList.remove('hidden');
+    $('confirmTxId').textContent=pendingCheckout.txId;
+    $('confirmItem').textContent=pendingCheckout.name;
+    $('confirmMethod').textContent=method;
+    $('confirmTotal').textContent=money(pendingCheckout.price);
+    const deadline=new Date(Date.now()+24*60*60*1000);
+    $('confirmDeadline').textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(deadline)+' WIB';
+    $('confirmInstruction').innerHTML=method==='QRIS'
+      ?'<strong>Instruksi QRIS simulasi:</strong> pindai kode QR pada aplikasi pembayaran, periksa nama merchant LEGASI dan total '+money(pendingCheckout.price)+', lalu konfirmasi di halaman ini.'
+      :method==='Virtual Account Bank'
+      ?'<strong>Nomor Virtual Account simulasi:</strong> 8808 '+pendingCheckout.txId.slice(-4)+' 2026. Transfer tepat '+money(pendingCheckout.price)+', lalu konfirmasi di halaman ini.'
+      :'<strong>Instruksi '+esc(method)+' simulasi:</strong> selesaikan pembayaran sebesar '+money(pendingCheckout.price)+' pada penyedia pilihan Anda, lalu konfirmasi di halaman ini.';
+    refreshIcons();
+  },700);
+}
+function confirmCheckoutPayment(){
+  if(!pendingCheckout||pendingCheckout.status!=='menunggu_konfirmasi')return;
+  const btn=$('confirmPaidBtn');btn.disabled=true;btn.textContent='Memverifikasi pembayaran...';
+  setTimeout(()=>{
+    pendingCheckout.status='lunas';
+    if(pendingCheckout.plan==='vault')activateVaultPlan(false);
+    else chooseInventoryPlan(pendingCheckout.plan);
+    $('checkoutStepConfirm').classList.add('hidden');$('checkoutStepSuccess').classList.remove('hidden');
+    $('successTxId').textContent=pendingCheckout.txId;
+    $('successItem').textContent=pendingCheckout.name;
+    $('successTotal').textContent=money(pendingCheckout.price);
+    $('successText').textContent='Paket '+pendingCheckout.short+' sudah aktif untuk masa '+pendingCheckout.period+'. Bukti pembayaran simulasi dikirim ke '+pendingCheckout.email+'.';
+    btn.disabled=false;btn.textContent='Saya Sudah Bayar, Konfirmasi';
+    refreshIcons();
+  },900);
+}
+function cancelCheckout(){pendingCheckout=null;closeCheckout();showToast('Transaksi pembayaran dibatalkan. Paket belum berubah.','success')}
 function chooseInventoryPlan(plan){
   appState.inventoryPlan=plan;appState.premiumDemo=plan!=='starter';
   if(plan!=='starter')appState.estateMode='auto';
   renderEstateMode();renderCalcTable();if($('accountBtn'))renderAccount();
-  showToast(plan==='starter'?'Paket Starter aktif. Gratis untuk inventaris aset kurang dari Rp50.000.000.':'Demo '+inventoryPlanLabel()+' aktif untuk tools inventaris aset. Belum ada pembayaran nyata.','success');
+  showToast(plan==='starter'?'Paket Starter aktif. Gratis untuk inventaris aset kurang dari Rp50.000.000.':'Paket '+inventoryPlanLabel()+' aktif untuk tools inventaris aset.','success');
 }
 function formatPlanDate(date){return date?new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(date):'Belum ada'}
 function renderVaultPlan(){
@@ -1002,7 +1143,7 @@ function activateVaultPlan(freeFacilitator){
   const expiry=new Date();expiry.setMonth(expiry.getMonth()+2);
   appState.vaultPlan={active:true,freeFacilitator:!!freeFacilitator,expiry};
   renderVaultPlan();if($('accountBtn'))renderAccount();
-  showToast(freeFacilitator?'Gratis 2 bulan pertama Vault aktif karena memakai jasa fasilitator atau penghubungan ke Notaris.':'Demo perpanjangan Vault Rp50.000 aktif selama 2 bulan. Belum ada pembayaran nyata.','success');
+  showToast(freeFacilitator?'Gratis 2 bulan pertama Vault aktif karena memakai jasa fasilitator atau penghubungan ke Notaris.':'Vault Wasiat aktif selama 2 bulan. Perpanjang sebelum jatuh tempo agar salinan tidak dihapus dari server.','success');
 }
 function renderEstateMode(){
   const manual=appState.estateMode==='manual';
