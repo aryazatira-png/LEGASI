@@ -21,7 +21,7 @@ Prototipe interaktif fasilitator penyelesaian waris untuk presentasi dan penguji
 5. Simulasi mediasi lokal dengan kamera dan mikrofon perangkat, catatan poin, serta unduhan draf kesepakatan PDF.
 6. Formulir permintaan konsultasi dan persetujuan kolektif yang tersimpan di sesi browser.
 7. Panduan tur, laporan data sesi PDF dan unduhan dokumen PDF bertemplate LEGASI, dan penghapusan data sesi.
-8. Dashboard Kasus dengan checklist dokumen otomatis, timeline aktivitas, pusat notifikasi sesi, simpan dan muat kasus lokal, serta ekspor dan impor JSON kasus.
+8. Panel kecil Persiapan Mediasi di dalam tools Mediasi, berisi ringkasan kelengkapan, checklist dokumen, notifikasi sesi, timeline aktivitas, serta simpan, muat, ekspor, dan impor kasus lokal sebagai pendukung mediasi, bukan tools tersendiri.
 9. Estimasi biaya penyelesaian yang dapat diubah, glosarium dan pertanyaan umum yang dapat dicari, serta roadmap pengembangan dan investor.
 10. Enam video edukasi terpisah di homepage dengan voice over narasi natural, tersimpan di folder videos repositori.
 11. Pusat Kebijakan bergaya korporat pada folder `kebijakan`, berisi Kebijakan Pengguna, Kebijakan Privasi, Syarat Layanan, Kebijakan Platform, Keamanan Data, Transparansi Kalkulator, serta Pengaduan dan Hak Data. Seluruhnya draf prototipe versi 0.1 dan belum berlaku untuk produksi.
