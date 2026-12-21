@@ -348,39 +348,12 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   <button onclick="openCheckout('plus')" class="px-3 py-2 bg-gold-500 text-navy-900 rounded-xl font-bold">Plus Rp49.000/bln</button>
   <button onclick="openCheckout('pro')" class="px-3 py-2 bg-navy-800 text-gold-500 rounded-xl font-bold">Pro mulai Rp149.000/bln</button>
 </div></div></div>
-      <div class="flex flex-wrap gap-2">
+      <div class="bg-cream border rounded-2xl p-3 space-y-2"><p class="text-[10px] font-extrabold tracking-wider text-navy-800">TOOLS REKAPITULASI</p><div class="flex flex-wrap gap-2">
         <button onclick="openAddAssetModal()" class="px-4 py-2 bg-navy-800 text-gold-500 font-bold rounded-xl text-xs">Tambah Aset</button>
         <button onclick="openAddHeirModal()" class="px-4 py-2 bg-gold-500 text-navy-900 font-bold rounded-xl text-xs">Tambah Ahli Waris</button>
         <button onclick="openUploadModal()" class="px-4 py-2 bg-white border font-bold rounded-xl text-xs">Lampirkan Berkas Susulan</button>
-      </div>
+      </div></div>
     </div>
-    <div class="bg-cream border border-gold-500/50 rounded-2xl p-5 space-y-4">
-  <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
-    <div>
-      <h4 class="font-serif font-bold text-lg text-navy-900">Peninjauan Inventaris Aset Setiap 2 Bulan</h4>
-      <p class="text-xs text-gray-600 mt-1">Starter gratis cukup mengonfirmasi tidak ada perubahan atau memperbarui nilai yang berubah. Plus dan Pro tetap berlangganan bulanan, dengan pengingat peninjauan data setiap 2 bulan.</p>
-    </div>
-    <span id="inventoryReviewBadge" class="text-[10px] bg-green-100 text-green-800 px-2.5 py-1 rounded font-bold w-fit">Data Mutakhir</span>
-  </div>
-  <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Terakhir ditinjau</p><p id="inventoryLastReview" class="font-bold text-sm mt-1"></p></div>
-    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Peninjauan berikutnya</p><p id="inventoryNextReview" class="font-bold text-sm mt-1"></p></div>
-    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Masa toleransi</p><p class="font-bold text-sm mt-1">30 hari sejak jatuh tempo</p></div>
-    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Status inventaris</p><p id="inventoryReviewStatus" class="font-bold text-sm mt-1"></p></div>
-  </div>
-  <div class="bg-white border rounded-xl p-3 text-xs space-y-1">
-    <p><strong>Pengingat:</strong> 14 hari sebelum jatuh tempo, pada hari jatuh tempo, lalu 7 dan 30 hari sesudahnya melalui email dan notifikasi akun.</p>
-    <p><strong>Setelah masa toleransi:</strong> inventaris ditangguhkan menjadi hanya-baca dan tidak masuk hitungan otomatis demi keamanan dan akurasi. Data tidak langsung dihapus.</p>
-    <p class="text-gray-500">Penghapusan permanen hanya setelah 12 bulan tidak aktif, pemberitahuan berulang, dan kesempatan mengunduh arsip PDF.</p>
-  </div>
-  <div class="flex flex-wrap gap-2">
-    <button onclick="confirmInventoryReview()" class="px-4 py-2.5 bg-navy-800 text-gold-500 rounded-xl text-xs font-bold">Tidak Ada Perubahan, Konfirmasi</button>
-    <button onclick="confirmInventoryReview(true)" class="px-4 py-2.5 bg-gold-500 text-navy-900 rounded-xl text-xs font-bold">Sudah Saya Perbarui</button>
-    <button onclick="exportSessionPdf()" class="px-4 py-2.5 bg-white border rounded-xl text-xs font-bold">Unduh Arsip Inventaris PDF</button>
-    <button onclick="simulateInventoryReview('grace')" class="px-4 py-2.5 bg-white border rounded-xl text-xs font-bold">Simulasikan Masa Toleransi</button>
-    <button onclick="simulateInventoryReview('suspended')" class="px-4 py-2.5 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-bold">Simulasikan Ditangguhkan</button>
-  </div>
-</div>
     <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-900"><strong>Batas bukti:</strong> nomor dokumen yang diketik dan berkas yang dipilih belum membuktikan keaslian atau kepemilikan. Pemeriksaan tetap perlu dilakukan pada dokumen asli dan instansi penerbit, misalnya BPN, Dukcapil, bank, atau pengadilan sesuai jenis dokumen.</div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="bg-navy-900 text-white p-4 rounded-xl"><span class="text-[10px] bg-gold-500 text-navy-900 px-2 py-0.5 rounded font-bold">Langkah 1</span><h4 class="font-serif font-bold mt-2">Harta Bawaan</h4><p class="text-xs text-gray-300">Masuk harta peninggalan setelah bukti sesi lengkap.</p><p id="step1Val" class="font-bold text-gold-500 mt-3"></p></div>
@@ -402,6 +375,29 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
       <div id="heirVerificationList" class="space-y-2.5"></div>
     </div>
   </div>
+    <div class="bg-cream border border-gold-500/50 rounded-2xl p-4 space-y-3">
+  <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+    <div>
+      <h4 class="font-serif font-bold text-lg text-navy-900">Peninjauan Inventaris Aset Setiap 2 Bulan</h4>
+      <p class="text-xs text-gray-600 mt-1">Konfirmasi tidak ada perubahan atau perbarui nilai yang berubah. Plus dan Pro tetap bulanan, peninjauan data setiap 2 bulan.</p>
+    </div>
+    <span id="inventoryReviewBadge" class="text-[10px] bg-green-100 text-green-800 px-2.5 py-1 rounded font-bold w-fit">Data Mutakhir</span>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Terakhir ditinjau</p><p id="inventoryLastReview" class="font-bold text-sm mt-1"></p></div>
+    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Peninjauan berikutnya</p><p id="inventoryNextReview" class="font-bold text-sm mt-1"></p></div>
+    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Masa toleransi</p><p class="font-bold text-sm mt-1">30 hari sejak jatuh tempo</p></div>
+    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Status inventaris</p><p id="inventoryReviewStatus" class="font-bold text-sm mt-1"></p></div>
+  </div>
+  <p class="text-[11px] text-gray-600">Pengingat 14 hari sebelum, pada hari jatuh tempo, lalu 7 dan 30 hari sesudahnya. Lewat toleransi 30 hari, inventaris hanya-baca dan tidak masuk hitungan otomatis. Penghapusan permanen hanya setelah 12 bulan tidak aktif, pemberitahuan berulang, dan kesempatan ekspor.</p>
+  <div class="flex flex-wrap gap-2">
+    <button onclick="confirmInventoryReview()" class="px-4 py-2.5 bg-navy-800 text-gold-500 rounded-xl text-xs font-bold">Tidak Ada Perubahan, Konfirmasi</button>
+    <button onclick="confirmInventoryReview(true)" class="px-4 py-2.5 bg-gold-500 text-navy-900 rounded-xl text-xs font-bold">Sudah Saya Perbarui</button>
+    <button onclick="exportSessionPdf()" class="px-4 py-2.5 bg-white border rounded-xl text-xs font-bold">Unduh Arsip Inventaris PDF</button>
+    <button onclick="simulateInventoryReview('grace')" class="px-4 py-2.5 bg-white border rounded-xl text-xs font-bold">Simulasikan Masa Toleransi</button>
+    <button onclick="simulateInventoryReview('suspended')" class="px-4 py-2.5 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-bold">Simulasikan Ditangguhkan</button>
+  </div>
+</div>
 </section>
 
 <section id="tab-vault" class="tab-content space-y-6">
@@ -783,6 +779,14 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   </form>
   <p class="px-3 pb-3 bg-white text-[10px] text-gray-500">Mini Lawyer memberi informasi hukum awal, bukan nasihat Advokat dan bukan penetapan ahli waris. Jangan kirim kata sandi, NIK lengkap, atau nomor dokumen asli.</p>
 </div></section>
+
+<div id="confirmDeleteModal" class="modal fixed inset-0 z-[90] bg-black/65 items-center justify-center p-4">
+  <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center space-y-4">
+    <span class="inline-grid w-14 h-14 rounded-full bg-red-100 text-red-700 place-items-center"><i data-lucide="trash-2" class="w-7 h-7"></i></span>
+    <div><h3 class="font-serif font-bold text-xl text-navy-900">Yakin akan dihapus?</h3><p id="confirmDeleteText" class="text-xs text-gray-600 mt-2"></p></div>
+    <div class="flex gap-2"><button onclick="closeModal('confirmDeleteModal')" class="flex-1 py-3 border rounded-xl font-bold text-xs">Batal</button><button id="confirmDeleteBtn" class="flex-1 py-3 bg-red-600 text-white rounded-xl font-bold text-xs">Ya, Hapus</button></div>
+  </div>
+</div>
 
 <div id="comparisonModal" class="modal fixed inset-0 z-[75] bg-black/65 items-center justify-center p-4">
   <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
@@ -2473,6 +2477,24 @@ function toggleChatbot(force){
     setTimeout(()=>$('chatbotInput').focus(),100);
   }
 }
+
+
+let pendingDeleteAction=null;
+function confirmDelete(label,action){
+  pendingDeleteAction=action;
+  $('confirmDeleteText').textContent=label+' akan dihapus. Tindakan ini tidak dapat dibatalkan pada sesi ini.';
+  openModal('confirmDeleteModal');refreshIcons();
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=$('confirmDeleteBtn');
+  if(btn)btn.addEventListener('click',()=>{closeModal('confirmDeleteModal');if(pendingDeleteAction)pendingDeleteAction();pendingDeleteAction=null});
+});
+const _removeSpouse=removeSpouse;removeSpouse=id=>confirmDelete('Data pasangan',()=>_removeSpouse(id));
+const _removeChild=removeChild;removeChild=id=>confirmDelete('Data anak atau ahli waris',()=>_removeChild(id));
+const _removeAsset=removeAsset;removeAsset=id=>confirmDelete('Data aset',()=>_removeAsset(id));
+const _removeVaultDoc=removeVaultDoc;removeVaultDoc=id=>confirmDelete('Arsip salinan wasiat',()=>_removeVaultDoc(id));
+const _deleteDemoAccount=deleteDemoAccount;deleteDemoAccount=()=>confirmDelete('Akun contoh',()=>_deleteDemoAccount());
+const _resetSessionData=resetSessionData;resetSessionData=()=>confirmDelete('Seluruh data sesi',()=>_resetSessionData());
 
 window.addEventListener('DOMContentLoaded',()=>{startHeroRotation();startAds();renderAccount();renderVaultPlan();renderInventoryReview();document.querySelectorAll('.money-input').forEach(input=>{formatMoneyInput(input);input.addEventListener('blur',()=>{input.value=formatMoneyValue(input.value)})});renderAll();switchTab('beranda');refreshIcons()});
 </script>
