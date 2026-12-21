@@ -741,6 +741,45 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   </div>
 </div>
 
+<button id="chatbotFab" onclick="toggleChatbot()" class="fixed right-4 bottom-24 xl:bottom-6 z-[70] bg-navy-900 text-gold-500 pl-3 pr-4 py-3 rounded-full shadow-2xl border border-gold-500/50 flex items-center gap-2 font-bold text-xs">
+  <span class="w-8 h-8 rounded-full bg-gold-500 text-navy-900 grid place-items-center"><i data-lucide="scale" class="w-5 h-5"></i></span>
+  <span>Tanya LEGASI</span>
+  <span id="chatbotDot" class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+</button>
+<section id="chatbotPanel" class="hidden fixed z-[75] right-3 left-3 bottom-40 xl:left-auto xl:right-5 xl:bottom-24 xl:w-[430px] bg-white rounded-3xl shadow-2xl border overflow-hidden">
+  <header class="bg-navy-900 text-white p-4 flex items-start justify-between gap-3">
+    <div class="flex gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-gold-500 text-navy-900 grid place-items-center shrink-0"><i data-lucide="scale" class="w-6 h-6"></i></span>
+      <div>
+        <h3 class="font-serif font-bold">Mini Lawyer LEGASI</h3>
+        <p id="chatbotMode" class="text-[11px] text-gray-300">Konsultasi awal berbasis dasar hukum</p>
+        <p id="chatbotContext" class="text-[10px] text-gold-500 mt-0.5"></p>
+      </div>
+    </div>
+    <div class="flex gap-1">
+      <button onclick="toggleChatbotSettings()" class="w-8 h-8 grid place-items-center rounded-full bg-white/10" aria-label="Pengaturan AI"><i data-lucide="settings" class="w-4 h-4"></i></button>
+      <button onclick="toggleChatbot(false)" class="w-8 h-8 grid place-items-center rounded-full bg-white/10" aria-label="Tutup chatbot"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </div>
+  </header>
+  <div id="chatbotSettings" class="hidden bg-cream border-b p-3 text-xs space-y-2">
+    <label class="block font-bold">Endpoint Cloudflare Workers AI
+      <input id="chatbotEndpoint" class="mt-1 w-full border rounded-xl p-2.5 bg-white font-normal" placeholder="https://legasi-ai.nama-anda.workers.dev/chat">
+    </label>
+    <div class="flex gap-2">
+      <button onclick="saveChatbotEndpoint()" class="px-3 py-2 bg-navy-800 text-gold-500 rounded-xl font-bold">Simpan Endpoint</button>
+      <button onclick="clearChatbotEndpoint()" class="px-3 py-2 bg-white border rounded-xl font-bold">Pakai Mesin Lokal</button>
+    </div>
+    <p class="text-gray-500">Hanya alamat Worker yang disimpan di browser. API token tetap berada di Cloudflare dan tidak pernah dimasukkan ke website.</p>
+  </div>
+  <div id="chatbotMessages" class="h-[46vh] xl:h-[430px] overflow-y-auto bg-[#f7f3e8] p-3 space-y-3 text-xs"></div>
+  <div id="chatbotSuggestions" class="px-3 py-2 bg-white border-t flex gap-2 overflow-x-auto"></div>
+  <form onsubmit="sendChatbotMessage(event)" class="p-3 bg-white border-t flex gap-2">
+    <input id="chatbotInput" class="flex-1 border rounded-2xl px-3 py-3 text-xs" placeholder="Ceritakan masalah waris Anda..." autocomplete="off">
+    <button class="px-4 bg-gold-500 text-navy-900 rounded-2xl font-bold text-xs flex items-center gap-1"><i data-lucide="send" class="w-4 h-4"></i>Kirim</button>
+  </form>
+  <p class="px-3 pb-3 bg-white text-[10px] text-gray-500">Mini Lawyer memberi informasi hukum awal, bukan nasihat Advokat dan bukan penetapan ahli waris. Jangan kirim kata sandi, NIK lengkap, atau nomor dokumen asli.</p>
+</section>
+
 <div id="comparisonModal" class="modal fixed inset-0 z-[75] bg-black/65 items-center justify-center p-4">
   <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between border-b pb-3"><h3 class="font-serif font-bold text-lg">Perbandingan Edukatif KHI dan BW</h3><button onclick="closeModal('comparisonModal')"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -903,7 +942,7 @@ function switchTab(tabId){
   document.querySelectorAll('.tab-content').forEach(el=>el.classList.toggle('active',el.id==='tab-'+tabId));
   document.querySelectorAll('.nav-btn').forEach(btn=>{const on=btn.dataset.tab===tabId;btn.classList.toggle('bg-navy-800',on);btn.classList.toggle('text-gold-500',on);btn.classList.toggle('border',on);btn.classList.toggle('border-gold-500/30',on)});
   document.querySelectorAll('.mobile-tab-btn').forEach(btn=>{const on=btn.dataset.tab===tabId;btn.classList.toggle('text-gold-500',on);btn.classList.toggle('font-bold',on);btn.classList.toggle('text-gray-300',!on)});
-  window.scrollTo({top:0,behavior:'smooth'});refreshIcons();
+  window.scrollTo({top:0,behavior:'smooth'});refreshIcons();if($('chatbotPanel')&&!$('chatbotPanel').classList.contains('hidden')){updateChatbotMode();renderChatbotSuggestions()}
 }
 $('pdpCheckbox').addEventListener('change',e=>{
   const btn=$('pdpBtn');btn.disabled=!e.target.checked;
@@ -2257,6 +2296,146 @@ function acceptAccountTransfer(){
   renderAccount();showToast('Akun berhasil dipindahkan kepada '+t.recipientName+'.','success');
 }
 function deleteDemoAccount(){appState.account=null;appState.premiumDemo=false;appState.inventoryPlan='starter';appState.vaultPlan={active:false,freeFacilitator:false,expiry:null};appState.estateMode='manual';closeModal('accountSettingsModal');renderAccount();renderAll();showToast('Akun contoh dihapus dari sesi browser ini.','success')}
+
+const chatbotIntents=[
+ {id:'complex',complex:true,words:['sengketa','bertengkar','tidak sepakat','dikuasai','digugat','pengadilan','pemalsuan','dipalsukan','ancaman','kekerasan','tidak mau membagi','menolak membagi','anak di bawah umur','tidak cakap hukum'],title:'Masalah kompleks',basis:'Pasal 183 KHI membuka perdamaian setelah ahli waris menyadari bagiannya. Kesepakatan perdamaian di luar pengadilan dapat diajukan untuk memperoleh Akta Perdamaian menurut Pasal 36 PERMA Nomor 1 Tahun 2016.',answer:'Masalah Anda sudah masuk kategori kompleks karena ada potensi sengketa, pihak rentan, atau dokumen yang diperselisihkan. Langkah aman: petakan ahli waris dan aset, simpan bukti, jangan menandatangani pembagian sebelum porsi dipahami, lalu minta fasilitasi mediator, Notaris, atau Advokat.',actions:[['Buka Mediasi dan Konsultasi','mediasi'],['Petakan Aset dan Ahli Waris','rekapitulasi']]},
+ {id:'calculator',words:['meninggal','pewaris','bagian waris','dapat berapa','porsi','faraid','khi','kuhperdata','bw','anak laki-laki','anak perempuan','istri dapat','suami dapat','hitung waris'],title:'Perhitungan bagian waris',basis:'KHI Pasal 176 mengatur bagian anak, Pasal 179 dan 180 mengatur duda dan janda, Pasal 177 dan 178 mengatur ayah dan ibu. KUHPerdata Pasal 852 mengatur anak mewaris sama besar dan Pasal 852a mengatur pasangan hidup terlama.',answer:'Saya arahkan ke Kalkulator Waris. Isi pasangan, anak, ayah dan ibu pewaris, lalu pisahkan harta bersama sebelum menghitung. Hasilnya simulasi awal, bukan penetapan ahli waris.',actions:[['Buka Kalkulator Waris','kalkulator'],['Lihat Rekap Aset','rekapitulasi']]},
+ {id:'inventory',words:['sertifikat','shm','hgb','hgu','rumah','tanah','deposito','bpkb','stnk','aset','harta bersama','harta bawaan','balik nama','akta menyusul','inventaris'],title:'Inventaris aset dan dokumen',basis:'Pasal 35 sampai 37 UU Perkawinan membedakan harta bersama dan harta bawaan. Pasal 96 ayat (1) KHI menyatakan separuh harta bersama menjadi hak pasangan yang hidup lebih lama bila terjadi cerai mati.',answer:'Mulai dari Rekapitulasi. Catat setiap aset, kategori harta bawaan atau bersama, cabang perkawinan, nilai, dan berkasnya. Berkas yang belum ada dapat dilampirkan menyusul.',actions:[['Buka Rekapitulasi Aset','rekapitulasi'],['Hitung Setelah Inventaris','kalkulator']]},
+ {id:'vault',words:['wasiat','akta wasiat','surat wasiat','simpan wasiat','notaris','wasiat wajibah','anak angkat','sepertiga'],title:'Wasiat dan Vault',basis:'Pasal 195 KHI membatasi wasiat paling banyak sepertiga harta warisan kecuali semua ahli waris menyetujui. Pasal 209 KHI mengatur wasiat wajibah anak angkat paling banyak sepertiga.',answer:'Vault menyimpan salinan atau ringkasan wasiat terenkripsi, bukan menggantikan minuta akta Notaris. Untuk akta wasiat yang kuat, gunakan jasa fasilitator atau Notaris, lalu simpan salinannya di Vault.',actions:[['Buka Vault Wasiat','vault'],['Lihat Mediasi dan Notaris','mediasi']]},
+ {id:'transfer',words:['pindah akun','pemindahan akun','pemilik meninggal','ahli waris masih kecil','wali','paman','bibi','anak-anak','tidak cakap'],title:'Pemindahan akun dan perwalian',basis:'Pemindahan akun LEGASI memerlukan verifikasi kematian pemilik, hubungan ahli waris, dan dokumen perwalian bila ahli waris masih anak-anak atau tidak cakap hukum. Pemberitahuan dikirim melalui email ahli waris atau wali.',answer:'Akun dapat dipindahkan kepada ahli waris. Bila ahli waris masih anak-anak atau tidak cakap hukum, penerima pengelolaannya adalah wali seperti paman, bibi, saudara, atau wali berdasarkan penetapan pengadilan.',actions:[['Buka Pemindahan Akun','account-transfer']]},
+ {id:'documents',words:['dokumen','berkas','syarat','akta kematian','kartu keluarga','akta nikah','akta lahir','surat keterangan ahli waris','checklist'],title:'Dokumen yang disiapkan',basis:'Dokumen dasar umumnya akta kematian, Kartu Keluarga, akta nikah, akta kelahiran anak, dokumen kepemilikan aset, dan Surat Keterangan Ahli Waris atau penetapan yang relevan.',answer:'Siapkan dokumen identitas keluarga, dokumen kematian, dan dokumen aset. Di LEGASI berkas dapat dilampirkan menyusul, tetapi status hitungan baru berubah setelah berkas dipilih.',actions:[['Lengkapi Rekap Dokumen','rekapitulasi'],['Buka Silsilah Keluarga','kalkulator']]},
+ {id:'pricing',words:['harga','biaya','starter','plus','pro','bayar','qris','virtual account','langganan','perpanjang','jatuh tempo'],title:'Langganan LEGASI',basis:'Starter gratis untuk inventaris aset kurang dari Rp50.000.000. Plus Rp49.000 per bulan, Pro mulai Rp149.000 per bulan khusus tools inventaris aset. Vault Wasiat Rp50.000 per 2 bulan.',answer:'Harga Starter, Plus, dan Pro hanya untuk tools inventaris aset. Vault mempunyai langganan terpisah dan wajib diperpanjang setiap 2 bulan.',actions:[['Lihat Langganan Akun','account-subscription'],['Buka Vault Wasiat','vault']]},
+ {id:'account',words:['login','daftar','lupa kata sandi','privasi','data saya','hapus akun','pengaturan akun','keamanan'],title:'Akun dan keamanan',basis:'UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi mengatur hak subjek data, keamanan, akses, koreksi, dan penghapusan data pribadi.',answer:'Pengaturan akun memuat profil, pengelolaan akun, langganan, keamanan, privasi, dan notifikasi. Jangan pernah mengirim kata sandi melalui chatbot.',actions:[['Buka Pengaturan Akun','account-settings']]},
+ {id:'education',words:['apa itu','bedanya','manfaat akta','hukum adat','pluralisme','belajar','video','edukasi'],title:'Edukasi waris',basis:'Indonesia mengenal pluralisme hukum waris, terutama KHI untuk Muslim, KUHPerdata untuk kelompok yang tunduk padanya, dan hukum adat menurut masyarakat hukum adat yang bersangkutan.',answer:'Mulai dari video edukasi di homepage untuk memahami manfaat akta wasiat, perbedaan KHI dan BW, harta bersama, dan dokumen yang perlu disiapkan.',actions:[['Tonton Video Edukasi','education'],['Coba Kalkulator','kalkulator']]}
+];
+let chatbotHistory=[];
+function chatbotDevice(){return window.innerWidth<768?'ponsel':window.innerWidth<1200?'tablet':'desktop'}
+function chatbotCurrentTab(){const el=document.querySelector('.tab-content.active');return el?el.id.replace('tab-',''):'beranda'}
+function chatbotContext(){
+  const a=appState.account;
+  return{
+    user:a?a.name:'Tamu',loggedIn:!!a,device:chatbotDevice(),tab:chatbotCurrentTab(),
+    inventoryPlan:inventoryPlanLabel(),vaultActive:appState.vaultPlan.active,
+    inventoryStatus:appState.inventoryReview.status,spouses:appState.spouses.length,
+    children:appState.children.length,assets:appState.assets.length,
+    assetTotal:inventoryAssetTotal()
+  };
+}
+function chatbotContextText(){
+  const c=chatbotContext();
+  return c.user+' | '+c.device+' | halaman '+c.tab+' | '+c.inventoryPlan;
+}
+function chatbotSuggestions(){
+  const c=chatbotContext();
+  if(c.tab==='vault')return['Manfaat akta wasiat apa?','Wasiat maksimal berapa?','Biaya Vault berapa?'];
+  if(c.tab==='kalkulator')return['Istri dapat berapa menurut KHI?','Bedanya KHI dan BW apa?','Harta bersama dihitung bagaimana?'];
+  if(c.tab==='rekapitulasi')return['Dokumen apa saja yang disiapkan?','Sertifikat masih nama ayah, bagaimana?','Inventaris harus diperbarui kapan?'];
+  if(c.tab==='mediasi')return['Keluarga saya bersengketa','Kapan perlu Advokat?','Kesepakatan perdamaian bagaimana?'];
+  return c.loggedIn?['Apa langkah berikutnya untuk akun saya?','Hitung bagian waris keluarga saya','Ahli waris masih anak-anak, bagaimana?']:['Ayah saya meninggal, mulai dari mana?','Bedanya waris KHI dan BW apa?','Manfaat akta wasiat apa?'];
+}
+function renderChatbotSuggestions(){
+  $('chatbotSuggestions').innerHTML=chatbotSuggestions().map(q=>'<button onclick="askChatbotSuggestion(this.textContent)" class="shrink-0 px-3 py-2 bg-cream border border-gold-500/40 rounded-full font-semibold">'+esc(q)+'</button>').join('');
+}
+function addChatbotMessage(role,text,actions=[],basis=''){
+  const wrap=document.createElement('div');
+  wrap.className=role==='user'?'flex justify-end':'flex justify-start';
+  const bubble=document.createElement('div');
+  bubble.className=role==='user'?'max-w-[88%] bg-navy-900 text-white rounded-2xl rounded-br-md p-3':'max-w-[92%] bg-white border rounded-2xl rounded-bl-md p-3 shadow-sm';
+  bubble.innerHTML='<p class="whitespace-pre-line leading-relaxed">'+esc(text)+'</p>'
+    +(basis?'<div class="mt-2 bg-cream border-l-4 border-gold-500 p-2"><p class="font-bold text-navy-900">Dasar hukum</p><p class="text-gray-600 mt-0.5">'+esc(basis)+'</p></div>':'')
+    +(actions.length?'<div class="flex flex-wrap gap-2 mt-3">'+actions.map(a=>'<button onclick="chatbotAction(\''+a[1]+'\')" class="px-3 py-2 bg-gold-500 text-navy-900 rounded-xl font-bold">'+esc(a[0])+'</button>').join('')+'</div>':'');
+  wrap.appendChild(bubble);$('chatbotMessages').appendChild(wrap);
+  $('chatbotMessages').scrollTop=$('chatbotMessages').scrollHeight;
+}
+function chatbotAction(action){
+  toggleChatbot(false);
+  if(action==='account-transfer')return openAccountSettings('pengelolaan');
+  if(action==='account-subscription')return openAccountSettings('langganan');
+  if(action==='account-settings')return openAccountSettings('profil');
+  if(action==='education'){switchTab('beranda');setTimeout(()=>{const el=$('videoEdukasi');if(el)el.scrollIntoView({behavior:'smooth'})},350);return}
+  switchTab(action);
+}
+function detectChatbotIntents(text){
+  const q=text.toLowerCase();
+  return chatbotIntents.map(intent=>({intent,score:intent.words.reduce((sum,w)=>sum+(q.includes(w)?1:0),0)}))
+    .filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.intent);
+}
+function localChatbotAnswer(text){
+  const intents=detectChatbotIntents(text);const c=chatbotContext();
+  if(!intents.length)return{
+    text:'Saya belum cukup yakin masalah utamanya. Ceritakan siapa yang meninggal, siapa ahli warisnya, aset apa yang dipersoalkan, dan apakah keluarga sudah sepakat. Saya akan memilah dasar hukum dan tools yang tepat.',
+    basis:'Konsultasi awal harus membedakan rezim KHI, KUHPerdata, dan hukum adat karena dasar pembagiannya berbeda.',
+    actions:[['Buka Kalkulator','kalkulator'],['Petakan Aset dan Ahli Waris','rekapitulasi'],['Konsultasi Fasilitator','mediasi']]
+  };
+  const main=intents[0];const others=intents.slice(1,3);
+  let prefix=c.loggedIn?'Baik, '+c.user.split(' ')[0]+'. ':'Baik. ';
+  if(c.device==='ponsel')prefix+='Saya ringkas langkahnya agar mudah diikuti dari ponsel. ';
+  let answer=prefix+main.answer;
+  if(others.length)answer+='\n\nMasalah terkait yang saya deteksi: '+others.map(i=>i.title).join(' dan ')+'. Selesaikan pemetaan data dulu sebelum mengambil keputusan pembagian.';
+  if(main.complex)answer+='\n\nKarena masalahnya kompleks, jangan hanya mengandalkan simulasi. Gunakan tombol konsultasi agar kasus ditangani fasilitator, mediator, Notaris, atau Advokat.';
+  const actions=[...main.actions];
+  others.forEach(i=>i.actions.forEach(a=>{if(!actions.some(x=>x[1]===a[1]))actions.push(a)}));
+  return{text:answer,basis:main.basis,actions:actions.slice(0,3),intents:intents.map(i=>i.id),complex:!!main.complex};
+}
+async function askChatbotAi(text,local){
+  const endpoint=localStorage.getItem('legasiAiEndpoint')||'';
+  if(!endpoint)return null;
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+    message:text,context:chatbotContext(),detectedIntents:local.intents||[],
+    legalBasis:local.basis,history:chatbotHistory.slice(-6)
+  })});
+  if(!response.ok)throw new Error('AI endpoint '+response.status);
+  const data=await response.json();
+  return data.answer||data.response||null;
+}
+async function processChatbotQuestion(text){
+  addChatbotMessage('user',text);chatbotHistory.push({role:'user',content:text});
+  const local=localChatbotAnswer(text);
+  addChatbotMessage('assistant','Mini Lawyer sedang memeriksa dasar hukum dan konteks akun Anda...');
+  const loading=$('chatbotMessages').lastElementChild;
+  try{
+    const ai=await askChatbotAi(text,local);
+    loading.remove();
+    const answer=ai||local.text;
+    addChatbotMessage('assistant',answer,local.actions,local.basis);
+    chatbotHistory.push({role:'assistant',content:answer});
+  }catch(error){
+    loading.remove();
+    addChatbotMessage('assistant',local.text+'\n\nKoneksi AI gratis sedang tidak tersedia, jadi jawaban ini memakai mesin hukum lokal LEGASI.',local.actions,local.basis);
+  }
+}
+function sendChatbotMessage(event){
+  event.preventDefault();const input=$('chatbotInput');const text=input.value.trim();if(!text)return;
+  input.value='';processChatbotQuestion(text);
+}
+function askChatbotSuggestion(text){processChatbotQuestion(text)}
+function toggleChatbotSettings(){$('chatbotSettings').classList.toggle('hidden');$('chatbotEndpoint').value=localStorage.getItem('legasiAiEndpoint')||''}
+function saveChatbotEndpoint(){
+  const value=$('chatbotEndpoint').value.trim();
+  if(value&&!/^https:\/\//.test(value))return showToast('Endpoint AI harus memakai HTTPS.','error');
+  if(value)localStorage.setItem('legasiAiEndpoint',value);else localStorage.removeItem('legasiAiEndpoint');
+  updateChatbotMode();showToast(value?'Endpoint Cloudflare Workers AI disimpan.':'Chatbot memakai mesin hukum lokal.','success');
+}
+function clearChatbotEndpoint(){localStorage.removeItem('legasiAiEndpoint');$('chatbotEndpoint').value='';updateChatbotMode()}
+function updateChatbotMode(){
+  const endpoint=localStorage.getItem('legasiAiEndpoint')||'';
+  $('chatbotMode').textContent=endpoint?'Cloudflare Workers AI aktif, mesin hukum lokal sebagai cadangan':'Mesin hukum lokal aktif, siap disambungkan ke Cloudflare Workers AI';
+  $('chatbotContext').textContent=chatbotContextText();
+}
+function toggleChatbot(force){
+  const panel=$('chatbotPanel');const show=typeof force==='boolean'?force:panel.classList.contains('hidden');
+  panel.classList.toggle('hidden',!show);
+  if(show){
+    updateChatbotMode();renderChatbotSuggestions();refreshIcons();
+    if(!$('chatbotMessages').children.length){
+      const c=chatbotContext();
+      addChatbotMessage('assistant','Halo'+(c.loggedIn?', '+c.user.split(' ')[0]:'')+'. Saya Mini Lawyer LEGASI, konsultasi pertama Anda.\n\nCeritakan masalah warisnya. Saya akan memberi dasar hukum awal, memilah masalah, lalu mengarahkan Anda ke tools atau konsultasi manusia bila kasusnya kompleks.',
+      [['Hitung Bagian Waris','kalkulator'],['Petakan Aset','rekapitulasi'],['Konsultasi Manusia','mediasi']],
+      'Jawaban dibatasi pada KHI, KUHPerdata, UU Perkawinan, UU PDP, dan ketentuan platform LEGASI.');
+    }
+    setTimeout(()=>$('chatbotInput').focus(),100);
+  }
+}
 
 window.addEventListener('DOMContentLoaded',()=>{startHeroRotation();startAds();renderAccount();renderVaultPlan();renderInventoryReview();document.querySelectorAll('.money-input').forEach(input=>{formatMoneyInput(input);input.addEventListener('blur',()=>{input.value=formatMoneyValue(input.value)})});renderAll();switchTab('beranda');refreshIcons()});
 </script>
