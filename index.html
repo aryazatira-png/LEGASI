@@ -923,26 +923,41 @@ function depositSpecimen(asset){
   );
 }
 function birthSpecimen(child){
-  const d=birthDetails[child.name]||{nik:'3171********0099',place:'Jakarta',date:'1 Januari 2000',time:'00.00 WIB',order:'-',hospital:'Rumah Sakit Contoh'};
+  const details={
+    'Budi Wijaya':{nik:'3171********0001',place:'JAKARTA',dayId:'DUA BELAS',dayEn:'THE TWELFTH OF',monthId:'MARET',monthEn:'MARCH',yearId:'SERIBU SEMBILAN RATUS SEMBILAN PULUH LIMA',yearEn:'NINETEEN NINETY FIVE',orderId:'SATU, LAKI-LAKI',orderEn:'FIRST SON',issuedId:'DUA PULUH MARET',issuedEn:'THE TWENTIETH OF MARCH'},
+    'Siti Rahma':{nik:'3171********0002',place:'JAKARTA',dayId:'EMPAT',dayEn:'THE FOURTH OF',monthId:'JULI',monthEn:'JULY',yearId:'SERIBU SEMBILAN RATUS SEMBILAN PULUH DELAPAN',yearEn:'NINETEEN NINETY EIGHT',orderId:'DUA, PEREMPUAN',orderEn:'SECOND DAUGHTER',issuedId:'SEMBILAN JULI',issuedEn:'THE NINTH OF JULY'},
+    'Kevin Wijaya':{nik:'3171********0003',place:'JAKARTA',dayId:'SEMBILAN BELAS',dayEn:'THE NINETEENTH OF',monthId:'JANUARI',monthEn:'JANUARY',yearId:'DUA RIBU TIGA',yearEn:'TWO THOUSAND AND THREE',orderId:'SATU, LAKI-LAKI',orderEn:'FIRST SON',issuedId:'DUA PULUH EMPAT JANUARI',issuedEn:'THE TWENTY FOURTH OF JANUARY'},
+    'Rina Wijaya':{nik:'3171********0004',place:'JAKARTA',dayId:'DUA PULUH TUJUH',dayEn:'THE TWENTY SEVENTH OF',monthId:'SEPTEMBER',monthEn:'SEPTEMBER',yearId:'DUA RIBU ENAM',yearEn:'TWO THOUSAND AND SIX',orderId:'DUA, PEREMPUAN',orderEn:'SECOND DAUGHTER',issuedId:'TIGA OKTOBER',issuedEn:'THE THIRD OF OCTOBER'}
+  };
+  const d=details[child.name]||{nik:'3171********0099',place:'JAKARTA',dayId:'SATU',dayEn:'THE FIRST OF',monthId:'JANUARI',monthEn:'JANUARY',yearId:'DUA RIBU',yearEn:'TWO THOUSAND',orderId:child.sex==='L'?'SATU, LAKI-LAKI':'SATU, PEREMPUAN',orderEn:child.sex==='L'?'FIRST SON':'FIRST DAUGHTER',issuedId:'TUJUH JANUARI',issuedEn:'THE SEVENTH OF JANUARY'};
+  const label=(id,en)=>'<span style="display:inline-block;vertical-align:top"><span style="text-decoration:underline">'+id+'</span><br><em>'+en+'</em></span>';
   return specimenShell(
-    '<div class="specimen-head"><div class="inst">Pemerintah Provinsi DKI Jakarta</div><div class="inst">Dinas Kependudukan dan Pencatatan Sipil</div><h4>AKTA KELAHIRAN</h4><div class="sub">Kutipan Akta Kelahiran</div></div>'+
-    '<div class="specimen-no">Nomor Akta: <strong class="mono">DUMMY-AL-'+esc(child.id)+'00'+esc(child.id)+'/2026</strong></div>'+
-    '<p>Berdasarkan register akta kelahiran contoh, diterangkan bahwa:</p>'+fieldRows([
-      ['Nama lengkap anak',child.name.toUpperCase()],
-      ['NIK anak',d.nik],
-      ['Jenis kelamin',child.sex==='L'?'Laki-laki':'Perempuan'],
-      ['Tempat dilahirkan',d.hospital],
-      ['Tempat kelahiran',d.place],
-      ['Hari dan tanggal lahir',d.date],
-      ['Waktu kelahiran',d.time],
-      ['Anak ke',d.order],
-      ['Nama ayah','Ahmad Wijaya'],
-      ['NIK ayah','3171********0099'],
-      ['Nama ibu',child.branch],
-      ['NIK ibu',child.branch==='Siti Aminah'?'3171********0011':'3171********0022'],
-      ['Status pada LEGASI',child.status],
-      ['Nomor dokumen sesi',child.cert]
-    ])+'<div style="display:flex;justify-content:space-between;align-items:end;gap:24px"><div class="specimen-qr"><span>QR DUMMY</span></div><div class="center">Jakarta, '+esc(d.date)+'<br>Kepala Dinas Contoh<br><div class="specimen-stamp" style="margin:16px 0">BUKAN STEMPEL RESMI</div><strong>(............................)</strong><br><span class="small">[tanpa tanda tangan]</span></div></div>'
+    '<div style="font-family:Arial,Helvetica,sans-serif;color:#111">'+
+    '<div style="font-size:14px;line-height:1.35;margin-bottom:28px"><strong style="text-decoration:underline">Nomor Induk Kependudukan</strong><br><em>Personnel Registration Number</em><span style="margin-left:54px">: <strong>'+esc(d.nik)+'</strong></span></div>'+
+    '<div class="center"><div style="width:86px;height:86px;margin:0 auto 12px;border:2px solid #334155;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;letter-spacing:.08em;color:#475569">LAMBANG<br>CONTOH</div>'+
+    '<div style="font-size:24px;font-weight:800;letter-spacing:.03em">REPUBLIK INDONESIA</div>'+
+    '<div style="margin-top:34px;font-size:20px;font-weight:800;text-decoration:underline">PENCATATAN SIPIL</div><div style="font-size:18px"><em>REGISTRY OFFICE</em></div>'+
+    '<div style="margin-top:42px;font-size:18px"><strong style="text-decoration:underline">WARGA NEGARA</strong> <strong>INDONESIA</strong><br><em>NATIONALITY INDONESIA</em></div>'+
+    '<div style="margin-top:42px;font-size:19px;font-weight:800;text-decoration:underline">KUTIPAN AKTA KELAHIRAN</div><div style="font-size:17px"><em>EXCERPT OF BIRTH CERTIFICATE</em></div></div>'+
+    '<div style="margin-top:52px;font-size:14.5px;line-height:1.55">'+
+      label('Berdasarkan Akta Kelahiran Nomor','By virtue of Birth Certificate Number')+'<span style="margin-left:70px"><strong>DUMMY-LT-'+esc(child.id)+'00'+esc(child.id)+'/2026</strong></span><br>'+
+      label('bahwa di','that in')+' <strong>'+esc(d.place)+'</strong><span style="margin-left:150px">'+label('pada tanggal','on date')+' <strong>'+esc(d.dayId)+'</strong><br><span style="margin-left:212px"><strong><em>'+esc(d.dayEn)+'</em></strong></span></span><br>'+
+      '<strong>'+esc(d.monthId)+'</strong><br><strong><em>'+esc(d.monthEn)+'</em></strong><span style="margin-left:42px">'+label('tahun','on year')+' <strong>'+esc(d.yearId)+'</strong><br><span style="margin-left:86px"><strong><em>'+esc(d.yearEn)+'</em></strong></span></span>'+
+      '<span style="float:right">'+label('telah lahir','was born')+'</span><div style="clear:both"></div>'+
+      '<div class="center" style="font-size:18px;font-weight:800;margin:28px 0 22px">'+esc(child.name.toUpperCase())+'</div>'+
+      label('anak ke','child no')+' <strong>'+esc(d.orderId)+' DARI AYAH AHMAD WIJAYA DAN IBU '+esc(child.branch.toUpperCase())+'</strong><br>'+
+      '<span style="margin-left:74px"><strong><em>'+esc(d.orderEn)+' FROM FATHER AHMAD WIJAYA AND MOTHER '+esc(child.branch.toUpperCase())+'</em></strong></span>'+
+    '</div>'+
+    '<div style="margin:64px 0 0 46%;font-size:14px;line-height:1.55">'+
+      'Kutipan ini dikeluarkan Di&nbsp;&nbsp;<strong>JAKARTA</strong><br><em>The excerpt is issued</em><br>'+
+      label('pada tanggal','on date')+'&nbsp;&nbsp;<strong>'+esc(d.issuedId)+'</strong><br><span style="margin-left:104px"><strong><em>'+esc(d.issuedEn)+'</em></strong></span><br>'+
+      label('Tahun','on year')+'&nbsp;&nbsp;<strong>'+esc(d.yearId)+'</strong><br><span style="margin-left:66px"><strong><em>'+esc(d.yearEn)+'</em></strong></span><br>'+
+      label('Pejabat Pencatatan Sipil','Officer of Civil Registration')+'&nbsp;&nbsp;<strong>KOTA JAKARTA SELATAN</strong>'+
+      '<div class="specimen-qr" style="margin:18px 0 14px 74px"><span>QR DUMMY</span></div>'+
+      '<div class="center" style="margin-left:20px"><strong style="text-decoration:underline">PEJABAT CONTOH, S.H.</strong><br><strong>NIP. DUMMY-0000000000</strong><br><span class="small">[tanpa tanda tangan elektronik]</span></div>'+
+    '</div>'+
+    '<p class="center" style="margin-top:64px;font-size:12.5px">Spesimen dummy untuk prototipe LEGASI. Dokumen ini tidak ditandatangani secara elektronik dan bukan kutipan akta kelahiran resmi.</p>'+
+    '</div>'
   );
 }
 function marriageSpecimen(spouse){
