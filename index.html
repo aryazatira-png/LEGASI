@@ -54,6 +54,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
 .ad-dot{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.35)}
 .ad-dot.active{background:#d4af37;width:18px}
 #adBanner.hidden{display:none!important}
+#chatbotFab.hidden{display:none!important}#tab-chatbot.active{display:block}
 </style>
 </head>
 <body class="h-full flex flex-col overflow-x-hidden">
@@ -773,12 +774,10 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   </div>
 </div>
 
-<button id="chatbotFab" onclick="toggleChatbot()" class="fixed right-4 bottom-24 xl:bottom-6 z-[70] bg-navy-900 text-gold-500 pl-3 pr-4 py-3 rounded-full shadow-2xl border border-gold-500/50 flex items-center gap-2 font-bold text-xs">
-  <span class="w-8 h-8 rounded-full bg-gold-500 text-navy-900 grid place-items-center"><i data-lucide="scale" class="w-5 h-5"></i></span>
-  <span>Tanya LEGASI</span>
-  <span id="chatbotDot" class="w-2.5 h-2.5 rounded-full bg-green-400"></span>
+<button id="chatbotFab" onclick="toggleChatbot(true)" class="hidden fixed right-4 bottom-24 xl:bottom-6 z-[70] w-14 h-14 bg-navy-900 text-gold-500 rounded-full shadow-2xl border border-gold-500/50 grid place-items-center" aria-label="Buka Mini Lawyer LEGASI">
+  <span class="relative grid place-items-center"><i data-lucide="scale" class="w-7 h-7"></i><span id="chatbotDot" class="absolute -right-2 -top-2 w-2.5 h-2.5 rounded-full bg-green-400 border border-navy-900"></span></span>
 </button>
-<section id="chatbotPanel" class="hidden fixed z-[75] right-3 left-3 bottom-40 xl:left-auto xl:right-5 xl:bottom-24 xl:w-[430px] bg-white rounded-3xl shadow-2xl border overflow-hidden">
+<section id="tab-chatbot" class="tab-content space-y-6"><div id="chatbotPanel" class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border overflow-hidden">
   <header class="bg-navy-900 text-white p-4 flex items-start justify-between gap-3">
     <div class="flex gap-3">
       <span class="w-11 h-11 rounded-2xl bg-gold-500 text-navy-900 grid place-items-center shrink-0"><i data-lucide="scale" class="w-6 h-6"></i></span>
@@ -790,7 +789,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
     </div>
     <div class="flex gap-1">
       <button onclick="toggleChatbotSettings()" class="w-8 h-8 grid place-items-center rounded-full bg-white/10" aria-label="Pengaturan AI"><i data-lucide="settings" class="w-4 h-4"></i></button>
-      <button onclick="toggleChatbot(false)" class="w-8 h-8 grid place-items-center rounded-full bg-white/10" aria-label="Tutup chatbot"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button onclick="switchTab('beranda')" class="w-8 h-8 grid place-items-center rounded-full bg-white/10" aria-label="Kembali ke Beranda"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
   </header>
   <div id="chatbotSettings" class="hidden bg-cream border-b p-3 text-xs space-y-2">
@@ -801,16 +800,17 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
       <button onclick="saveChatbotEndpoint()" class="px-3 py-2 bg-navy-800 text-gold-500 rounded-xl font-bold">Simpan Endpoint</button>
       <button onclick="clearChatbotEndpoint()" class="px-3 py-2 bg-white border rounded-xl font-bold">Pakai Mesin Lokal</button>
     </div>
-    <p class="text-gray-500">Hanya alamat Worker yang disimpan di browser. API token tetap berada di Cloudflare dan tidak pernah dimasukkan ke website.</p>
+    <p class="text-gray-500">Hanya alamat Worker yang disimpan di browser. API token tetap berada di Cloudflare dan tidak pernah dimasukkan ke website. Kuota AI adalah kuota bersama platform, bukan token pribadi setiap pengguna. Bila kuota habis, chatbot memberi tahu pengguna dan memakai mesin hukum lokal.</p>
   </div>
-  <div id="chatbotMessages" class="h-[46vh] xl:h-[430px] overflow-y-auto bg-[#f7f3e8] p-3 space-y-3 text-xs"></div>
+  <div id="chatbotQuotaNotice" class="hidden bg-red-50 border-b border-red-200 text-red-800 px-4 py-3 text-xs"></div>
+  <div id="chatbotMessages" class="h-[52vh] min-h-[380px] overflow-y-auto bg-[#f7f3e8] p-3 space-y-3 text-xs"></div>
   <div id="chatbotSuggestions" class="px-3 py-2 bg-white border-t flex gap-2 overflow-x-auto"></div>
   <form onsubmit="sendChatbotMessage(event)" class="p-3 bg-white border-t flex gap-2">
     <input id="chatbotInput" class="flex-1 border rounded-2xl px-3 py-3 text-xs" placeholder="Ceritakan masalah waris Anda..." autocomplete="off">
     <button class="px-4 bg-gold-500 text-navy-900 rounded-2xl font-bold text-xs flex items-center gap-1"><i data-lucide="send" class="w-4 h-4"></i>Kirim</button>
   </form>
   <p class="px-3 pb-3 bg-white text-[10px] text-gray-500">Mini Lawyer memberi informasi hukum awal, bukan nasihat Advokat dan bukan penetapan ahli waris. Jangan kirim kata sandi, NIK lengkap, atau nomor dokumen asli.</p>
-</section>
+</div></section>
 
 <div id="comparisonModal" class="modal fixed inset-0 z-[75] bg-black/65 items-center justify-center p-4">
   <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
@@ -974,13 +974,13 @@ function switchTab(tabId){
   document.querySelectorAll('.tab-content').forEach(el=>el.classList.toggle('active',el.id==='tab-'+tabId));
   document.querySelectorAll('.nav-btn').forEach(btn=>{const on=btn.dataset.tab===tabId;btn.classList.toggle('bg-navy-800',on);btn.classList.toggle('text-gold-500',on);btn.classList.toggle('border',on);btn.classList.toggle('border-gold-500/30',on)});
   document.querySelectorAll('.mobile-tab-btn').forEach(btn=>{const on=btn.dataset.tab===tabId;btn.classList.toggle('text-gold-500',on);btn.classList.toggle('font-bold',on);btn.classList.toggle('text-gray-300',!on)});
-  window.scrollTo({top:0,behavior:'smooth'});refreshIcons();if($('chatbotPanel')&&!$('chatbotPanel').classList.contains('hidden')){updateChatbotMode();renderChatbotSuggestions()}
+  window.scrollTo({top:0,behavior:'smooth'});refreshIcons();if(tabId==='chatbot'){updateChatbotMode();renderChatbotSuggestions()}
 }
 $('pdpCheckbox').addEventListener('change',e=>{
   const btn=$('pdpBtn');btn.disabled=!e.target.checked;
   btn.className=e.target.checked?'px-5 py-2.5 bg-gold-500 text-navy-900 font-bold rounded-xl cursor-pointer':'px-5 py-2.5 bg-gray-300 text-gray-500 font-bold rounded-xl cursor-not-allowed';
 });
-function acceptPDP(){appState.pdpAccepted=true;$('pdpModal').classList.add('hidden');showToast('Persetujuan penggunaan dicatat pada sesi ini.','success')}
+function acceptPDP(){appState.pdpAccepted=true;$('pdpModal').classList.add('hidden');$('chatbotFab').classList.remove('hidden');showToast('Persetujuan penggunaan dicatat pada sesi ini.','success')}
 function fileData(input){
   const file=input.files&&input.files[0];
   if(!file)return{evidence:'declared',fileName:'',fileUrl:'',fileType:''};
@@ -2157,7 +2157,7 @@ function resetSessionData(){
   $('mediationChat').innerHTML='<p class="text-gray-400">Belum ada catatan.</p>';
   document.querySelectorAll('input[type="file"]').forEach(i=>i.value='');
   $('pdpCheckbox').checked=false;$('pdpCheckbox').dispatchEvent(new Event('change'));
-  $('pdpModal').classList.remove('hidden');
+  $('pdpModal').classList.remove('hidden');if($('chatbotFab'))$('chatbotFab').classList.add('hidden');
   renderAll();switchTab('beranda');
   showToast('Data sesi dihapus dan tampilan kembali ke data contoh awal.','success');
 }
@@ -2380,7 +2380,6 @@ function addChatbotMessage(role,text,actions=[],basis=''){
   $('chatbotMessages').scrollTop=$('chatbotMessages').scrollHeight;
 }
 function chatbotAction(action){
-  toggleChatbot(false);
   if(action==='account-transfer')return openAccountSettings('pengelolaan');
   if(action==='account-subscription')return openAccountSettings('langganan');
   if(action==='account-settings')return openAccountSettings('profil');
@@ -2392,7 +2391,38 @@ function detectChatbotIntents(text){
   return chatbotIntents.map(intent=>({intent,score:intent.words.reduce((sum,w)=>sum+(q.includes(w)?1:0),0)}))
     .filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.intent);
 }
+
+function parseChatbotMoney(text){
+  const q=text.toLowerCase().replace(/\./g,'');
+  const match=q.match(/(\d+(?:,\d+)?)\s*(miliar|juta|ribu)?/g);
+  if(!match)return 0;
+  let best=0;
+  match.forEach(part=>{
+    const m=part.match(/(\d+(?:,\d+)?)\s*(miliar|juta|ribu)?/);if(!m)return;
+    let value=Number(m[1].replace(',','.'));
+    if(m[2]==='miliar')value*=1000000000;else if(m[2]==='juta')value*=1000000;else if(m[2]==='ribu')value*=1000;
+    if(value>best)best=value;
+  });
+  return best;
+}
+function answerInheritanceNumbers(text){
+  const q=text.toLowerCase();
+  const childMatch=q.match(/anak\s*(?:ada\s*)?(\d+)|(\d+)\s*anak/);
+  const children=childMatch?Number(childMatch[1]||childMatch[2]):0;
+  const amount=parseChatbotMoney(q);
+  if(!children||!amount||!(q.includes('waris')||q.includes('kebagian')||q.includes('per orang')))return null;
+  const equal=amount/children;
+  return{
+    text:'Dari data yang Anda sebutkan, ada '+children+' anak dan harta warisan '+money(amount)+'. Urutan Anda sebagai anak ke berapa tidak mengubah besar bagian.\n\n'
+      +'Bila memakai KUHPerdata dan ahli warisnya hanya '+children+' anak, masing-masing memperoleh bagian sama besar: '+money(amount)+' dibagi '+children+' = sekitar '+money(equal)+' per anak.\n\n'
+      +'Bila memakai Hukum Islam KHI, hasilnya belum bisa ditentukan hanya dari jumlah anak. Saya masih perlu tahu berapa anak laki-laki, berapa anak perempuan, apakah pasangan pewaris masih hidup, dan apakah ayah atau ibu pewaris masih hidup. Dalam KHI anak laki-laki dan perempuan yang mewaris bersama memakai perbandingan 2 berbanding 1, sedangkan pasangan mempunyai bagian tersendiri.\n\n'
+      +'Angka '+money(amount)+' juga harus merupakan harta bersih setelah separuh harta bersama pasangan dipisahkan, biaya jenazah, utang, dan wasiat diselesaikan. Sebutkan komposisi anak dan pasangan yang masih hidup, nanti saya hitungkan skenario KHI-nya di sini terlebih dahulu.',
+    basis:'KUHPerdata Pasal 852: anak mewaris sama besar kepala demi kepala. KHI Pasal 176: anak laki-laki dan perempuan yang mewaris bersama memakai perbandingan 2 berbanding 1. KHI Pasal 171 dan 175: harta waris dihitung setelah biaya jenazah, utang, dan wasiat.',
+    actions:[],intents:['calculator'],complex:false
+  };
+}
 function localChatbotAnswer(text){
+  const numeric=answerInheritanceNumbers(text);if(numeric)return numeric;
   const intents=detectChatbotIntents(text);const c=chatbotContext();
   if(!intents.length)return{
     text:'Saya belum cukup yakin masalah utamanya. Ceritakan siapa yang meninggal, siapa ahli warisnya, aset apa yang dipersoalkan, dan apakah keluarga sudah sepakat. Saya akan memilah dasar hukum dan tools yang tepat.',
@@ -2407,7 +2437,7 @@ function localChatbotAnswer(text){
   if(main.complex)answer+='\n\nKarena masalahnya kompleks, jangan hanya mengandalkan simulasi. Gunakan tombol konsultasi agar kasus ditangani fasilitator, mediator, Notaris, atau Advokat.';
   const actions=[...main.actions];
   others.forEach(i=>i.actions.forEach(a=>{if(!actions.some(x=>x[1]===a[1]))actions.push(a)}));
-  return{text:answer,basis:main.basis,actions:actions.slice(0,3),intents:intents.map(i=>i.id),complex:!!main.complex};
+  return{text:answer,basis:main.basis,actions:main.complex?actions.slice(0,3):[],intents:intents.map(i=>i.id),complex:!!main.complex};
 }
 async function askChatbotAi(text,local){
   const endpoint=localStorage.getItem('legasiAiEndpoint')||'';
@@ -2433,7 +2463,9 @@ async function processChatbotQuestion(text){
     chatbotHistory.push({role:'assistant',content:answer});
   }catch(error){
     loading.remove();
-    addChatbotMessage('assistant',local.text+'\n\nKoneksi AI gratis sedang tidak tersedia, jadi jawaban ini memakai mesin hukum lokal LEGASI.',local.actions,local.basis);
+    const quotaText='Kuota AI gratis platform sedang habis atau endpoint AI tidak tersedia. Anda tetap dilayani mesin hukum lokal LEGASI. Kuota ini dipakai bersama oleh pengguna platform, bukan token pribadi Anda.';
+    $('chatbotQuotaNotice').textContent=quotaText;$('chatbotQuotaNotice').classList.remove('hidden');
+    addChatbotMessage('assistant',local.text+'\n\n'+quotaText,local.actions,local.basis);
   }
 }
 function sendChatbotMessage(event){
