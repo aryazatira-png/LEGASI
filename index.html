@@ -49,6 +49,10 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
 .hero-dot{width:28px;height:4px;border-radius:999px;background:rgba(255,255,255,.28);transition:all .4s ease}
 .hero-dot.active{background:#d4af37;width:44px}
 @media(min-width:640px){#heroHeadline{min-height:2.5em}}
+#adBanner .ad-fade{opacity:0;transform:translateY(6px)}
+#adTitle,#adText,#adBrand,#adCta{transition:opacity .45s ease,transform .45s ease}
+.ad-dot{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.35)}
+.ad-dot.active{background:#d4af37;width:18px}
 </style>
 </head>
 <body class="h-full flex flex-col overflow-x-hidden">
@@ -98,10 +102,55 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
     <div class="flex items-center gap-2 shrink-0">
       <button onclick="openRequestsModal()" class="hidden md:flex items-center gap-1.5 text-xs bg-white/10 border border-white/20 px-3 py-2 rounded-lg hover:bg-white/20"><i data-lucide="inbox" class="w-3.5 h-3.5"></i><span>Permintaan <span id="requestCount" class="font-bold text-gold-500">0</span></span></button>
       <a href="kebijakan/" target="_blank" rel="noopener" class="hidden sm:flex items-center gap-1.5 text-xs bg-navy-800 text-gold-500 border border-gold-500/30 px-3 py-2 rounded-lg hover:bg-navy-700"><i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Kepatuhan</span></a>
+      <div class="relative">
+        <button id="accountBtn" onclick="toggleAccountMenu(event)" class="flex items-center gap-2 bg-white text-navy-900 px-3 py-2 rounded-lg text-xs font-bold hover:bg-cream" aria-haspopup="menu" aria-expanded="false">
+          <span id="accountAvatar" class="w-6 h-6 rounded-full bg-navy-800 text-gold-500 grid place-items-center text-[10px] font-extrabold">?</span>
+          <span id="accountBtnLabel" class="hidden sm:inline">Masuk</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+        </button>
+        <div id="accountMenu" class="hidden absolute right-0 top-[calc(100%+10px)] w-72 bg-white text-navy-900 rounded-2xl shadow-2xl border overflow-hidden z-50" role="menu">
+          <div class="bg-cream px-4 py-3 border-b">
+            <p id="accountMenuName" class="font-bold text-sm">Tamu</p>
+            <p id="accountMenuMeta" class="text-[11px] text-gray-500 mt-0.5">Belum masuk. Kalkulator manual tetap gratis.</p>
+            <span id="accountPlanBadge" class="inline-block mt-2 text-[10px] bg-green-100 text-green-800 px-2 py-0.5 rounded font-bold">Paket Gratis</span>
+          </div>
+          <div class="py-2 text-sm">
+            <button id="accountLoginItem" onclick="openAuthModal('login')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="log-in" class="w-4 h-4 text-gold-600"></i>Masuk</button>
+            <button id="accountRegisterItem" onclick="openAuthModal('register')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="user-plus" class="w-4 h-4 text-gold-600"></i>Daftar Akun</button>
+            <button onclick="openAccountSettings('profil')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="circle-user-round" class="w-4 h-4 text-gold-600"></i>Profil Saya</button>
+            <button onclick="openAccountSettings('pengelolaan')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="settings-2" class="w-4 h-4 text-gold-600"></i>Pengelolaan Akun</button>
+            <button onclick="openAccountSettings('langganan')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="crown" class="w-4 h-4 text-gold-600"></i>Langganan dan Pembayaran</button>
+            <button onclick="openAccountSettings('keamanan')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="shield-check" class="w-4 h-4 text-gold-600"></i>Keamanan dan Privasi</button>
+            <button onclick="openAccountSettings('notifikasi')" class="w-full text-left px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="bell" class="w-4 h-4 text-gold-600"></i>Pengaturan Notifikasi</button>
+            <a href="kebijakan/pengaduan.html" target="_blank" rel="noopener" class="px-4 py-2.5 hover:bg-cream flex items-center gap-3"><i data-lucide="life-buoy" class="w-4 h-4 text-gold-600"></i>Bantuan dan Pengaduan</a>
+            <button id="accountLogoutItem" onclick="logoutAccount()" class="hidden w-full text-left px-4 py-2.5 hover:bg-red-50 text-red-600 flex items-center gap-3 border-t mt-1"><i data-lucide="log-out" class="w-4 h-4"></i>Keluar</button>
+          </div>
+        </div>
+      </div>
       <button onclick="startTour()" class="flex items-center gap-1 bg-gold-500 text-navy-900 px-3 py-2 rounded-lg text-xs font-bold hover:bg-gold-600"><i data-lucide="route" class="w-3.5 h-3.5"></i><span>Panduan Tur</span></button>
     </div>
   </div>
 </header>
+
+<section id="adBanner" class="bg-white border-b border-gold-500/30" aria-label="Iklan">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5">
+    <div class="relative overflow-hidden rounded-2xl border border-gold-500/40 bg-gradient-to-r from-navy-900 via-navy-800 to-[#14532d] text-white min-h-[92px]">
+      <span class="absolute top-2 left-3 text-[9px] tracking-[0.18em] uppercase bg-white/15 border border-white/25 px-2 py-0.5 rounded font-bold">Iklan</span>
+      <button onclick="closeAdBanner()" class="absolute top-2 right-2 w-7 h-7 grid place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label="Tutup iklan"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <button onclick="clickAd()" class="w-full text-left px-4 sm:px-6 pt-8 pb-4 flex items-center gap-4">
+        <span id="adIcon" class="hidden sm:grid w-14 h-14 shrink-0 rounded-2xl bg-gold-500 text-navy-900 place-items-center"><i data-lucide="shield-plus" class="w-7 h-7"></i></span>
+        <span class="min-w-0 flex-1">
+          <span id="adBrand" class="block text-[11px] font-bold tracking-[0.14em] uppercase text-gold-500">Asuransi Keluarga Nusantara</span>
+          <span id="adTitle" class="block font-serif font-bold text-lg sm:text-2xl leading-tight mt-0.5">Lindungi keluarga hari ini, tenangkan warisan esok hari</span>
+          <span id="adText" class="block text-xs sm:text-sm text-gray-200 mt-1">Perlindungan jiwa dan dana pendidikan untuk masa depan keluarga Indonesia.</span>
+        </span>
+        <span id="adCta" class="hidden md:inline-flex shrink-0 bg-gold-500 text-navy-900 font-bold text-xs px-4 py-2.5 rounded-xl">Pelajari</span>
+      </button>
+      <div id="adDots" class="absolute bottom-2 right-12 flex gap-1.5"></div>
+    </div>
+    <p class="text-[10px] text-gray-500 mt-1 text-right">Ruang iklan mitra. LEGASI dapat memperoleh pendapatan dari penempatan iklan.</p>
+  </div>
+</section>
 
 <div class="xl:hidden fixed bottom-0 left-0 right-0 bg-navy-900 text-white z-40 border-t border-gold-500/20 px-1 py-2 grid grid-cols-5 shadow-lg">
   <button onclick="switchTab('beranda')" class="mobile-tab-btn flex flex-col items-center py-1 text-[10px]" data-tab="beranda"><i data-lucide="home" class="w-5 h-5 mb-0.5"></i>Beranda</button>
@@ -419,6 +468,83 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   </div>
 </div>
 
+<div id="authModal" class="modal fixed inset-0 z-[75] bg-black/65 items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+    <div class="flex justify-between border-b pb-3"><div><h3 id="authTitle" class="font-serif font-bold text-xl text-navy-800">Masuk ke LEGASI</h3><p class="text-[11px] text-gray-500 mt-1">Akun sesi untuk presentasi. Kata sandi tidak disimpan dan tidak dikirim.</p></div><button onclick="closeModal('authModal')"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+    <div class="grid grid-cols-2 bg-gray-100 p-1 rounded-xl text-xs font-bold">
+      <button id="authLoginTab" onclick="setAuthMode('login')" class="py-2 rounded-lg">Masuk</button>
+      <button id="authRegisterTab" onclick="setAuthMode('register')" class="py-2 rounded-lg">Daftar</button>
+    </div>
+    <div class="space-y-3 text-xs">
+      <label id="authNameWrap" class="hidden block">Nama lengkap<input id="authName" class="mt-1 w-full border rounded-xl p-3" placeholder="Nama Anda" autocomplete="name"></label>
+      <label class="block">Email<input id="authEmail" type="email" class="mt-1 w-full border rounded-xl p-3" placeholder="nama@email.com" autocomplete="email"></label>
+      <label class="block">Kata sandi<input id="authPassword" type="password" class="mt-1 w-full border rounded-xl p-3" placeholder="Minimal 8 karakter" autocomplete="current-password"></label>
+      <div class="flex items-center justify-between">
+        <label class="flex items-center gap-2"><input id="authRemember" type="checkbox" class="accent-yellow-600">Ingat saya di perangkat ini</label>
+        <button onclick="showToast('Tautan pemulihan akan dikirim melalui email pada layanan produksi.','success')" class="font-bold text-gold-600">Lupa kata sandi?</button>
+      </div>
+    </div>
+    <button id="authSubmitBtn" onclick="submitAuth()" class="w-full py-3 bg-navy-800 text-gold-500 rounded-xl text-sm font-bold">Masuk</button>
+    <button onclick="loginDemoAccount()" class="w-full py-3 bg-cream border border-gold-500/40 text-navy-900 rounded-xl text-xs font-bold">Masuk sebagai Akun Contoh Presentasi</button>
+    <p class="text-[11px] text-gray-500 text-center">Dengan melanjutkan, Anda menyetujui <a class="underline font-bold" href="kebijakan/syarat-layanan.html" target="_blank" rel="noopener">Syarat Layanan</a> dan <a class="underline font-bold" href="kebijakan/kebijakan-privasi.html" target="_blank" rel="noopener">Kebijakan Privasi</a>.</p>
+  </div>
+</div>
+
+<div id="accountSettingsModal" class="modal fixed inset-0 z-[75] bg-black/65 items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl max-h-[92vh] overflow-y-auto">
+    <div class="flex justify-between border-b p-5"><div><h3 class="font-serif font-bold text-xl text-navy-800">Pengaturan Akun</h3><p id="settingsAccountMeta" class="text-[11px] text-gray-500 mt-1"></p></div><button onclick="closeModal('accountSettingsModal')"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+    <div class="grid grid-cols-1 md:grid-cols-[210px_1fr]">
+      <nav class="bg-cream p-3 flex md:flex-col gap-2 overflow-x-auto text-xs font-bold">
+        <button data-settings-tab="profil" onclick="setAccountSettingsTab('profil')" class="settings-tab text-left px-3 py-2.5 rounded-xl whitespace-nowrap">Profil Saya</button>
+        <button data-settings-tab="pengelolaan" onclick="setAccountSettingsTab('pengelolaan')" class="settings-tab text-left px-3 py-2.5 rounded-xl whitespace-nowrap">Pengelolaan Akun</button>
+        <button data-settings-tab="langganan" onclick="setAccountSettingsTab('langganan')" class="settings-tab text-left px-3 py-2.5 rounded-xl whitespace-nowrap">Langganan</button>
+        <button data-settings-tab="keamanan" onclick="setAccountSettingsTab('keamanan')" class="settings-tab text-left px-3 py-2.5 rounded-xl whitespace-nowrap">Keamanan dan Privasi</button>
+        <button data-settings-tab="notifikasi" onclick="setAccountSettingsTab('notifikasi')" class="settings-tab text-left px-3 py-2.5 rounded-xl whitespace-nowrap">Notifikasi</button>
+      </nav>
+      <div class="p-5 text-xs space-y-4">
+        <section data-settings-panel="profil" class="settings-panel space-y-3">
+          <h4 class="font-bold text-sm text-navy-800">Profil Saya</h4>
+          <label class="block">Nama lengkap<input id="profileName" class="mt-1 w-full border rounded-xl p-3"></label>
+          <label class="block">Email<input id="profileEmail" type="email" class="mt-1 w-full border rounded-xl p-3"></label>
+          <label class="block">Nomor telepon<input id="profilePhone" class="mt-1 w-full border rounded-xl p-3" placeholder="08xxxxxxxxxx"></label>
+          <label class="block">Kota domisili<input id="profileCity" class="mt-1 w-full border rounded-xl p-3" placeholder="Jakarta"></label>
+          <button onclick="saveProfile()" class="px-4 py-2.5 bg-navy-800 text-gold-500 rounded-xl font-bold">Simpan Profil</button>
+        </section>
+        <section data-settings-panel="pengelolaan" class="settings-panel hidden space-y-3">
+          <h4 class="font-bold text-sm text-navy-800">Pengelolaan Akun</h4>
+          <div class="bg-cream border rounded-xl p-3 space-y-1"><p><strong>Status akun:</strong> <span id="accountStatusText"></span></p><p><strong>Paket:</strong> <span id="accountPackageText"></span></p><p><strong>Sesi:</strong> browser ini</p></div>
+          <button onclick="exportSessionPdf()" class="px-4 py-2.5 bg-white border rounded-xl font-bold">Unduh Data Akun dan Sesi PDF</button>
+          <button onclick="logoutAccount()" class="px-4 py-2.5 bg-white border rounded-xl font-bold">Keluar dari Semua Sesi Contoh</button>
+          <div class="border border-red-200 bg-red-50 rounded-xl p-3 space-y-2"><p class="font-bold text-red-700">Zona berbahaya</p><p class="text-gray-600">Menghapus akun contoh hanya membersihkan sesi browser ini.</p><button onclick="deleteDemoAccount()" class="px-4 py-2 bg-red-600 text-white rounded-xl font-bold">Hapus Akun Contoh</button></div>
+        </section>
+        <section data-settings-panel="langganan" class="settings-panel hidden space-y-3">
+          <h4 class="font-bold text-sm text-navy-800">Langganan dan Pembayaran</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="border rounded-2xl p-4 bg-cream"><p class="font-bold">Gratis</p><p class="text-gray-600 mt-1">Kalkulator dengan input total harta manual.</p><p class="font-bold mt-3">Rp0</p></div>
+            <div class="border-2 border-gold-500 rounded-2xl p-4"><p class="font-bold">Premium Bulanan</p><p class="text-gray-600 mt-1">Inventaris aset otomatis dan pemisahan harta bersama per cabang.</p><p class="font-bold mt-3">Harga belum ditetapkan</p></div>
+          </div>
+          <p id="subscriptionStatus" class="bg-amber-50 border border-amber-200 rounded-xl p-3"></p>
+          <button onclick="activatePremiumDemo();renderAccount()" class="px-4 py-2.5 bg-gold-500 text-navy-900 rounded-xl font-bold">Aktifkan Demo Premium</button>
+        </section>
+        <section data-settings-panel="keamanan" class="settings-panel hidden space-y-3">
+          <h4 class="font-bold text-sm text-navy-800">Keamanan dan Privasi</h4>
+          <label class="block">Kata sandi baru<input id="newAccountPassword" type="password" class="mt-1 w-full border rounded-xl p-3" placeholder="Minimal 8 karakter"></label>
+          <button onclick="changeDemoPassword()" class="px-4 py-2.5 bg-navy-800 text-gold-500 rounded-xl font-bold">Ubah Kata Sandi</button>
+          <label class="flex items-start gap-2 bg-cream border rounded-xl p-3"><input id="twoFactorToggle" type="checkbox" onchange="saveAccountPreferences()" class="mt-0.5 accent-yellow-600"><span><strong>Verifikasi dua langkah</strong><br><span class="text-gray-500">Aktifkan untuk perlindungan tambahan pada layanan produksi.</span></span></label>
+          <label class="flex items-start gap-2 bg-cream border rounded-xl p-3"><input id="personalizedAdsToggle" type="checkbox" onchange="saveAccountPreferences()" class="mt-0.5 accent-yellow-600"><span><strong>Iklan yang dipersonalisasi</strong><br><span class="text-gray-500">Izinkan rekomendasi iklan berdasarkan minat. Iklan umum tetap dapat tampil.</span></span></label>
+          <a href="kebijakan/kebijakan-privasi.html" target="_blank" rel="noopener" class="inline-block font-bold text-gold-600 underline">Baca Kebijakan Privasi</a>
+        </section>
+        <section data-settings-panel="notifikasi" class="settings-panel hidden space-y-3">
+          <h4 class="font-bold text-sm text-navy-800">Pengaturan Notifikasi</h4>
+          <label class="flex items-start gap-2 bg-cream border rounded-xl p-3"><input id="notifyEmailToggle" type="checkbox" onchange="saveAccountPreferences()" class="mt-0.5 accent-yellow-600"><span><strong>Email</strong><br><span class="text-gray-500">Pembaruan akun, langganan, dan keamanan.</span></span></label>
+          <label class="flex items-start gap-2 bg-cream border rounded-xl p-3"><input id="notifyWhatsappToggle" type="checkbox" onchange="saveAccountPreferences()" class="mt-0.5 accent-yellow-600"><span><strong>WhatsApp</strong><br><span class="text-gray-500">Pengingat musyawarah dan dokumen yang belum lengkap.</span></span></label>
+          <label class="flex items-start gap-2 bg-cream border rounded-xl p-3"><input id="notifyPromoToggle" type="checkbox" onchange="saveAccountPreferences()" class="mt-0.5 accent-yellow-600"><span><strong>Promo dan mitra</strong><br><span class="text-gray-500">Penawaran asuransi, pendidikan, dan layanan keluarga.</span></span></label>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div id="comparisonModal" class="modal fixed inset-0 z-[75] bg-black/65 items-center justify-center p-4">
   <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
     <div class="flex justify-between border-b pb-3"><h3 class="font-serif font-bold text-lg">Perbandingan Edukatif KHI dan BW</h3><button onclick="closeModal('comparisonModal')"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -518,7 +644,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
 </div>
 <script>
 const initialState={
-  pdpAccepted:false,currentSystem:'islam',fatherAlive:false,motherAlive:false,funeral:0,debts:0,wasiatPct:0,wasiatConsent:false,estateMode:'manual',manualEstate:900000000,premiumDemo:false,
+  pdpAccepted:false,currentSystem:'islam',fatherAlive:false,motherAlive:false,funeral:0,debts:0,wasiatPct:0,wasiatConsent:false,estateMode:'manual',manualEstate:900000000,premiumDemo:false,account:null,accountPrefs:{twoFactor:false,personalizedAds:true,notifyEmail:true,notifyWhatsapp:false,notifyPromo:true},
   spouses:[
     {id:1,name:'Siti Aminah',order:1,cert:'Akta Nikah contoh 001/1993',evidence:'sample',specimenKind:'marriage',fileName:'contoh-akta-nikah-siti-aminah.pdf',fileUrl:'',fileType:'application/pdf'},
     {id:2,name:'Dewi Lestari',order:2,cert:'Akta Nikah contoh 002/2001',evidence:'sample',specimenKind:'marriage',fileName:'contoh-akta-nikah-dewi-lestari.pdf',fileUrl:'',fileType:'application/pdf'}
@@ -846,7 +972,7 @@ function renderHeirVerification(){
   $('heirRecapCount').textContent=appState.children.length+' anak tercatat';
   updateSelectOptions();refreshIcons();
 }
-function renderAll(){renderEstateMode();renderFamilyTree();renderAssetTable();renderHeirVerification();renderVaultDocs();renderNotaries();renderAdvocates();renderRequests();renderCalcTable()}
+function renderAll(){renderEstateMode();if($('accountBtn'))renderAccount();renderFamilyTree();renderAssetTable();renderHeirVerification();renderVaultDocs();renderNotaries();renderAdvocates();renderRequests();renderCalcTable()}
 function removeSpouse(id){
   const spouse=appState.spouses.find(s=>s.id===id);
   if(spouse&&spouse.fileUrl)URL.revokeObjectURL(spouse.fileUrl);
@@ -1692,7 +1818,95 @@ function startHeroRotation(){
   dots.innerHTML=heroPhrases.map((_,i)=>'<span class="hero-dot'+(i===0?' active':'')+'"></span>').join('');
   heroTimer=setInterval(()=>{if(!document.hidden)showHeroPhrase(heroIndex+1)},16000);
 }
-window.addEventListener('DOMContentLoaded',()=>{startHeroRotation();document.querySelectorAll('.money-input').forEach(input=>{formatMoneyInput(input);input.addEventListener('blur',()=>{input.value=formatMoneyValue(input.value)})});renderAll();switchTab('beranda');refreshIcons()});
+
+const ads=[
+ {brand:'Asuransi Keluarga Nusantara',title:'Lindungi keluarga hari ini, tenangkan warisan esok hari',text:'Perlindungan jiwa dan dana pendidikan untuk masa depan keluarga Indonesia.',cta:'Pelajari',icon:'shield-plus'},
+ {brand:'Dana Pendidikan Anak Bangsa',title:'Siapkan biaya pendidikan anak sejak sekarang',text:'Rencanakan dana sekolah dan kuliah dengan setoran berkala yang fleksibel.',cta:'Mulai Rencana',icon:'graduation-cap'},
+ {brand:'Penilaian Aset Terpercaya',title:'Ketahui nilai rumah dan tanah keluarga Anda',text:'Layanan penilaian aset untuk pembagian waris yang lebih terbuka.',cta:'Cek Nilai Aset',icon:'landmark'},
+ {brand:'Perencanaan Keluarga Sejahtera',title:'Susun wasiat dan perlindungan dalam satu rencana',text:'Pendampingan perencanaan keuangan keluarga bersama konsultan berlisensi.',cta:'Konsultasi',icon:'heart-handshake'}
+];
+let adIndex=0,adTimer=null,authMode='login';
+function renderAd(){
+  const ad=ads[adIndex];
+  $('adBrand').textContent=ad.brand;$('adTitle').textContent=ad.title;$('adText').textContent=ad.text;$('adCta').textContent=ad.cta;
+  $('adIcon').innerHTML='<i data-lucide="'+ad.icon+'" class="w-7 h-7"></i>';
+  $('adDots').innerHTML=ads.map((_,i)=>'<span class="ad-dot'+(i===adIndex?' active':'')+'"></span>').join('');
+  refreshIcons();
+}
+function nextAd(){
+  ['adBrand','adTitle','adText','adCta'].forEach(id=>$(id).classList.add('ad-fade'));
+  setTimeout(()=>{adIndex=(adIndex+1)%ads.length;renderAd();['adBrand','adTitle','adText','adCta'].forEach(id=>$(id).classList.remove('ad-fade'))},450);
+}
+function startAds(){renderAd();if(!adTimer)adTimer=setInterval(()=>{if(!document.hidden&&$('adBanner'))nextAd()},6000)}
+function closeAdBanner(){const b=$('adBanner');if(b)b.remove();if(adTimer){clearInterval(adTimer);adTimer=null}showToast('Iklan ditutup untuk sesi ini. Pengguna premium dapat memperoleh pengalaman dengan iklan lebih sedikit.','success')}
+function clickAd(){showToast('Mockup iklan '+ads[adIndex].brand+'. Tautan pengiklan belum dihubungkan.','success')}
+function accountInitials(name){return name.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'?'}
+function renderAccount(){
+  const a=appState.account;
+  $('accountAvatar').textContent=a?accountInitials(a.name):'?';
+  $('accountBtnLabel').textContent=a?a.name.split(' ')[0]:'Masuk';
+  $('accountMenuName').textContent=a?a.name:'Tamu';
+  $('accountMenuMeta').textContent=a?a.email:'Belum masuk. Kalkulator manual tetap gratis.';
+  $('accountPlanBadge').textContent=appState.premiumDemo?'Demo Premium Aktif':'Paket Gratis';
+  $('accountLoginItem').classList.toggle('hidden',!!a);
+  $('accountRegisterItem').classList.toggle('hidden',!!a);
+  $('accountLogoutItem').classList.toggle('hidden',!a);
+  $('settingsAccountMeta').textContent=a?a.name+' | '+a.email:'Mode tamu. Masuk untuk menyimpan profil sesi.';
+  $('profileName').value=a?a.name:'';$('profileEmail').value=a?a.email:'';
+  $('profilePhone').value=a?(a.phone||''):'';$('profileCity').value=a?(a.city||''):'';
+  $('accountStatusText').textContent=a?'Masuk sebagai akun sesi':'Tamu';
+  $('accountPackageText').textContent=appState.premiumDemo?'Demo Premium Bulanan':'Gratis';
+  $('subscriptionStatus').textContent=appState.premiumDemo?'Demo premium aktif. Inventaris aset otomatis terbuka untuk presentasi.':'Paket gratis aktif. Kalkulator memakai input harta manual.';
+  $('twoFactorToggle').checked=!!appState.accountPrefs.twoFactor;
+  $('personalizedAdsToggle').checked=!!appState.accountPrefs.personalizedAds;
+  $('notifyEmailToggle').checked=!!appState.accountPrefs.notifyEmail;
+  $('notifyWhatsappToggle').checked=!!appState.accountPrefs.notifyWhatsapp;
+  $('notifyPromoToggle').checked=!!appState.accountPrefs.notifyPromo;
+  refreshIcons();
+}
+function toggleAccountMenu(event){event.stopPropagation();const m=$('accountMenu');m.classList.toggle('hidden');$('accountBtn').setAttribute('aria-expanded',String(!m.classList.contains('hidden')));renderAccount()}
+document.addEventListener('click',e=>{const m=$('accountMenu');if(m&&!m.contains(e.target)&&e.target.id!=='accountBtn')m.classList.add('hidden')});
+function setAuthMode(mode){
+  authMode=mode;
+  $('authTitle').textContent=mode==='login'?'Masuk ke LEGASI':'Daftar Akun LEGASI';
+  $('authNameWrap').classList.toggle('hidden',mode==='login');
+  $('authSubmitBtn').textContent=mode==='login'?'Masuk':'Buat Akun';
+  $('authLoginTab').className='py-2 rounded-lg '+(mode==='login'?'bg-navy-800 text-gold-500':'text-gray-600');
+  $('authRegisterTab').className='py-2 rounded-lg '+(mode==='register'?'bg-navy-800 text-gold-500':'text-gray-600');
+  $('authPassword').autocomplete=mode==='login'?'current-password':'new-password';
+}
+function openAuthModal(mode='login'){$('accountMenu').classList.add('hidden');setAuthMode(mode);openModal('authModal')}
+function submitAuth(){
+  const email=$('authEmail').value.trim(),password=$('authPassword').value;
+  const name=authMode==='register'?$('authName').value.trim():email.split('@')[0].replace(/[._-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  if(authMode==='register'&&!name)return showToast('Isi nama lengkap.','error');
+  if(!/^\S+@\S+\.\S+$/.test(email))return showToast('Isi email yang valid.','error');
+  if(password.length<8)return showToast('Kata sandi minimal 8 karakter.','error');
+  appState.account={name,email,phone:'',city:''};$('authPassword').value='';
+  closeModal('authModal');renderAccount();
+  showToast((authMode==='register'?'Akun sesi berhasil dibuat. ':'Berhasil masuk. ')+'Selamat datang, '+name+'.','success');
+}
+function loginDemoAccount(){appState.account={name:'Aria Jatira',email:'aria.contoh@email.com',phone:'081234567890',city:'Jakarta'};closeModal('authModal');renderAccount();showToast('Masuk sebagai akun contoh presentasi.','success')}
+function logoutAccount(){appState.account=null;$('accountMenu').classList.add('hidden');closeModal('accountSettingsModal');renderAccount();showToast('Anda sudah keluar. Mode tamu dan kalkulator manual gratis tetap tersedia.','success')}
+function openAccountSettings(tab='profil'){$('accountMenu').classList.add('hidden');renderAccount();setAccountSettingsTab(tab);openModal('accountSettingsModal')}
+function setAccountSettingsTab(tab){
+  document.querySelectorAll('.settings-tab').forEach(b=>b.className='settings-tab text-left px-3 py-2.5 rounded-xl whitespace-nowrap '+(b.dataset.settingsTab===tab?'bg-navy-800 text-gold-500':'hover:bg-white'));
+  document.querySelectorAll('.settings-panel').forEach(p=>p.classList.toggle('hidden',p.dataset.settingsPanel!==tab));
+}
+function saveProfile(){
+  const name=$('profileName').value.trim(),email=$('profileEmail').value.trim();
+  if(!name||!/^\S+@\S+\.\S+$/.test(email))return showToast('Isi nama dan email yang valid.','error');
+  appState.account={name,email,phone:$('profilePhone').value.trim(),city:$('profileCity').value.trim()};
+  renderAccount();showToast('Profil akun sesi berhasil disimpan.','success');
+}
+function saveAccountPreferences(){
+  appState.accountPrefs={twoFactor:$('twoFactorToggle').checked,personalizedAds:$('personalizedAdsToggle').checked,notifyEmail:$('notifyEmailToggle').checked,notifyWhatsapp:$('notifyWhatsappToggle').checked,notifyPromo:$('notifyPromoToggle').checked};
+  showToast('Pengaturan akun disimpan untuk sesi ini.','success');
+}
+function changeDemoPassword(){const v=$('newAccountPassword').value;if(v.length<8)return showToast('Kata sandi baru minimal 8 karakter.','error');$('newAccountPassword').value='';showToast('Kata sandi akun sesi berhasil diubah dan tidak disimpan.','success')}
+function deleteDemoAccount(){appState.account=null;appState.premiumDemo=false;appState.estateMode='manual';closeModal('accountSettingsModal');renderAccount();renderAll();showToast('Akun contoh dihapus dari sesi browser ini.','success')}
+
+window.addEventListener('DOMContentLoaded',()=>{startHeroRotation();startAds();renderAccount();document.querySelectorAll('.money-input').forEach(input=>{formatMoneyInput(input);input.addEventListener('blur',()=>{input.value=formatMoneyValue(input.value)})});renderAll();switchTab('beranda');refreshIcons()});
 </script>
 </body>
 </html>
