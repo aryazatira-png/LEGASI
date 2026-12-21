@@ -134,7 +134,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   <div class="space-y-4">
     <div><h3 class="text-2xl font-serif font-bold text-navy-800">Lima Masalah yang Difasilitasi</h3><p class="text-xs text-gray-500">Setiap kartu membuka modul yang benar-benar dapat dicoba pada prototipe ini.</p></div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div class="bg-white p-6 rounded-2xl border hover:border-gold-500 flex flex-col justify-between"><div><i data-lucide="users" class="w-7 h-7 text-gold-600 mb-3"></i><h4 class="font-bold text-lg font-serif">1. Status dan Keabsahan Ahli Waris</h4><p class="text-xs text-gray-600 mt-2">Catat hubungan, jenis kelamin, status anak, pengakuan, dan berkas pendukung. Status berkas dibedakan dari verifikasi instansi.</p></div><button onclick="switchTab('rekapitulasi')" class="mt-4 text-left text-xs font-bold text-gold-600">Buka rekap ahli waris</button></div>
+      <div class="bg-white p-6 rounded-2xl border hover:border-gold-500 flex flex-col justify-between"><div><i data-lucide="users" class="w-7 h-7 text-gold-600 mb-3"></i><h4 class="font-bold text-lg font-serif">1. Status dan Keabsahan Ahli Waris</h4><p class="text-xs text-gray-600 mt-2">Catat hubungan, jenis kelamin, status anak dan berkas pendukung. Status berkas dibedakan dari verifikasi instansi.</p></div><button onclick="switchTab('rekapitulasi')" class="mt-4 text-left text-xs font-bold text-gold-600">Buka rekap ahli waris</button></div>
       <div class="bg-white p-6 rounded-2xl border hover:border-gold-500 flex flex-col justify-between"><div><i data-lucide="file-text" class="w-7 h-7 text-gold-600 mb-3"></i><h4 class="font-bold text-lg font-serif">2. Wasiat dan Batasnya</h4><p class="text-xs text-gray-600 mt-2">Uji batas sepertiga KHI atau bagian mutlak BW, lalu simpan ringkasan salinan dengan enkripsi lokal berkatasandi.</p></div><button onclick="switchTab('vault')" class="mt-4 text-left text-xs font-bold text-gold-600">Buka vault wasiat</button></div>
       <div class="bg-white p-6 rounded-2xl border hover:border-gold-500 flex flex-col justify-between"><div><i data-lucide="landmark" class="w-7 h-7 text-gold-600 mb-3"></i><h4 class="font-bold text-lg font-serif">3. Harta Bersama dan Tirkah</h4><p class="text-xs text-gray-600 mt-2">Pisahkan harta bawaan dan harta bersama per cabang perkawinan sebelum biaya jenazah, utang, dan wasiat dihitung.</p></div><button onclick="switchTab('rekapitulasi')" class="mt-4 text-left text-xs font-bold text-gold-600">Buka rekap aset</button></div>
       <div class="bg-white p-6 rounded-2xl border hover:border-gold-500 flex flex-col justify-between"><div><i data-lucide="git-branch" class="w-7 h-7 text-gold-600 mb-3"></i><h4 class="font-bold text-lg font-serif">4. Perkawinan Berganda</h4><p class="text-xs text-gray-600 mt-2">Petakan cabang keluarga dan lihat mengapa skenario dua istri tidak dapat diperlakukan sama dalam KHI dan BW.</p></div><button onclick="switchTab('kalkulator')" class="mt-4 text-left text-xs font-bold text-gold-600">Buka silsilah</button></div>
@@ -181,8 +181,8 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
         <div class="bg-white rounded-2xl p-5 border space-y-4">
           <h4 class="font-bold text-sm text-navy-800">Pengurang dan Wasiat</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <label>Biaya pengurusan jenazah (Rp)<input id="funeralInput" type="number" min="0" value="0" onchange="updateEstateSetting('funeral',this.value)" class="mt-1 w-full border rounded-xl p-2.5"></label>
-            <label>Utang pewaris (Rp)<input id="debtInput" type="number" min="0" value="0" onchange="updateEstateSetting('debts',this.value)" class="mt-1 w-full border rounded-xl p-2.5"></label>
+            <label>Biaya pengurusan jenazah (Rp)<input id="funeralInput" type="number" min="0" value="0" oninput="updateEstateSetting('funeral',this.value)" class="mt-1 w-full border rounded-xl p-2.5"></label>
+            <label>Utang pewaris (Rp)<input id="debtInput" type="number" min="0" value="0" oninput="updateEstateSetting('debts',this.value)" class="mt-1 w-full border rounded-xl p-2.5"></label>
           </div>
           <div>
             <div class="flex justify-between text-xs"><label for="wasiatSlider" class="font-semibold">Alokasi wasiat atau wasiat wajibah</label><span id="wasiatPctText" class="font-bold"></span></div>
@@ -194,11 +194,11 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
       </div>
 
       <div class="lg:col-span-6 bg-white rounded-2xl p-5 border space-y-4">
-        <div class="flex items-center justify-between border-b pb-3"><h4 class="font-bold text-sm text-navy-800 flex items-center gap-2"><i data-lucide="pie-chart" class="w-4 h-4 text-gold-600"></i>Hasil Simulasi</h4><span id="activeSystemBadge" class="text-[10px] bg-navy-800 text-gold-500 px-2.5 py-1 rounded font-bold"></span></div>
+        <div class="flex items-center justify-between border-b pb-3"><h4 class="font-bold text-sm text-navy-800 flex items-center gap-2"><i data-lucide="pie-chart" class="w-4 h-4 text-gold-600"></i>Hasil Simulasi</h4><span id="calcLiveBadge" class="text-[10px] bg-green-100 text-green-800 px-2.5 py-1 rounded font-bold">Real-time dari silsilah</span><span id="activeSystemBadge" class="text-[10px] bg-navy-800 text-gold-500 px-2.5 py-1 rounded font-bold"></span></div>
         <div id="estateBreakdown" class="grid grid-cols-2 gap-3 text-xs"></div>
         <div id="calcWarnings" class="space-y-2"></div>
         <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs min-w-[560px]">
+          <table class="w-full text-left text-xs min-w-[480px]">
             <thead class="bg-gray-100"><tr><th class="p-2 rounded-l-lg">Penerima</th><th class="p-2">Porsi</th><th class="p-2">Nilai</th><th class="p-2 rounded-r-lg">Dasar atau alasan</th></tr></thead>
             <tbody id="calcResultBody" class="divide-y"></tbody>
             <tfoot class="bg-navy-800/5 font-bold border-t-2"><tr><td class="p-2">Total terdistribusi</td><td class="p-2" id="calcFooterPct"></td><td class="p-2" id="calcFooterTotal"></td><td class="p-2 text-[10px]">Simulasi</td></tr></tfoot>
@@ -374,9 +374,8 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
         <label class="block">Cabang perkawinan<select id="nodeBranchSelect" class="mt-1 w-full border rounded-xl p-2.5"></select></label>
         <div class="grid grid-cols-2 gap-2">
           <label>Jenis kelamin<select id="nodeSexSelect" class="mt-1 w-full border rounded-xl p-2.5"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></label>
-          <label>Status anak<select id="nodeStatusSelect" class="mt-1 w-full border rounded-xl p-2.5"><option value="Kandung">Kandung</option><option value="Angkat">Angkat</option><option value="Luar Kawin">Di luar perkawinan</option></select></label>
+          <label>Status anak<select id="nodeStatusSelect" class="mt-1 w-full border rounded-xl p-2.5"><option value="Kandung">Kandung</option><option value="Angkat">Angkat</option></select></label>
         </div>
-        <label class="flex items-start gap-2"><input id="nodeRecognized" type="checkbox" class="mt-0.5 accent-yellow-600"><span>Anak di luar perkawinan telah diakui secara sah atau hubungan perdata telah ditetapkan. Tetap perlu dibuktikan dengan dokumen.</span></label>
         <label class="block">Nomor akta atau penetapan<input id="nodeCertInput" class="mt-1 w-full border rounded-xl p-2.5" placeholder="Nomor dokumen"></label>
         <label class="block">Berkas pendukung<input id="nodeFileInput" type="file" accept="image/*,.pdf" class="mt-1 w-full border rounded-xl p-2.5"></label>
       </div>
@@ -426,8 +425,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
     <div class="space-y-3 text-xs">
       <label class="block">Nama lengkap<input id="newHeirName" class="mt-1 w-full border rounded-xl p-2.5"></label>
       <label class="block">Cabang perkawinan<select id="newHeirBranch" class="mt-1 w-full border rounded-xl p-2.5"></select></label>
-      <div class="grid grid-cols-2 gap-2"><label>Jenis kelamin<select id="newHeirSex" class="mt-1 w-full border rounded-xl p-2.5"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></label><label>Status<select id="newHeirStatus" class="mt-1 w-full border rounded-xl p-2.5"><option value="Kandung">Kandung</option><option value="Angkat">Angkat</option><option value="Luar Kawin">Di luar perkawinan</option></select></label></div>
-      <label class="flex items-start gap-2"><input id="newHeirRecognized" type="checkbox" class="mt-0.5 accent-yellow-600"><span>Telah diakui secara sah atau hubungan perdata telah ditetapkan.</span></label>
+      <div class="grid grid-cols-2 gap-2"><label>Jenis kelamin<select id="newHeirSex" class="mt-1 w-full border rounded-xl p-2.5"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></label><label>Status<select id="newHeirStatus" class="mt-1 w-full border rounded-xl p-2.5"><option value="Kandung">Kandung</option><option value="Angkat">Angkat</option></select></label></div>
       <label class="block">Nomor akta atau penetapan<input id="newHeirCert" class="mt-1 w-full border rounded-xl p-2.5"></label>
       <label class="block">Berkas pendukung<input id="newHeirFile" type="file" accept="image/*,.pdf" class="mt-1 w-full border rounded-xl p-2.5"></label>
     </div>
@@ -461,29 +459,14 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
 
 <div id="uploadDocModal" class="modal fixed inset-0 z-[75] bg-black/65 items-center justify-center p-4">
   <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-    <div class="flex justify-between border-b pb-3"><h3 class="font-serif font-bold text-lg">Lampirkan Berkas Susulan</h3><button onclick="closeModal('uploadDocModal')"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+    <div class="flex justify-between border-b pb-3"><h3 id="uploadDocTitle" class="font-serif font-bold text-lg">Tambah Berkas Susulan</h3><button onclick="closeModal('uploadDocModal')"><i data-lucide="x" class="w-5 h-5"></i></button></div>
     <div class="space-y-3 text-xs">
-      <label class="block">Ahli waris<select id="uploadHeirSelect" class="mt-1 w-full border rounded-xl p-2.5"></select></label>
-      <label class="block">Jenis dokumen<select id="uploadDocType" class="mt-1 w-full border rounded-xl p-2.5"><option>Akta Kelahiran dan KK</option><option>Akta Nikah</option><option>Penetapan Pengadilan</option><option>Hasil Uji DNA</option><option>Dokumen lain</option></select></label>
+      <div class="bg-cream border rounded-xl p-3"><span class="text-gray-500">Berkas untuk</span><p id="uploadTargetLabel" class="font-bold text-navy-900 mt-0.5"></p><p class="text-[11px] text-gray-500 mt-1">Akta atau dokumen dapat menyusul setelah data sebelumnya disimpan. Setelah berkas dilampirkan, status dan hitungan diperbarui saat itu juga.</p></div>
+      <label class="block">Jenis dokumen<select id="uploadDocType" class="mt-1 w-full border rounded-xl p-2.5"><option>Akta Kelahiran</option><option>Kartu Keluarga</option><option>Akta Nikah</option><option>Sertifikat Hak Milik</option><option>Sertifikat Hak Guna Bangunan</option><option>Bilyet Deposito</option><option>Dokumen lain</option></select></label>
       <label class="block">Nomor dokumen<input id="uploadCertNumber" class="mt-1 w-full border rounded-xl p-2.5"></label>
       <label class="block">Berkas<input id="uploadFileInput" type="file" accept="image/*,.pdf" class="mt-1 w-full border rounded-xl p-2.5"></label>
-      <label class="flex items-start gap-2"><input id="uploadRecognized" type="checkbox" class="mt-0.5 accent-yellow-600"><span>Dokumen ini membuktikan pengakuan sah atau penetapan hubungan perdata anak di luar perkawinan.</span></label>
     </div>
     <div class="flex justify-end gap-2"><button onclick="closeModal('uploadDocModal')" class="px-4 py-2 bg-gray-200 rounded-xl text-xs font-bold">Batal</button><button onclick="submitUploadDoc()" class="px-4 py-2 bg-gold-500 text-navy-900 rounded-xl text-xs font-bold">Lampirkan ke Sesi</button></div>
-  </div>
-</div>
-
-<div id="dnaModal" class="modal fixed inset-0 z-[75] bg-black/65 items-center justify-center p-4">
-  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-    <div class="flex justify-between border-b pb-3"><h3 class="font-serif font-bold text-lg">Permintaan Informasi Uji DNA</h3><button onclick="closeModal('dnaModal')"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-    <div class="space-y-3 text-xs">
-      <p>Putusan MK Nomor 46/PUU-VIII/2010 membuka hubungan perdata anak di luar perkawinan dengan ayah biologis yang dapat dibuktikan berdasarkan ilmu pengetahuan dan teknologi atau alat bukti lain. Hasil DNA tetap perlu dinilai bersama alat bukti dan penetapan yang relevan.</p>
-      <label class="block">Subjek<input id="dnaSubject" class="mt-1 w-full border rounded-xl p-2.5"></label>
-      <label class="block">Nama pemohon<input id="dnaName" class="mt-1 w-full border rounded-xl p-2.5"></label>
-      <label class="block">Kontak<input id="dnaContact" class="mt-1 w-full border rounded-xl p-2.5" placeholder="Nomor telepon"></label>
-      <label class="block">Pilihan rujukan untuk dibahas<select id="dnaLab" class="mt-1 w-full border rounded-xl p-2.5"><option>Laboratorium forensik rumah sakit</option><option>Laboratorium DNA kepolisian</option><option>Belum tahu, minta arahan</option></select></label>
-    </div>
-    <div class="flex justify-end gap-2"><button onclick="closeModal('dnaModal')" class="px-4 py-2 bg-gray-200 rounded-xl text-xs font-bold">Batal</button><button onclick="submitDnaRequest()" class="px-4 py-2 bg-gold-500 text-navy-900 rounded-xl text-xs font-bold">Simpan Permintaan Sesi</button></div>
   </div>
 </div>
 
@@ -507,11 +490,10 @@ const initialState={
     {id:2,name:'Dewi Lestari',order:2,cert:'Akta Nikah contoh 002/2001',evidence:'sample',specimenKind:'marriage',fileName:'dummy-akta-nikah-dewi-lestari.pdf',fileUrl:'',fileType:'application/pdf'}
   ],
   children:[
-    {id:1,name:'Budi Wijaya',branch:'Siti Aminah',sex:'L',status:'Kandung',recognized:false,cert:'Akta Lahir contoh 112/1995',evidence:'sample',specimenKind:'birth',fileName:'dummy-akta-kelahiran-budi-wijaya.pdf',fileUrl:'',fileType:'application/pdf'},
-    {id:2,name:'Siti Rahma',branch:'Siti Aminah',sex:'P',status:'Kandung',recognized:false,cert:'Akta Lahir contoh 204/1998',evidence:'sample',specimenKind:'birth',fileName:'dummy-akta-kelahiran-siti-rahma.pdf',fileUrl:'',fileType:'application/pdf'},
-    {id:3,name:'Kevin Wijaya',branch:'Dewi Lestari',sex:'L',status:'Kandung',recognized:false,cert:'Akta Lahir contoh 089/2003',evidence:'sample',specimenKind:'birth',fileName:'dummy-akta-kelahiran-kevin-wijaya.pdf',fileUrl:'',fileType:'application/pdf'},
-    {id:4,name:'Rina Wijaya',branch:'Dewi Lestari',sex:'P',status:'Kandung',recognized:false,cert:'Akta Lahir contoh 311/2006',evidence:'sample',specimenKind:'birth',fileName:'dummy-akta-kelahiran-rina-wijaya.pdf',fileUrl:'',fileType:'application/pdf'},
-    {id:5,name:'Dimas',branch:'Dewi Lestari',sex:'L',status:'Luar Kawin',recognized:false,cert:'Belum ada penetapan atau hasil DNA',evidence:'none',fileName:'',fileUrl:'',fileType:''}
+    {id:1,name:'Budi Wijaya',branch:'Siti Aminah',sex:'L',status:'Kandung',cert:'Akta Lahir contoh 112/1995',evidence:'sample',specimenKind:'birth',fileName:'dummy-akta-kelahiran-budi-wijaya.pdf',fileUrl:'',fileType:'application/pdf'},
+    {id:2,name:'Siti Rahma',branch:'Siti Aminah',sex:'P',status:'Kandung',cert:'Akta Lahir contoh 204/1998',evidence:'sample',specimenKind:'birth',fileName:'dummy-akta-kelahiran-siti-rahma.pdf',fileUrl:'',fileType:'application/pdf'},
+    {id:3,name:'Kevin Wijaya',branch:'Dewi Lestari',sex:'L',status:'Kandung',cert:'Akta Lahir contoh 089/2003',evidence:'sample',specimenKind:'birth',fileName:'dummy-akta-kelahiran-kevin-wijaya.pdf',fileUrl:'',fileType:'application/pdf'},
+    {id:4,name:'Rina Wijaya',branch:'Dewi Lestari',sex:'P',status:'Kandung',cert:'Akta Lahir contoh 311/2006',evidence:'sample',specimenKind:'birth',fileName:'dummy-akta-kelahiran-rina-wijaya.pdf',fileUrl:'',fileType:'application/pdf'}
   ],
   assets:[
     {id:1,name:'Tanah dan Bangunan Rumah Utama',cert:'SHM contoh 01928/Jaksel',cat:'Harta Bersama',branch:'Siti Aminah',val:1000000000,evidence:'sample',specimenKind:'land',fileName:'dummy-shm-rumah-utama.pdf',fileUrl:'',fileType:'application/pdf',flag:''},
@@ -578,7 +560,7 @@ function renderFamilyTree(){
     const kids=appState.children.filter(c=>c.branch===spouse.name);
     const div=document.createElement('div');
     div.className=(index%2?'border-indigo-200 bg-indigo-50/60':'border-amber-200 bg-amber-50/60')+' p-3.5 rounded-xl border space-y-2.5';
-    div.innerHTML='<div class="flex justify-between gap-2 bg-white p-2.5 rounded-lg border"><div><span class="text-[10px] bg-navy-800 text-gold-500 px-2 py-0.5 rounded font-bold">Perkawinan ke-'+esc(spouse.order||index+1)+'</span><p class="font-bold text-xs mt-1">'+esc(spouse.name)+'</p><p class="text-[10px] text-gray-500">'+esc(spouse.cert)+' | '+evidenceLabel(spouse)+'</p></div><span class="flex gap-2 h-fit"><button onclick="previewSpouse('+spouse.id+')" class="text-[11px] font-bold text-navy-800 border rounded-lg px-2 py-1">Lihat Akta</button><button onclick="removeSpouse('+spouse.id+')" class="text-red-500" title="Hapus pasangan"><i data-lucide="trash-2" class="w-4 h-4"></i></button></span></div>'+
+    div.innerHTML='<div class="flex justify-between gap-2 bg-white p-2.5 rounded-lg border"><div><span class="text-[10px] bg-navy-800 text-gold-500 px-2 py-0.5 rounded font-bold">Perkawinan ke-'+esc(spouse.order||index+1)+'</span><p class="font-bold text-xs mt-1">'+esc(spouse.name)+'</p><p class="text-[10px] text-gray-500">'+esc(spouse.cert)+' | '+evidenceLabel(spouse)+'</p></div><span class="flex gap-2 h-fit"><button onclick="previewSpouse('+spouse.id+')" class="text-[11px] font-bold text-navy-800 border rounded-lg px-2 py-1">Lihat Akta</button><button onclick="openUploadModal(\'spouse\','+spouse.id+')" class="text-[11px] font-bold text-gold-600 border rounded-lg px-2 py-1">'+(hasEvidence(spouse)?'Ganti Akta':'Tambah Akta')+'</button><button onclick="removeSpouse('+spouse.id+')" class="text-red-500" title="Hapus pasangan"><i data-lucide="trash-2" class="w-4 h-4"></i></button></span></div>'+
       '<div class="pl-3 border-l-2 border-gold-500 space-y-2">'+(kids.length?kids.map(child=>'<div class="bg-white p-2 rounded-lg border text-xs flex justify-between gap-2"><div><strong>'+esc(child.name)+'</strong> ('+(child.sex==='L'?'laki-laki':'perempuan')+', '+esc(child.status)+')<p class="text-[10px] text-gray-500">'+esc(child.cert)+' | '+evidenceLabel(child)+'</p></div><button onclick="removeChild('+child.id+')" class="text-red-500 h-fit"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>').join(''):'<p class="text-[11px] text-gray-400 italic">Belum ada anak pada cabang ini.</p>')+'</div>';
     box.appendChild(div);
   });
@@ -596,15 +578,11 @@ function estateBase(){
   return{bawaan,joint,jointRights,gross,obligations,afterObligations};
 }
 function childExclusion(child,system){
-  if(!hasEvidence(child))return'Belum masuk hitungan karena berkas pendukung belum dilampirkan pada sesi ini.';
+  if(!hasEvidence(child))return'Belum masuk hitungan karena berkas akta atau pendukung belum dilampirkan. Gunakan tombol Tambah Berkas untuk melampirkannya menyusul.';
   if(child.status==='Angkat')return system==='islam'?'Anak angkat bukan ahli waris faraid, tetapi dapat menerima wasiat wajibah paling banyak sepertiga menurut Pasal 209 KHI.':'Status adopsi dan akibat kewarisannya perlu penetapan serta pemeriksaan rezim yang berlaku, sehingga tidak dihitung sebagai anak kandung BW.';
-  if(child.status==='Luar Kawin'){
-    if(system==='islam')return'Menurut Pasal 186 KHI, hubungan saling mewaris anak di luar perkawinan adalah dengan ibu dan keluarga ibu. Hubungan perdata dengan ayah biologis menurut Putusan MK 46 tetap memerlukan pembuktian dan tidak otomatis dimodelkan sebagai faraid dari ayah.';
-    if(!child.recognized)return'Belum dihitung karena pengakuan sah atau penetapan hubungan perdata belum dicatat dan dibuktikan.';
-  }
   return'';
 }
-function eligibleChildren(system){return appState.children.filter(c=>hasEvidence(c)&&((c.status==='Kandung')||(system==='bw'&&c.status==='Luar Kawin'&&c.recognized)))}
+function eligibleChildren(system){return appState.children.filter(c=>hasEvidence(c)&&c.status==='Kandung')}
 function adoptedChildren(){return appState.children.filter(c=>hasEvidence(c)&&c.status==='Angkat')}
 function calculate(system){
   const base=estateBase(),warnings=[],rows=[];
@@ -671,18 +649,14 @@ function calculate(system){
     const spouse=evidenceSpouses[0]||null;
     evidenceSpouses.slice(1).forEach(s=>excluded.push({name:s.name,reason:'BW menganut perkawinan monogami. Dua istri yang sama-sama hidup tidak dimodelkan sebagai dua pasangan sah BW, sehingga hanya pasangan perkawinan terakhir yang dihitung dalam perbandingan ini.'}));
     appState.spouses.filter(s=>!hasEvidence(s)).forEach(s=>excluded.push({name:s.name,reason:'Pasangan belum masuk hitungan karena berkas akta nikah belum dilampirkan.'}));
-    const kandung=kids.filter(c=>c.status==='Kandung'),outside=kids.filter(c=>c.status==='Luar Kawin');
+    const kandung=kids;
     let intestate=new Map();
     if(kandung.length||spouse){
-      const units=(spouse?1:0)+kandung.length+outside.length;
-      const hypothetical=units?1/units:0;
-      const outsideTotal=outside.length*hypothetical/3;
-      const remainder=1-outsideTotal;
+      const remainder=1;
       const equalKeys=[];
       if(spouse){intestate.set('spouse:'+spouse.id,{name:spouse.name+' (pasangan hidup terlama)',share:0,ref:'Pasal 852a KUHPerdata'});equalKeys.push('spouse:'+spouse.id)}
       kandung.forEach(c=>{intestate.set('child:'+c.id,{name:c.name+' (anak kandung)',share:0,ref:'Pasal 852 KUHPerdata'});equalKeys.push('child:'+c.id)});
       equalKeys.forEach(k=>intestate.get(k).share=remainder/equalKeys.length);
-      outside.forEach(c=>intestate.set('child:'+c.id,{name:c.name+' (anak luar kawin diakui)',share:hypothetical/3,ref:'Pasal 863 KUHPerdata, sepertiga bagian seandainya anak sah'}));
       if(spouse&&(spouse.order||1)>1&&kandung.some(c=>c.branch!==spouse.name)){
         const childShare=kandung.length?intestate.get('child:'+kandung[0].id).share:1;
         const cap=Math.min(childShare,1/4),spouseKey='spouse:'+spouse.id;
@@ -694,12 +668,6 @@ function calculate(system){
           warnings.push('Bagian pasangan perkawinan kedua atau berikutnya dibatasi menurut Pasal 852a KUHPerdata.');
         }
       }
-    }else if(outside.length&&(appState.fatherAlive||appState.motherAlive)){
-      outside.forEach(c=>intestate.set('child:'+c.id,{name:c.name+' (anak luar kawin diakui)',share:.5/outside.length,ref:'Pasal 863 KUHPerdata'}));
-      const parents=[appState.fatherAlive?'father':null,appState.motherAlive?'mother':null].filter(Boolean);
-      parents.forEach(k=>intestate.set(k,{name:k==='father'?'Ayah pewaris':'Ibu pewaris',share:.5/parents.length,ref:'Golongan II KUHPerdata, skenario terbatas'}));
-    }else if(outside.length){
-      outside.forEach(c=>intestate.set('child:'+c.id,{name:c.name+' (anak luar kawin diakui)',share:1/outside.length,ref:'Pasal 865 KUHPerdata'}));
     }else if(appState.fatherAlive||appState.motherAlive){
       const parents=[appState.fatherAlive?'father':null,appState.motherAlive?'mother':null].filter(Boolean);
       parents.forEach(k=>intestate.set(k,{name:k==='father'?'Ayah pewaris':'Ibu pewaris',share:1/parents.length,ref:'Golongan II KUHPerdata, saudara belum dimodelkan'}));
@@ -711,7 +679,7 @@ function calculate(system){
       let factor=0;
       if(k.startsWith('child:')){
         const child=kids.find(c=>'child:'+c.id===k);
-        factor=child&&child.status==='Luar Kawin'?.5:lpFactor;
+        factor=lpFactor;
       }else if(k==='father'||k==='mother')factor=.5;
       x.legitieme=x.share*factor;lpTotal+=x.legitieme;
     });
@@ -738,6 +706,7 @@ function calculate(system){
 }
 function renderCalcTable(){
   const result=calculate(appState.currentSystem),base=result.base;
+  if($('calcLiveBadge'))$('calcLiveBadge').textContent='Real-time dari silsilah | diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   $('activeSystemBadge').textContent=appState.currentSystem==='islam'?'Kompilasi Hukum Islam':'KUHPerdata BW';
   document.querySelectorAll('.system-btn').forEach(btn=>{
     const on=btn.dataset.sys===appState.currentSystem;
@@ -793,7 +762,7 @@ function renderHeirVerification(){
     const initials=child.name.split(/\s+/).map(x=>x[0]).join('').slice(0,2).toUpperCase();
     const div=document.createElement('div');
     div.className='bg-cream/40 p-4 rounded-xl border flex flex-col md:flex-row md:items-center justify-between gap-4';
-    div.innerHTML='<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full '+(hasEvidence(child)?'bg-green-100 text-green-800':'bg-amber-100 text-amber-800')+' flex items-center justify-center font-bold shrink-0">'+esc(initials)+'</div><div><h5 class="font-bold text-sm">'+esc(child.name)+' <span class="text-xs font-normal text-gray-500">('+(child.sex==='L'?'laki-laki':'perempuan')+', '+esc(child.status)+', cabang '+esc(child.branch)+')</span></h5><p class="text-xs font-mono">'+esc(child.cert)+'</p><p class="text-[11px] text-gray-500">'+evidenceLabel(child)+(child.fileName?' | '+esc(child.fileName):'')+(child.status==='Luar Kawin'?' | Pengakuan dicatat: '+(child.recognized?'ya':'belum'):'')+'</p></div></div><div class="flex flex-wrap gap-2"><button onclick="previewChild('+child.id+')" class="px-3 py-2 bg-white border rounded-lg text-xs font-bold">Lihat Berkas</button>'+(child.status==='Luar Kawin'?'<button onclick="openDnaModal('+child.id+')" class="px-3 py-2 bg-gold-500 text-navy-900 rounded-lg text-xs font-bold">Info Uji DNA</button>':'')+'<button onclick="removeChild('+child.id+')" class="px-3 py-2 bg-white border border-red-200 text-red-600 rounded-lg text-xs font-bold">Hapus</button></div>';
+    div.innerHTML='<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full '+(hasEvidence(child)?'bg-green-100 text-green-800':'bg-amber-100 text-amber-800')+' flex items-center justify-center font-bold shrink-0">'+esc(initials)+'</div><div><h5 class="font-bold text-sm">'+esc(child.name)+' <span class="text-xs font-normal text-gray-500">('+(child.sex==='L'?'laki-laki':'perempuan')+', '+esc(child.status)+', cabang '+esc(child.branch)+')</span></h5><p class="text-xs font-mono">'+esc(child.cert)+'</p><p class="text-[11px] text-gray-500">'+evidenceLabel(child)+(child.fileName?' | '+esc(child.fileName):'')+'</p></div></div><div class="flex flex-wrap gap-2"><button onclick="previewChild('+child.id+')" class="px-3 py-2 bg-white border rounded-lg text-xs font-bold">Lihat Berkas</button>'+'<button onclick="openUploadModal(\'child\','+child.id+')" class="px-3 py-2 '+(hasEvidence(child)?'bg-white border':'bg-gold-500 text-navy-900')+' rounded-lg text-xs font-bold">'+(hasEvidence(child)?'Ganti Berkas Akta':'Tambah Berkas Akta')+'</button>'+'<button onclick="removeChild('+child.id+')" class="px-3 py-2 bg-white border border-red-200 text-red-600 rounded-lg text-xs font-bold">Hapus</button></span></div>';
     list.appendChild(div);
   });
   $('heirRecapCount').textContent=appState.children.length+' anak tercatat';
@@ -831,7 +800,7 @@ function submitAddNode(){
   }else{
     if(!appState.spouses.length)return showToast('Tambahkan pasangan atau cabang terlebih dahulu.','error');
     const fd=fileData($('nodeFileInput'));
-    appState.children.push({id:Date.now(),name,branch:$('nodeBranchSelect').value,sex:$('nodeSexSelect').value,status:$('nodeStatusSelect').value,recognized:$('nodeRecognized').checked,cert:$('nodeCertInput').value.trim()||'Nomor dokumen belum diisi',...fd});
+    appState.children.push({id:Date.now(),name,branch:$('nodeBranchSelect').value,sex:$('nodeSexSelect').value,status:$('nodeStatusSelect').value,cert:$('nodeCertInput').value.trim()||'Nomor dokumen belum diisi',...fd});
   }
   closeModal('addNodeModal');$('nodeNameInput').value='';renderAll();showToast('Data ditambahkan dan simulasi dihitung ulang.','success');
 }
@@ -849,19 +818,36 @@ function submitAddHeir(){
   const name=$('newHeirName').value.trim(),cert=$('newHeirCert').value.trim();
   if(!name||!cert)return showToast('Nama dan nomor dokumen wajib diisi.','error');
   const fd=fileData($('newHeirFile'));
-  appState.children.push({id:Date.now(),name,branch:$('newHeirBranch').value,sex:$('newHeirSex').value,status:$('newHeirStatus').value,recognized:$('newHeirRecognized').checked,cert,...fd});
+  appState.children.push({id:Date.now(),name,branch:$('newHeirBranch').value,sex:$('newHeirSex').value,status:$('newHeirStatus').value,cert,...fd});
   closeModal('addHeirModal');renderAll();showToast('Ahli waris ditambahkan dan alasan masuk atau tidak masuk hitungan ditampilkan.','success');
 }
-function openUploadModal(){updateSelectOptions();openModal('uploadDocModal')}
+let uploadTarget={type:'child',id:null};
+function uploadRecord(type,id){
+  const list=type==='spouse'?appState.spouses:type==='asset'?appState.assets:appState.children;
+  return list.find(x=>x.id===id);
+}
+function openUploadModal(type='child',id=null){
+  if(id===null){const first=appState.children.find(c=>!hasEvidence(c))||appState.children[0];if(!first)return showToast('Belum ada data yang dapat diberi berkas susulan.','error');id=first.id}
+  const record=uploadRecord(type,id);if(!record)return;
+  uploadTarget={type,id};
+  $('uploadDocTitle').textContent=hasEvidence(record)?'Ganti Berkas Akta':'Tambah Berkas Akta Menyusul';
+  $('uploadTargetLabel').textContent=record.name;
+  $('uploadCertNumber').value='';
+  $('uploadFileInput').value='';
+  const defaults={child:'Akta Kelahiran',spouse:'Akta Nikah',asset:'Dokumen lain'};
+  $('uploadDocType').value=defaults[type]||'Dokumen lain';
+  openModal('uploadDocModal');
+}
 function submitUploadDoc(){
-  const child=appState.children.find(c=>c.id===Number($('uploadHeirSelect').value));
+  const record=uploadRecord(uploadTarget.type,uploadTarget.id);
   const cert=$('uploadCertNumber').value.trim(),fd=fileData($('uploadFileInput'));
-  if(!child||!cert)return showToast('Pilih ahli waris dan isi nomor dokumen.','error');
-  if(fd.evidence!=='attached')return showToast('Pilih berkas agar status sesi berubah.','error');
-  if(child.fileUrl)URL.revokeObjectURL(child.fileUrl);
-  Object.assign(child,fd,{cert:$('uploadDocType').value+' '+cert});
-  if($('uploadRecognized').checked)child.recognized=true;
-  closeModal('uploadDocModal');renderAll();showToast('Berkas terlampir pada sesi. Keaslian dokumen belum diverifikasi instansi.','success');
+  if(!record)return showToast('Data tujuan tidak ditemukan.','error');
+  if(!cert)return showToast('Isi nomor akta atau dokumen.','error');
+  if(fd.evidence!=='attached')return showToast('Pilih berkas akta agar status dan hitungan berubah.','error');
+  if(record.fileUrl)URL.revokeObjectURL(record.fileUrl);
+  Object.assign(record,fd,{cert:$('uploadDocType').value+' '+cert,specimenKind:uploadTarget.type==='child'?'birth':uploadTarget.type==='spouse'?'marriage':record.specimenKind});
+  closeModal('uploadDocModal');renderAll();
+  showToast('Berkas susulan terlampir. Silsilah, rekap, dan hasil simulasi sudah diperbarui real-time. Keaslian dokumen belum diverifikasi instansi.','success');
 }
 const birthDetails={
   'Budi Wijaya':{nik:'3171********0001',place:'Jakarta',date:'12 Maret 1995',time:'08.15 WIB',order:'Anak pertama',hospital:'RS Contoh Sehat Jakarta'},
@@ -1096,7 +1082,7 @@ function summaryDocument(system=appState.currentSystem){
        ]}},
       {heading:'Hasil Pembagian Simulasi',paragraphs:['Persentase dihitung dari dasar sebelum wasiat. Pihak yang belum memenuhi syarat berkas atau model tetap ditampilkan agar alasannya dapat diperiksa.'],
        table:{headers:['Penerima','Bagian','Nilai','Dasar atau Keterangan'],widths:[0.25,0.13,0.22,0.40],rows:r.rows.map(x=>[x.name,pct(x.share),money(x.value),x.ref])}},
-      {heading:'Peringatan dan Batas Model',bullets:[...r.warnings,'Data contoh atau masukan sesi belum diverifikasi Dukcapil, BPN, bank, pengadilan, atau instansi penerbit dokumen.','Rezim hukum tidak bebas dipilih hanya untuk memperoleh hasil yang lebih besar. Agama pewaris, status perkawinan, perjanjian perkawinan, hibah, pengakuan anak, dan putusan pengadilan dapat mengubah hasil.','Hukum adat, saudara pewaris, ahli waris pengganti, dan penghalang waris belum dimodelkan secara lengkap.'],
+      {heading:'Peringatan dan Batas Model',bullets:[...r.warnings,'Data contoh atau masukan sesi belum diverifikasi Dukcapil, BPN, bank, pengadilan, atau instansi penerbit dokumen.','Rezim hukum tidak bebas dipilih hanya untuk memperoleh hasil yang lebih besar. Agama pewaris, status perkawinan, perjanjian perkawinan, hibah, dan putusan pengadilan dapat mengubah hasil.','Hukum adat, saudara pewaris, ahli waris pengganti, dan penghalang waris belum dimodelkan secara lengkap.'],
        callouts:[{title:'Status hasil',body:'Dokumen ini bukan penetapan ahli waris, nasihat hukum final, penilaian aset, atau alat bukti. Periksa dokumen asli dan konsultasikan hasil ini kepada Notaris, Advokat, mediator, atau pengadilan yang berwenang sebelum mengambil tindakan.',warning:true}]}
     ]
   };
@@ -1124,7 +1110,7 @@ function draftDocument(result=calculate(appState.currentSystem)){
 function requestsDocument(){
   return{
     title:'Rekap Permintaan Sesi',
-    subtitle:'Daftar permintaan konsultasi, informasi DNA, dan persetujuan kolektif yang tersimpan di browser.',
+    subtitle:'Daftar permintaan konsultasi dan persetujuan kolektif yang tersimpan di browser.',
     meta:documentMeta([['Jumlah permintaan',String(appState.requests.length)],['Status pengiriman','Belum terkirim keluar browser']]),
     sections:[{heading:'Daftar Permintaan',
       table:{headers:['Nomor','Permintaan','Rincian','Waktu dan Status'],widths:[0.16,0.25,0.37,0.22],rows:appState.requests.length?appState.requests.map(r=>[r.id,r.title,r.details,r.createdAt+'. '+r.status]):[['-','Belum ada permintaan','Belum ada permintaan pada sesi ini.','-']]},
@@ -1480,16 +1466,6 @@ function submitConsultation(){
   const req=addRequest('konsultasi',consultTarget,'Pemohon '+name+', kontak '+phone+'. Kebutuhan: '+notes);
   closeModal('consultModal');showToast('Permintaan '+req.id+' tersimpan di sesi dan belum terkirim.','success');
 }
-function openDnaModal(childId){
-  const child=appState.children.find(c=>c.id===childId);
-  $('dnaSubject').value=child?child.name:'';openModal('dnaModal');
-}
-function submitDnaRequest(){
-  const subject=$('dnaSubject').value.trim(),name=$('dnaName').value.trim(),contact=$('dnaContact').value.trim();
-  if(!subject||!name||contact.replace(/\D/g,'').length<9)return showToast('Subjek, nama pemohon, dan kontak wajib diisi.','error');
-  const req=addRequest('dna','Permintaan informasi uji DNA','Subjek '+subject+', pemohon '+name+', kontak '+contact+', rujukan '+$('dnaLab').value+'.');
-  closeModal('dnaModal');showToast('Permintaan '+req.id+' tersimpan di sesi dan belum terkirim ke laboratorium.','success');
-}
 async function joinMediation(){
   if(mediaStream)return showToast('Simulasi lokal sudah aktif.');
   try{
@@ -1550,8 +1526,8 @@ async function downloadDraftAgreement(){await downloadPdf('LEGASI-Draf-Kesepakat
 const infoContent={
   compliance:{title:'Peta Kepatuhan Hukum dan Batas Prototipe',body:`
     <div class="bg-cream border rounded-xl p-4"><strong>Peran platform.</strong> Fasilitator teknologi dan edukasi. Platform tidak menetapkan ahli waris, mengesahkan dokumen, membuat akta, atau memutus sengketa.</div>
-    <p><strong>KHI.</strong> Simulasi terbatas memakai Pasal 171 sampai 180, 186, 192, 193, 195, dan 209 KHI. Anak laki-laki dan perempuan bersama memakai perbandingan 2 berbanding 1. Janda memperoleh seperdelapan bila ada anak dan seperempat bila tidak ada anak. Wasiat dan wasiat wajibah dibatasi sepertiga kecuali persetujuan yang sah dicatat sebagai asumsi. Ahli waris pengganti, saudara, dan penghalang waris belum dimodelkan.</p>
-    <p><strong>KUHPerdata.</strong> Simulasi terbatas memakai Pasal 852, 852a, 863, 865, dan 913 sampai 916. Anak kandung sama rata, pasangan hidup terlama disamakan dengan anak sah dengan batas perkawinan berikutnya, anak luar kawin yang diakui memperoleh bagian terbatas, dan wasiat dibatasi legitieme portie.</p>
+    <p><strong>KHI.</strong> Simulasi terbatas memakai Pasal 171 sampai 180, 192, 193, 195, dan 209 KHI. Anak laki-laki dan perempuan bersama memakai perbandingan 2 berbanding 1. Janda memperoleh seperdelapan bila ada anak dan seperempat bila tidak ada anak. Wasiat dan wasiat wajibah dibatasi sepertiga kecuali persetujuan yang sah dicatat sebagai asumsi. Ahli waris pengganti, saudara, dan penghalang waris belum dimodelkan.</p>
+    <p><strong>KUHPerdata.</strong> Simulasi terbatas memakai Pasal 852, 852a, dan 913 sampai 916. Anak kandung sama rata, pasangan hidup terlama disamakan dengan anak sah dengan batas perkawinan berikutnya, dan wasiat dibatasi legitieme portie.</p>
     <p><strong>Harta bersama.</strong> Pemisahan awal merujuk Pasal 35 sampai 37 UU Perkawinan dan, untuk konteks Islam, Pasal 94 serta 96 KHI. Perjanjian perkawinan dan riwayat perolehan tiap aset tetap harus diperiksa.</p>
     <p><strong>Notaris dan Advokat.</strong> Direktori adalah ilustrasi. Layanan produksi harus memverifikasi pengangkatan Notaris, wilayah jabatan, kartu Advokat, berita acara sumpah, sertifikat mediator, konflik kepentingan, dan perjanjian jasa.</p>
     <p><strong>Mediasi.</strong> Draf luar pengadilan adalah kesepakatan perdamaian. Akta Perdamaian diperoleh melalui pengadilan sesuai Pasal 36 PERMA Nomor 1 Tahun 2016.</p>
@@ -1566,7 +1542,7 @@ const infoContent={
   terms:{title:'Syarat Layanan Prototipe',body:`
     <p>Prototipe disediakan untuk presentasi, edukasi, dan pengujian konsep. Hasil simulasi bukan nasihat hukum final, penetapan ahli waris, penilaian aset, atau jaminan bahwa dokumen asli sah.</p>
     <p>Pengguna bertanggung jawab atas kebenaran data dan kewenangan memasukkan dokumen. Jangan memasukkan data pihak lain tanpa dasar yang sah.</p>
-    <p>Direktori profesional adalah ilustrasi dan bukan penawaran jasa. Permintaan konsultasi, DNA, dan persetujuan hanya tersimpan di sesi browser.</p>
+    <p>Direktori profesional adalah ilustrasi dan bukan penawaran jasa. Permintaan konsultasi dan persetujuan hanya tersimpan di sesi browser.</p>
     <p>Biaya produksi belum ditetapkan. Honorarium Notaris, Advokat, mediator, laboratorium, pajak, dan biaya pengadilan berada di luar prototipe dan harus disepakati tertulis dengan penyedia masing-masing.</p>
     <p>Sebelum layanan produksi, pengelola wajib menetapkan identitas badan, kontak, wilayah layanan, standar verifikasi, keamanan, retensi, pengaduan, dan mekanisme penyelesaian sengketa.</p>`},
   dataRights:{title:'Akses, Koreksi, Ekspor, dan Penghapusan Data Sesi',body:`
