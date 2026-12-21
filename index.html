@@ -196,7 +196,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
           </div>
           <div id="manualEstateWrap" class="text-xs space-y-2">
             <label class="block font-semibold">Total harta warisan keseluruhan (Rp)
-              <input id="manualEstateInput" type="number" min="0" step="1000000" value="900000000" oninput="updateManualEstate(this.value)" class="mt-1 w-full border rounded-xl p-3 text-base font-bold">
+              <input id="manualEstateInput" type="text" inputmode="numeric" autocomplete="off" value="900.000.000" placeholder="1.000.000" oninput="formatMoneyInput(this);updateManualEstate(this.value)" class="money-input mt-1 w-full border rounded-xl p-3 text-base font-bold">
             </label>
             <p class="text-gray-500">Isi total harta peninggalan yang akan dihitung sebelum biaya jenazah, utang, dan wasiat. Bila ada harta bersama, pastikan separuh hak pasangan sudah dipisahkan terlebih dahulu.</p>
           </div>
@@ -210,8 +210,8 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
         <div class="bg-white rounded-2xl p-5 border space-y-4">
           <h4 class="font-bold text-sm text-navy-800">Pengurang dan Wasiat</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <label>Biaya pengurusan jenazah (Rp)<input id="funeralInput" type="number" min="0" value="0" oninput="updateEstateSetting('funeral',this.value)" class="mt-1 w-full border rounded-xl p-2.5"></label>
-            <label>Utang pewaris (Rp)<input id="debtInput" type="number" min="0" value="0" oninput="updateEstateSetting('debts',this.value)" class="mt-1 w-full border rounded-xl p-2.5"></label>
+            <label>Biaya pengurusan jenazah (Rp)<input id="funeralInput" type="text" inputmode="numeric" autocomplete="off" value="0" placeholder="1.000.000" oninput="formatMoneyInput(this);updateEstateSetting('funeral',this.value)" class="money-input mt-1 w-full border rounded-xl p-2.5"></label>
+            <label>Utang pewaris (Rp)<input id="debtInput" type="text" inputmode="numeric" autocomplete="off" value="0" placeholder="1.000.000" oninput="formatMoneyInput(this);updateEstateSetting('debts',this.value)" class="money-input mt-1 w-full border rounded-xl p-2.5"></label>
           </div>
           <div>
             <div class="flex justify-between text-xs"><label for="wasiatSlider" class="font-semibold">Alokasi wasiat atau wasiat wajibah</label><span id="wasiatPctText" class="font-bold"></span></div>
@@ -440,7 +440,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
       <label class="block">Nomor dokumen kepemilikan<input id="newAssetCert" class="mt-1 w-full border rounded-xl p-2.5"></label>
       <label class="block">Kategori<select id="newAssetCat" onchange="toggleAssetBranch()" class="mt-1 w-full border rounded-xl p-2.5"><option value="Harta Bersama">Harta bersama</option><option value="Harta Bawaan">Harta bawaan pewaris</option></select></label>
       <label id="assetBranchWrap" class="block">Cabang perkawinan pemilik bersama<select id="newAssetBranch" class="mt-1 w-full border rounded-xl p-2.5"></select></label>
-      <label class="block">Nilai estimasi (Rp)<input id="newAssetVal" type="number" min="0" class="mt-1 w-full border rounded-xl p-2.5"></label>
+      <label class="block">Nilai estimasi (Rp)<input id="newAssetVal" type="text" inputmode="numeric" autocomplete="off" placeholder="1.000.000" oninput="formatMoneyInput(this)" class="money-input mt-1 w-full border rounded-xl p-2.5"></label>
       <label class="block">Berkas dokumen<input id="newAssetFile" type="file" accept="image/*,.pdf" class="mt-1 w-full border rounded-xl p-2.5"></label>
       <p class="text-[11px] text-gray-500">Tanpa berkas, aset berstatus dinyatakan pengguna dan tidak masuk hitungan.</p>
     </div>
@@ -548,6 +548,16 @@ let currentNodeType='child',consultTarget='',unlockTargetId=null,unlockedText=''
 let mediaStream=null,mediationStartedAt=null,mediationTimerId=null;
 const $=id=>document.getElementById(id);
 const money=n=>'Rp '+Math.round(Number(n)||0).toLocaleString('id-ID');
+function parseMoney(value){return Math.max(0,Number(String(value??'').replace(/[^0-9]/g,''))||0)}
+function formatMoneyValue(value){return parseMoney(value).toLocaleString('id-ID')}
+function formatMoneyInput(input){
+  const digitsBefore=input.value.slice(0,input.selectionStart||input.value.length).replace(/[^0-9]/g,'').length;
+  const raw=input.value.replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'');
+  input.value=raw?Number(raw).toLocaleString('id-ID'):'';
+  let pos=0,seen=0;
+  while(pos<input.value.length&&seen<digitsBefore){if(/[0-9]/.test(input.value[pos]))seen++;pos++}
+  try{input.setSelectionRange(pos,pos)}catch(e){}
+}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hasEvidence=x=>x.evidence==='sample'||x.evidence==='attached';
 const evidenceLabel=x=>x.evidence==='sample'?'Berkas contoh demo':x.evidence==='attached'?'Berkas terlampir di sesi':'Belum ada berkas';
@@ -782,7 +792,7 @@ function renderCalcTable(){
 }
 function setLegalSystem(sys){appState.currentSystem=sys;renderCalcTable();showToast('Simulasi diperbarui ke '+(sys==='islam'?'KHI':'BW')+'. Batas skenario tetap ditampilkan.')}
 function updateEstateSetting(key,value){
-  if(key==='funeral'||key==='debts')appState[key]=Math.max(0,Number(value)||0);else appState[key]=!!value;
+  if(key==='funeral'||key==='debts')appState[key]=parseMoney(value);else appState[key]=!!value;
   renderCalcTable();
 }
 function updateWasiatSlider(value){appState.wasiatPct=Math.max(0,Math.min(100,Number(value)||0));renderCalcTable()}
@@ -807,7 +817,7 @@ function setEstateMode(mode){
   appState.estateMode=mode;renderEstateMode();renderCalcTable();
   showToast(mode==='manual'?'Mode gratis aktif. Masukkan total harta warisan secara manual.':'Mode premium aktif. Total harta dihitung otomatis dari inventaris aset.','success');
 }
-function updateManualEstate(value){appState.manualEstate=Math.max(0,Number(value)||0);appState.estateMode='manual';renderEstateMode();renderCalcTable()}
+function updateManualEstate(value){appState.manualEstate=parseMoney(value);appState.estateMode='manual';renderEstateMode();renderCalcTable()}
 function activatePremiumDemo(){appState.premiumDemo=true;appState.estateMode='auto';renderEstateMode();renderCalcTable();showToast('Demo premium aktif. Inventaris aset otomatis terbuka untuk presentasi, tanpa pembayaran nyata.','success')}
 function renderAssetTable(){
   const tbody=$('assetTableBody');tbody.innerHTML='';
@@ -870,7 +880,7 @@ function submitAddNode(){
 function openAddAssetModal(){updateSelectOptions();toggleAssetBranch();openModal('addAssetModal')}
 function toggleAssetBranch(){$('assetBranchWrap').classList.toggle('hidden',$('newAssetCat').value!=='Harta Bersama')}
 function submitAddAsset(){
-  const name=$('newAssetName').value.trim(),cert=$('newAssetCert').value.trim(),val=Number($('newAssetVal').value);
+  const name=$('newAssetName').value.trim(),cert=$('newAssetCert').value.trim(),val=parseMoney($('newAssetVal').value);
   if(!name||!cert||!(val>0))return showToast('Nama, nomor dokumen, dan nilai lebih dari nol wajib diisi.','error');
   const fd=fileData($('newAssetFile'));
   appState.assets.push({id:Date.now(),name,cert,cat:$('newAssetCat').value,branch:$('newAssetCat').value==='Harta Bersama'?$('newAssetBranch').value:'',val,...fd,flag:''});
@@ -1625,7 +1635,7 @@ function resetSessionData(){
   leaveMediation();
   [...appState.spouses,...appState.children,...appState.assets].forEach(x=>{if(x.fileUrl)URL.revokeObjectURL(x.fileUrl)});
   appState=structuredClone(initialState);
-  $('fatherAlive').checked=false;$('motherAlive').checked=false;$('funeralInput').value=0;$('debtInput').value=0;$('wasiatSlider').value=0;$('wasiatConsent').checked=false;$('manualEstateInput').value=900000000;
+  $('fatherAlive').checked=false;$('motherAlive').checked=false;$('funeralInput').value=0;$('debtInput').value=0;$('wasiatSlider').value=0;$('wasiatConsent').checked=false;$('manualEstateInput').value='900.000.000';
   $('mediationChat').innerHTML='<p class="text-gray-400">Belum ada catatan.</p>';
   document.querySelectorAll('input[type="file"]').forEach(i=>i.value='');
   $('pdpCheckbox').checked=false;$('pdpCheckbox').dispatchEvent(new Event('change'));
@@ -1656,7 +1666,7 @@ function endTour(){$('tourOverlay').classList.add('hidden')}
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));endTour()}
 });
-window.addEventListener('DOMContentLoaded',()=>{renderAll();switchTab('beranda');refreshIcons()});
+window.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.money-input').forEach(input=>{formatMoneyInput(input);input.addEventListener('blur',()=>{input.value=formatMoneyValue(input.value)})});renderAll();switchTab('beranda');refreshIcons()});
 </script>
 </body>
 </html>
