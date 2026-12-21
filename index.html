@@ -202,7 +202,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   </div>
 
 <div class="space-y-4">
-  <div><h3 class="text-2xl font-serif font-bold text-navy-800">Biaya Langganan Tools</h3><p class="text-xs text-gray-500">Harga berikut hanya untuk tools inventaris aset. Vault Wasiat mempunyai langganan terpisah.</p></div>
+  <div><h3 class="text-2xl font-serif font-bold text-navy-800">Biaya Langganan Tools</h3><p class="text-xs text-gray-500">Harga berikut hanya untuk tools inventaris aset. Inventaris wajib ditinjau setiap 2 bulan agar nilainya mutakhir. Vault Wasiat mempunyai langganan terpisah.</p></div>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
     <div class="bg-white p-6 rounded-3xl border shadow-sm">
       <div class="flex items-start justify-between gap-3"><h4 class="text-2xl font-bold text-navy-900">Starter</h4><span class="bg-navy-800 text-white text-xs font-bold px-3 py-1.5 rounded-full">Gratis</span></div>
@@ -349,6 +349,33 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
         <button onclick="openUploadModal()" class="px-4 py-2 bg-white border font-bold rounded-xl text-xs">Lampirkan Berkas Susulan</button>
       </div>
     </div>
+    <div class="bg-cream border border-gold-500/50 rounded-2xl p-5 space-y-4">
+  <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+    <div>
+      <h4 class="font-serif font-bold text-lg text-navy-900">Peninjauan Inventaris Aset Setiap 2 Bulan</h4>
+      <p class="text-xs text-gray-600 mt-1">Starter gratis cukup mengonfirmasi tidak ada perubahan atau memperbarui nilai yang berubah. Plus dan Pro tetap berlangganan bulanan, dengan pengingat peninjauan data setiap 2 bulan.</p>
+    </div>
+    <span id="inventoryReviewBadge" class="text-[10px] bg-green-100 text-green-800 px-2.5 py-1 rounded font-bold w-fit">Data Mutakhir</span>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Terakhir ditinjau</p><p id="inventoryLastReview" class="font-bold text-sm mt-1"></p></div>
+    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Peninjauan berikutnya</p><p id="inventoryNextReview" class="font-bold text-sm mt-1"></p></div>
+    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Masa toleransi</p><p class="font-bold text-sm mt-1">30 hari sejak jatuh tempo</p></div>
+    <div class="bg-white border rounded-xl p-3"><p class="text-gray-500">Status inventaris</p><p id="inventoryReviewStatus" class="font-bold text-sm mt-1"></p></div>
+  </div>
+  <div class="bg-white border rounded-xl p-3 text-xs space-y-1">
+    <p><strong>Pengingat:</strong> 14 hari sebelum jatuh tempo, pada hari jatuh tempo, lalu 7 dan 30 hari sesudahnya melalui email dan notifikasi akun.</p>
+    <p><strong>Setelah masa toleransi:</strong> inventaris ditangguhkan menjadi hanya-baca dan tidak masuk hitungan otomatis demi keamanan dan akurasi. Data tidak langsung dihapus.</p>
+    <p class="text-gray-500">Penghapusan permanen hanya setelah 12 bulan tidak aktif, pemberitahuan berulang, dan kesempatan mengunduh arsip PDF.</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <button onclick="confirmInventoryReview()" class="px-4 py-2.5 bg-navy-800 text-gold-500 rounded-xl text-xs font-bold">Tidak Ada Perubahan, Konfirmasi</button>
+    <button onclick="confirmInventoryReview(true)" class="px-4 py-2.5 bg-gold-500 text-navy-900 rounded-xl text-xs font-bold">Sudah Saya Perbarui</button>
+    <button onclick="exportSessionPdf()" class="px-4 py-2.5 bg-white border rounded-xl text-xs font-bold">Unduh Arsip Inventaris PDF</button>
+    <button onclick="simulateInventoryReview('grace')" class="px-4 py-2.5 bg-white border rounded-xl text-xs font-bold">Simulasikan Masa Toleransi</button>
+    <button onclick="simulateInventoryReview('suspended')" class="px-4 py-2.5 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-bold">Simulasikan Ditangguhkan</button>
+  </div>
+</div>
     <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl text-xs text-blue-900"><strong>Batas bukti:</strong> nomor dokumen yang diketik dan berkas yang dipilih belum membuktikan keaslian atau kepemilikan. Pemeriksaan tetap perlu dilakukan pada dokumen asli dan instansi penerbit, misalnya BPN, Dukcapil, bank, atau pengadilan sesuai jenis dokumen.</div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="bg-navy-900 text-white p-4 rounded-xl"><span class="text-[10px] bg-gold-500 text-navy-900 px-2 py-0.5 rounded font-bold">Langkah 1</span><h4 class="font-serif font-bold mt-2">Harta Bawaan</h4><p class="text-xs text-gray-300">Masuk harta peninggalan setelah bukti sesi lengkap.</p><p id="step1Val" class="font-bold text-gold-500 mt-3"></p></div>
@@ -813,7 +840,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
 </div>
 <script>
 const initialState={
-  pdpAccepted:false,currentSystem:'islam',fatherAlive:false,motherAlive:false,funeral:0,debts:0,wasiatPct:0,wasiatConsent:false,estateMode:'manual',manualEstate:900000000,premiumDemo:false,inventoryPlan:'starter',vaultPlan:{active:false,freeFacilitator:false,expiry:null},accountTransfer:null,account:null,accountPrefs:{twoFactor:false,personalizedAds:true,notifyEmail:true,notifyWhatsapp:false,notifyPromo:true},
+  pdpAccepted:false,currentSystem:'islam',fatherAlive:false,motherAlive:false,funeral:0,debts:0,wasiatPct:0,wasiatConsent:false,estateMode:'manual',manualEstate:900000000,premiumDemo:false,inventoryPlan:'starter',vaultPlan:{active:false,freeFacilitator:false,expiry:null},accountTransfer:null,inventoryReview:{status:'active',lastReview:new Date().toISOString()},account:null,accountPrefs:{twoFactor:false,personalizedAds:true,notifyEmail:true,notifyWhatsapp:false,notifyPromo:true},
   spouses:[
     {id:1,name:'Siti Aminah',order:1,cert:'Akta Nikah contoh 001/1993',evidence:'sample',specimenKind:'marriage',fileName:'contoh-akta-nikah-siti-aminah.pdf',fileUrl:'',fileType:'application/pdf'},
     {id:2,name:'Dewi Lestari',order:2,cert:'Akta Nikah contoh 002/2001',evidence:'sample',specimenKind:'marriage',fileName:'contoh-akta-nikah-dewi-lestari.pdf',fileUrl:'',fileType:'application/pdf'}
@@ -1099,7 +1126,7 @@ function updateEstateSetting(key,value){
 function updateWasiatSlider(value){appState.wasiatPct=Math.max(0,Math.min(100,Number(value)||0));renderCalcTable()}
 
 function inventoryAssetTotal(){return appState.assets.reduce((sum,a)=>sum+(Number(a.value)||0),0)}
-function inventoryAutoAllowed(){return appState.inventoryPlan!=='starter'||inventoryAssetTotal()<50000000}
+function inventoryAutoAllowed(){return appState.inventoryReview.status!=='suspended'&&(appState.inventoryPlan!=='starter'||inventoryAssetTotal()<50000000)}
 function inventoryPlanLabel(){return appState.inventoryPlan==='plus'?'Plus Rp49.000/bln':appState.inventoryPlan==='pro'?'Pro mulai Rp149.000/bln':'Starter Gratis'}
 
 const checkoutCatalog={
@@ -1170,6 +1197,32 @@ function confirmCheckoutPayment(){
   },900);
 }
 function cancelCheckout(){pendingCheckout=null;closeCheckout();showToast('Transaksi pembayaran dibatalkan. Paket belum berubah.','success')}
+
+function inventoryReviewDates(){
+  const last=new Date(appState.inventoryReview.lastReview);
+  const next=new Date(last);next.setMonth(next.getMonth()+2);
+  return{last,next};
+}
+function renderInventoryReview(){
+  if(!$('inventoryReviewBadge'))return;
+  const{last,next}=inventoryReviewDates();const status=appState.inventoryReview.status;
+  $('inventoryLastReview').textContent=formatPlanDate(last);
+  $('inventoryNextReview').textContent=formatPlanDate(next);
+  $('inventoryReviewStatus').textContent=status==='suspended'?'Ditangguhkan, hanya-baca':status==='grace'?'Masa toleransi 30 hari':'Aktif dan mutakhir';
+  $('inventoryReviewBadge').textContent=status==='suspended'?'Inventaris Ditangguhkan':status==='grace'?'Perlu Ditinjau':'Data Mutakhir';
+  $('inventoryReviewBadge').className='text-[10px] px-2.5 py-1 rounded font-bold w-fit '+(status==='suspended'?'bg-red-100 text-red-700':status==='grace'?'bg-amber-100 text-amber-800':'bg-green-100 text-green-800');
+}
+function confirmInventoryReview(updated=false){
+  appState.inventoryReview={status:'active',lastReview:new Date().toISOString()};
+  renderInventoryReview();renderEstateMode();renderCalcTable();
+  showToast(updated?'Pembaruan inventaris dicatat. Peninjauan berikutnya 2 bulan lagi.':'Konfirmasi tidak ada perubahan dicatat. Peninjauan berikutnya 2 bulan lagi.','success');
+}
+function simulateInventoryReview(status){
+  appState.inventoryReview.status=status;
+  if(status==='suspended')appState.estateMode='manual';
+  renderInventoryReview();renderEstateMode();renderCalcTable();
+  showToast(status==='grace'?'Inventaris masuk masa toleransi 30 hari. Segera konfirmasi atau perbarui data.':'Inventaris ditangguhkan menjadi hanya-baca dan tidak masuk hitungan otomatis. Data belum dihapus.','error');
+}
 function chooseInventoryPlan(plan){
   appState.inventoryPlan=plan;appState.premiumDemo=plan!=='starter';
   if(plan!=='starter')appState.estateMode='auto';
@@ -1198,7 +1251,7 @@ function renderEstateMode(){
   $('premiumWrap').classList.toggle('hidden',manual&&inventoryAutoAllowed());
   $('planBadge').textContent=inventoryPlanLabel();
   $('planBadge').className='text-[10px] px-2.5 py-1 rounded font-bold '+(appState.premiumDemo?'bg-navy-800 text-gold-500':'bg-green-100 text-green-800');
-  $('premiumLockText').textContent=inventoryAutoAllowed()?'Inventaris otomatis terbuka untuk paket '+inventoryPlanLabel():'Total aset mencapai Rp50.000.000 atau lebih, pilih Plus atau Pro';
+  $('premiumLockText').textContent=appState.inventoryReview.status==='suspended'?'Inventaris ditangguhkan, tinjau data di Rekapitulasi untuk mengaktifkan lagi':inventoryAutoAllowed()?'Inventaris otomatis terbuka untuk paket '+inventoryPlanLabel():'Total aset mencapai Rp50.000.000 atau lebih, pilih Plus atau Pro';
   $('premiumStatus').textContent=inventoryAutoAllowed()?'Paket '+inventoryPlanLabel()+' aktif. Total harta dihitung otomatis dari inventaris aset.':'Starter hanya gratis untuk total aset kurang dari Rp50.000.000. Pilih Plus Rp49.000 per bulan atau Pro mulai Rp149.000 per bulan.';
   $('premiumDemoBtn').textContent=appState.premiumDemo?'Demo Premium Sudah Aktif':'Aktifkan Demo Plus Rp49.000/bln';
 }
@@ -2119,7 +2172,7 @@ function renderAccount(){
   $('profilePhone').value=a?(a.phone||''):'';$('profileCity').value=a?(a.city||''):'';
   $('accountStatusText').textContent=a?'Masuk sebagai akun sesi':'Tamu';
   $('accountPackageText').textContent='Inventaris '+inventoryPlanLabel()+', Vault '+(appState.vaultPlan.active?'aktif sampai '+formatPlanDate(appState.vaultPlan.expiry):'belum berlangganan');
-  $('subscriptionStatus').textContent='Inventaris aset: '+inventoryPlanLabel()+'. Vault Wasiat: '+(appState.vaultPlan.active?'aktif sampai '+formatPlanDate(appState.vaultPlan.expiry)+', perpanjang Rp50.000 tiap 2 bulan.':'belum aktif, Rp50.000 per 2 bulan.');
+  $('subscriptionStatus').textContent='Inventaris aset: '+inventoryPlanLabel()+'. Peninjauan inventaris berikutnya '+formatPlanDate(inventoryReviewDates().next)+'. Vault Wasiat: '+(appState.vaultPlan.active?'aktif sampai '+formatPlanDate(appState.vaultPlan.expiry)+', perpanjang Rp50.000 tiap 2 bulan.':'belum aktif, Rp50.000 per 2 bulan.');
   $('twoFactorToggle').checked=!!appState.accountPrefs.twoFactor;
   $('personalizedAdsToggle').checked=!!appState.accountPrefs.personalizedAds;
   $('notifyEmailToggle').checked=!!appState.accountPrefs.notifyEmail;
@@ -2205,7 +2258,7 @@ function acceptAccountTransfer(){
 }
 function deleteDemoAccount(){appState.account=null;appState.premiumDemo=false;appState.inventoryPlan='starter';appState.vaultPlan={active:false,freeFacilitator:false,expiry:null};appState.estateMode='manual';closeModal('accountSettingsModal');renderAccount();renderAll();showToast('Akun contoh dihapus dari sesi browser ini.','success')}
 
-window.addEventListener('DOMContentLoaded',()=>{startHeroRotation();startAds();renderAccount();renderVaultPlan();document.querySelectorAll('.money-input').forEach(input=>{formatMoneyInput(input);input.addEventListener('blur',()=>{input.value=formatMoneyValue(input.value)})});renderAll();switchTab('beranda');refreshIcons()});
+window.addEventListener('DOMContentLoaded',()=>{startHeroRotation();startAds();renderAccount();renderVaultPlan();renderInventoryReview();document.querySelectorAll('.money-input').forEach(input=>{formatMoneyInput(input);input.addEventListener('blur',()=>{input.value=formatMoneyValue(input.value)})});renderAll();switchTab('beranda');refreshIcons()});
 </script>
 </body>
 </html>
