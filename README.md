@@ -17,7 +17,8 @@ Prototipe interaktif fasilitator penyelesaian waris untuk presentasi dan penguji
 4. Vault ringkasan salinan wasiat terenkripsi lokal AES-GCM dengan kata sandi pengguna, hash SHA-256, unduhan terenkripsi, dan dekripsi.
 5. Simulasi mediasi lokal dengan kamera dan mikrofon perangkat, catatan poin, serta unduhan draf kesepakatan PDF.
 6. Formulir permintaan konsultasi, informasi DNA, dan persetujuan kolektif yang tersimpan di sesi browser.
-7. Panduan tur, kebijakan privasi prototipe, syarat layanan, ekspor JSON, unduhan PDF, dan penghapusan data sesi.
+7. Panduan tur, ekspor JSON, unduhan PDF, dan penghapusan data sesi.
+8. Pusat Kebijakan bergaya korporat pada folder `kebijakan`, berisi Kebijakan Pengguna, Kebijakan Privasi, Syarat Layanan, Kebijakan Platform, Keamanan Data, Transparansi Kalkulator, serta Pengaduan dan Hak Data. Seluruhnya draf prototipe versi 0.1 dan belum berlaku untuk produksi.
 
 ## Batas hukum dan teknis
 

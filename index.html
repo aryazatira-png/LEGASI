@@ -34,8 +34,10 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
         <p><strong>Hasil simulasi:</strong> perhitungan berbasis aturan untuk edukasi dan diskusi awal, bukan penetapan ahli waris, nasihat hukum final, atau alat bukti.</p>
       </div>
       <div class="flex flex-wrap gap-2 text-xs">
-        <button onclick="openInfoModal('privacy')" class="px-3 py-2 border rounded-lg font-semibold text-navy-800">Kebijakan Privasi Prototipe</button>
-        <button onclick="openInfoModal('terms')" class="px-3 py-2 border rounded-lg font-semibold text-navy-800">Syarat Layanan</button>
+        <a href="kebijakan/kebijakan-privasi.html" target="_blank" rel="noopener" class="px-3 py-2 border rounded-lg font-semibold text-navy-800 hover:bg-cream">Kebijakan Privasi</a>
+        <a href="kebijakan/syarat-layanan.html" target="_blank" rel="noopener" class="px-3 py-2 border rounded-lg font-semibold text-navy-800 hover:bg-cream">Syarat Layanan</a>
+        <a href="kebijakan/kebijakan-pengguna.html" target="_blank" rel="noopener" class="px-3 py-2 border rounded-lg font-semibold text-navy-800 hover:bg-cream">Kebijakan Pengguna</a>
+        <a href="kebijakan/" target="_blank" rel="noopener" class="px-3 py-2 border rounded-lg font-semibold text-navy-800 hover:bg-cream">Pusat Kebijakan</a>
       </div>
     </div>
     <label class="flex items-start space-x-2 mb-5 cursor-pointer">
@@ -63,7 +65,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
     </nav>
     <div class="flex items-center gap-2 shrink-0">
       <button onclick="openRequestsModal()" class="hidden md:flex items-center gap-1.5 text-xs bg-white/10 border border-white/20 px-3 py-2 rounded-lg hover:bg-white/20"><i data-lucide="inbox" class="w-3.5 h-3.5"></i><span>Permintaan <span id="requestCount" class="font-bold text-gold-500">0</span></span></button>
-      <button onclick="openInfoModal('compliance')" class="hidden sm:flex items-center gap-1.5 text-xs bg-navy-800 text-gold-500 border border-gold-500/30 px-3 py-2 rounded-lg"><i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Kepatuhan</span></button>
+      <a href="kebijakan/" target="_blank" rel="noopener" class="hidden sm:flex items-center gap-1.5 text-xs bg-navy-800 text-gold-500 border border-gold-500/30 px-3 py-2 rounded-lg hover:bg-navy-700"><i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Kepatuhan</span></a>
       <button onclick="startTour()" class="flex items-center gap-1 bg-gold-500 text-navy-900 px-3 py-2 rounded-lg text-xs font-bold hover:bg-gold-600"><i data-lucide="route" class="w-3.5 h-3.5"></i><span>Panduan Tur</span></button>
     </div>
   </div>
@@ -78,7 +80,7 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
 </div>
 
 <div class="bg-amber-100 border-b border-amber-300 text-amber-950 px-4 py-2.5 text-xs text-center font-medium">
-  <strong>Prototipe interaktif, data contoh fiktif.</strong> Platform berperan sebagai fasilitator. Simulasi berbasis aturan, bukan model AI generatif dan bukan ketetapan hukum.
+  <strong>Prototipe interaktif, data contoh fiktif.</strong> Platform berperan sebagai fasilitator. Simulasi berbasis aturan, bukan model AI generatif dan bukan ketetapan hukum. Baca <a class="underline font-bold" href="kebijakan/kebijakan-pengguna.html">Kebijakan Pengguna</a>, <a class="underline font-bold" href="kebijakan/kebijakan-platform.html">Kebijakan Platform</a>, dan <a class="underline font-bold" href="kebijakan/kebijakan-privasi.html">Kebijakan Privasi</a>.
 </div>
 
 <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 mb-20 xl:mb-6">
@@ -294,8 +296,8 @@ input,select,textarea{outline:none}input:focus,select:focus,textarea:focus{box-s
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-6">
     <div class="space-y-3"><div class="flex items-center gap-2 text-white"><i data-lucide="scale" class="w-5 h-5 text-gold-500"></i><span class="font-serif font-bold text-sm">E-WARIS NUSANTARA</span></div><p class="text-[11px]">Prototipe fasilitator waris. Pengelola, alamat, kontak resmi, dan skema biaya produksi belum ditetapkan pada versi presentasi ini.</p></div>
     <div><h5 class="text-white font-bold mb-2">Modul</h5><ul class="space-y-1.5"><li><button onclick="switchTab('kalkulator')">Kalkulator dan Silsilah</button></li><li><button onclick="switchTab('rekapitulasi')">Rekapitulasi</button></li><li><button onclick="switchTab('vault')">Vault dan Notaris</button></li><li><button onclick="switchTab('mediasi')">Mediasi dan Advokat</button></li></ul></div>
-    <div><h5 class="text-white font-bold mb-2">Kepatuhan</h5><ul class="space-y-1.5"><li><button onclick="openInfoModal('compliance')">Peta dasar hukum</button></li><li><button onclick="openInfoModal('privacy')">Kebijakan Privasi Prototipe</button></li><li><button onclick="openInfoModal('terms')">Syarat Layanan</button></li><li><button onclick="openRequestsModal()">Permintaan sesi saya</button></li></ul></div>
-    <div><h5 class="text-white font-bold mb-2">Hak Data Sesi</h5><ul class="space-y-1.5"><li><button onclick="openInfoModal('dataRights')">Akses, koreksi, dan ekspor</button></li><li><button onclick="exportSessionJson()">Unduh data sesi JSON</button></li><li><button onclick="resetSessionData()" class="text-red-300">Hapus data sesi sekarang</button></li></ul></div>
+    <div><h5 class="text-white font-bold mb-2">Kepatuhan</h5><ul class="space-y-1.5"><li><a class="hover:text-gold-500" href="kebijakan/">Pusat Kebijakan</a></li><li><a class="hover:text-gold-500" href="kebijakan/kebijakan-pengguna.html">Kebijakan Pengguna</a></li><li><a class="hover:text-gold-500" href="kebijakan/kebijakan-platform.html">Kebijakan Platform</a></li><li><a class="hover:text-gold-500" href="kebijakan/transparansi-kalkulator.html">Transparansi Kalkulator</a></li></ul></div>
+    <div><h5 class="text-white font-bold mb-2">Privasi dan Layanan</h5><ul class="space-y-1.5"><li><a class="hover:text-gold-500" href="kebijakan/kebijakan-privasi.html">Kebijakan Privasi</a></li><li><a class="hover:text-gold-500" href="kebijakan/syarat-layanan.html">Syarat Layanan</a></li><li><a class="hover:text-gold-500" href="kebijakan/keamanan-data.html">Keamanan Data</a></li><li><a class="hover:text-gold-500" href="kebijakan/pengaduan.html">Pengaduan dan Hak Data</a></li><li><button onclick="exportSessionJson()">Unduh data sesi JSON</button></li><li><button onclick="resetSessionData()" class="text-red-300">Hapus data sesi sekarang</button></li></ul></div>
   </div>
   <div class="max-w-7xl mx-auto px-4 mt-8 pt-4 border-t border-gray-800 text-center text-[10px] text-gray-500">2026 E-Waris Nusantara. Prototipe interaktif. Hasil simulasi bukan ketetapan hukum.</div>
 </footer>
